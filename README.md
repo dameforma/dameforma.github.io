@@ -14,11 +14,14 @@ npm run dev
 ```bash
 npm run check
 npm run build
+npm run audit
 ```
 
 ## Configuración
 
-Copia `.env.example` a `.env` y completa solo los valores reales cuando estén disponibles. El formulario muestra un estado honesto y no simula envíos mientras no exista una URL configurada.
+Copia `.env.example` a `.env` y completa solo los valores reales cuando estén disponibles. `PUBLIC_SITE_URL` controla canonical, sitemap, robots, Open Graph y hreflang; por defecto es `https://dameforma.github.io`.
+
+El presupuesto usa `PUBLIC_GOOGLE_FORM_ES`, `PUBLIC_GOOGLE_FORM_GL` y `PUBLIC_GOOGLE_FORM_EN` como URLs de envío. Deben ser endpoints reales y compatibles con los nombres de campo del formulario. Si no se configura una URL, la web muestra un fallback honesto y nunca simula un envío. `PUBLIC_CONTACT_EMAIL` añade un enlace alternativo cuando existe.
 
 ## Despliegue
 
@@ -30,3 +33,4 @@ El workflow de `.github/workflows/deploy.yml` construye y publica `dist` en GitH
 - Configurar URLs reales de Google Forms y un email de contacto.
 - Añadir textos legales revisados y datos de negocio verificados.
 - Revisar dominio, Search Console y perfil de Google Business.
+- Verificar una recepción end-to-end con una cuenta de prueba después de configurar cada formulario.
