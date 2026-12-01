@@ -3,6 +3,7 @@ dist/
 .astro/
 astro-*.tgz
 astro-package-extract/
+.runtime/
 .env
 .env.*
 !.env.example
