@@ -1,7 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const root = new URL('..', import.meta.url).pathname.replace(/^\//, '').replaceAll('/', '\\');
+const root = fileURLToPath(new URL('..', import.meta.url));
 const dist = join(root, 'dist');
 const locales = ['es', 'gl', 'en'];
 const pages = ['', 'solutions', 'business', 'modular', 'textile', 'events', 'engineering', 'projects', 'companies', 'process', 'quote', 'faq'];
