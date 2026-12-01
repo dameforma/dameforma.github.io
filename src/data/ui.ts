@@ -10,7 +10,7 @@ export const ui = {
     choose: 'Elige una opción', projectTypes: ['Solución para negocio', 'Organización modular', 'Evento o regalo personalizado', 'Pieza o recambio', 'Componente técnico', 'Prototipo', 'Personalización textil', 'Otro'],
     consent: 'Acepto que DAMEFORMA use estos datos para responder a mi solicitud.', required: 'Campo obligatorio', invalidEmail: 'Introduce un email válido.',
     noForm: 'El formulario online todavía no está configurado.', contactFallback: 'Puedes preparar tu solicitud y enviarla cuando configuremos el canal de contacto.', formNotice: 'Esta interfaz no envía datos hasta configurar una URL real. No mostraremos una confirmación falsa.',
-    submitExternal: 'Abrir formulario seguro', emailFallback: 'Contactar por email', notFoundTitle: 'Esta forma todavía no existe.', notFoundBody: 'La página que buscas no está disponible. Podemos diseñar otra cosa.', backHome: 'Volver al inicio'
+    submitExternal: 'Abrir formulario seguro', emailFallback: 'Contactar por email', notFoundTitle: 'Esta forma todavía no existe.', notFoundBody: 'La página que buscas no está disponible. Podemos diseñar otra cosa.', backHome: 'Volver al inicio', b2cTitle: 'Para personas y creadores', b2cBody: 'Objetos personalizados, organización, regalos y soluciones para tu espacio.', b2bTitle: 'Para negocios y profesionales', b2bBody: 'Accesorios, componentes, útiles, prototipos y pequeñas series para necesidades reales.'
   },
   gl: {
     logoLabel: 'DAMEFORMA, inicio', menu: 'Menú', close: 'Pechar menú', navigation: 'Navegación principal',
@@ -21,7 +21,7 @@ export const ui = {
     choose: 'Escolle unha opción', projectTypes: ['Solución para negocio', 'Organización modular', 'Evento ou agasallo personalizado', 'Peza ou recambio', 'Compoñente técnico', 'Prototipo', 'Personalización téxtil', 'Outro'],
     consent: 'Acepto que DAMEFORMA use estes datos para responder á miña solicitude.', required: 'Campo obrigatorio', invalidEmail: 'Introduce un email válido.',
     noForm: 'O formulario online aínda non está configurado.', contactFallback: 'Podes preparar a túa solicitude e enviala cando configuremos a canle de contacto.', formNotice: 'Esta interface non envía datos ata configurar unha URL real. Non mostraremos unha confirmación falsa.',
-    submitExternal: 'Abrir formulario seguro', emailFallback: 'Contactar por email', notFoundTitle: 'Esta forma aínda non existe.', notFoundBody: 'A páxina que buscas non está dispoñible. Podemos deseñar outra cousa.', backHome: 'Volver ao inicio'
+    submitExternal: 'Abrir formulario seguro', emailFallback: 'Contactar por email', notFoundTitle: 'Esta forma aínda non existe.', notFoundBody: 'A páxina que buscas non está dispoñible. Podemos deseñar outra cousa.', backHome: 'Volver ao inicio', b2cTitle: 'Para persoas e creadoras', b2cBody: 'Obxectos personalizados, organización, agasallos e solucións para o teu espazo.', b2bTitle: 'Para negocios e profesionais', b2bBody: 'Accesorios, compoñentes, útiles, prototipos e pequenas series para necesidades reais.'
   },
   en: {
     logoLabel: 'DAMEFORMA, home', menu: 'Menu', close: 'Close menu', navigation: 'Main navigation',
@@ -32,7 +32,7 @@ export const ui = {
     choose: 'Choose an option', projectTypes: ['Business solution', 'Modular organisation', 'Event or personalised gift', 'Part or replacement', 'Technical component', 'Prototype', 'Textile customisation', 'Other'],
     consent: 'I agree that DAMEFORMA may use these details to respond to my request.', required: 'Required field', invalidEmail: 'Enter a valid email address.',
     noForm: 'The online form is not configured yet.', contactFallback: 'You can prepare your request and send it once a contact channel is configured.', formNotice: 'This interface sends no data until a real URL is configured. We will not show a false confirmation.',
-    submitExternal: 'Open secure form', emailFallback: 'Contact by email', notFoundTitle: 'This form does not exist yet.', notFoundBody: 'The page you are looking for is not available. We can design something else.', backHome: 'Back to home'
+    submitExternal: 'Open secure form', emailFallback: 'Contact by email', notFoundTitle: 'This form does not exist yet.', notFoundBody: 'The page you are looking for is not available. We can design something else.', backHome: 'Back to home', b2cTitle: 'For people and makers', b2cBody: 'Custom objects, organisation, gifts and solutions for your space.', b2bTitle: 'For businesses and professionals', b2bBody: 'Accessories, components, jigs, prototypes and small batches for real needs.'
   }
 } as const;
 
