@@ -1,0 +1,4 @@
+---
+import { getContent, path, type Lang } from '../data/content'; const {lang}=Astro.props as {lang:Lang}; const c=getContent(lang,'home');
+---
+<footer class="footer"><div class="container footer-grid"><div><a class="logo" href={path(lang,'home')}>DAME<span>FORMA</span></a><p>{c.footer}</p></div><div class="footer-links"><a href={path(lang,'solutions')}>{c.nav.solutions}</a><a href={path(lang,'projects')}>{c.nav.projects}</a><a href={path(lang,'process')}>{c.nav.process}</a></div><div class="footer-links"><a href={path(lang,'companies')}>{c.nav.companies}</a><a href={path(lang,'quote')}>{c.nav.quote}</a><a href={path(lang,'faq')}>{c.nav.faq}</a></div></div><div class="container fineprint"><span>{c.location}</span><span>{c.legal}</span></div></footer>

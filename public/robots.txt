@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dameforma.es/sitemap-index.xml

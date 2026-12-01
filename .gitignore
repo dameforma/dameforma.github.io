@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+astro-*.tgz
+astro-package-extract/
+.env
+.env.*
+!.env.example
