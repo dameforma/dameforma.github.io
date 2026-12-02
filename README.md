@@ -23,6 +23,10 @@ Copia `.env.example` a `.env` y completa solo los valores reales cuando estén d
 
 El presupuesto usa `PUBLIC_GOOGLE_FORM_ES`, `PUBLIC_GOOGLE_FORM_GL` y `PUBLIC_GOOGLE_FORM_EN` como URLs de envío. Deben ser endpoints reales y compatibles con los nombres de campo del formulario. Si no se configura una URL, la web muestra un fallback honesto y nunca simula un envío. `PUBLIC_CONTACT_EMAIL` añade un enlace alternativo cuando existe.
 
+## Google Search Console
+
+La web incluye `robots.txt` y un sitemap generado en `https://dameforma.github.io/sitemap-index.xml`. En Google Search Console, añade la propiedad `https://dameforma.github.io`, verifica con la opción de etiqueta HTML y guarda el valor de contenido proporcionado como variable de Actions `PUBLIC_GOOGLE_SITE_VERIFICATION`. Tras el siguiente despliegue, completa la verificación y envía el sitemap indicado. Search Console requiere acceso a la cuenta de Google de DAMEFORMA.
+
 ## Despliegue
 
 El workflow de `.github/workflows/deploy.yml` construye y publica `dist` en GitHub Pages al hacer push a `main`. Configura GitHub Pages para usar GitHub Actions y define `PUBLIC_SITE_URL` en el entorno de build si el dominio final difiere del valor predeterminado.

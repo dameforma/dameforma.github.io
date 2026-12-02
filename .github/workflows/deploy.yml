@@ -18,6 +18,7 @@ jobs:
       PUBLIC_GTM_ID: GTM-NBGFNTNS
       PUBLIC_GA4_ID: G-JPDNFV8N99
       PUBLIC_CONTACT_EMAIL: dameformasolutions@gmail.com
+      PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.PUBLIC_GOOGLE_SITE_VERIFICATION }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
