@@ -36,4 +36,4 @@ const copy = {
 } as const;
 
 export function getContent(lang: Lang, page: PageKey) { const section = (copy[lang] as Partial<Record<PageKey, unknown>>)[page] || copy[lang].home; return { ...base[lang], ...section, [page]: section } as any; }
-export function path(lang: Lang, page: PageKey) { return page === 'home' ? `/${lang}` : `/${lang}/${page}`; }
+export function path(lang: Lang, page: PageKey) { return page === 'home' ? `/${lang}/` : `/${lang}/${page}/`; }
