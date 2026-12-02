@@ -16,6 +16,8 @@ jobs:
     env:
       PUBLIC_SITE_URL: https://dameforma.github.io
       PUBLIC_GTM_ID: GTM-NBGFNTNS
+      PUBLIC_GA4_ID: G-JPDNFV8N99
+      PUBLIC_CONTACT_EMAIL: dameformasolutions@gmail.com
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

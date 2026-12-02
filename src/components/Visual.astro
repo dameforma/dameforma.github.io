@@ -1,4 +1,4 @@
 ---
-const { label='DAMEFORMA / 001', variant='hero' }=Astro.props;
+const { label='DAMEFORMA / 001', variant='hero', lang='es' }=Astro.props;
 ---
-<div class={`hero-visual ${variant}`} aria-label={label} role="img"><span class="orbit"><i></i></span><span class="visual-label">{label}</span></div>
+<figure class={`hero-visual ${variant}`}><img src="/images/product-study.svg" alt={lang==='en'?'Original design concept: a custom modular component, shown as a product study.':lang==='gl'?'Concepto de deseño orixinal: compoñente modular á medida, presentado como estudo de produto.':'Concepto de diseño original: componente modular a medida, presentado como estudio de producto.'} fetchpriority="high" width="900" height="900" /><figcaption class="visual-label">{label}</figcaption></figure>
