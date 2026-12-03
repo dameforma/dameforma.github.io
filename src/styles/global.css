@@ -13,3 +13,4 @@
 /* Contrast adjustments from the Lighthouse accessibility audit. */
 :root{--sage:#52645b}
 .section-number{color:#784b00}.section--dark .section-number{color:var(--amber)}.section--sage .section-number{color:var(--paper)}.fineprint{color:rgba(243,240,233,.7)}
+.hero-visual{aspect-ratio:1/1;min-height:0}.hero-visual>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;z-index:0}
