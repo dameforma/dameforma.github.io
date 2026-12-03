@@ -21,7 +21,7 @@ npm run audit
 
 Copia `.env.example` a `.env` y completa solo los valores reales cuando estén disponibles. `PUBLIC_SITE_URL` controla canonical, sitemap, robots, Open Graph y hreflang; por defecto es `https://dameforma.github.io`.
 
-El presupuesto usa `PUBLIC_GOOGLE_FORM_ES`, `PUBLIC_GOOGLE_FORM_GL` y `PUBLIC_GOOGLE_FORM_EN` como enlaces públicos de respondente de Google Forms. La web los abre en Google Forms; no intenta enviar directamente campos HTML incompatibles con los identificadores de Google. Añade estos enlaces como variables de repositorio en **Settings → Secrets and variables → Actions → Variables**. Configura una casilla de consentimiento obligatoria dentro de cada Form y enlaza allí la política de privacidad. Si una URL no está configurada, la web mantiene el fallback de contacto por email.
+El presupuesto usa `PUBLIC_GOOGLE_FORM_ES`, `PUBLIC_GOOGLE_FORM_GL` y `PUBLIC_GOOGLE_FORM_EN` como enlaces públicos de respondente de Google Forms. La versión española ya está conectada al formulario publicado. Para activar gallego o inglés, añade sus enlaces como variables de repositorio en **Settings → Secrets and variables → Actions → Variables**. La web abre los formularios en Google Forms y no intenta enviar directamente campos HTML incompatibles con sus identificadores. En cada Form, configura una casilla de consentimiento obligatoria y enlaza la política de privacidad. Si una URL no está configurada, la web mantiene el fallback de contacto por email.
 
 ## Google Search Console
 
@@ -31,10 +31,10 @@ La web incluye `robots.txt` y un sitemap generado en `https://dameforma.github.i
 
 El workflow de `.github/workflows/deploy.yml` construye y publica `dist` en GitHub Pages al hacer push a `main`. Configura GitHub Pages para usar GitHub Actions y define `PUBLIC_SITE_URL` en el entorno de build si el dominio final difiere del valor predeterminado.
 
-## Pendiente antes de publicar
+## Pendiente de completar
 
-- Sustituir conceptos por fotografía y proyectos reales, manteniéndolos identificados mientras sean conceptuales.
-- Configurar URLs reales de Google Forms y verificar una respuesta de prueba.
-- Añadir textos legales revisados y datos de negocio verificados.
-- Revisar dominio, Search Console y perfil de Google Business.
-- Verificar una recepción end-to-end con una cuenta de prueba después de configurar cada formulario.
+- Sustituir las imágenes conceptuales por fotografías y proyectos reales cuando estén disponibles.
+- Añadir el nombre legal y el domicilio profesional de la persona titular para completar los avisos legales provisionales.
+- Configurar formularios en gallego e inglés si se quieren ofrecer solicitudes en esos idiomas.
+- Revisar Search Console y la indexación tras el envío del sitemap; la indexación depende de Google.
+- Considerar un dominio propio y completar el perfil de Google Business si corresponde a la actividad.
