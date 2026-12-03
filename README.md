@@ -21,7 +21,7 @@ npm run audit
 
 Copia `.env.example` a `.env` y completa solo los valores reales cuando estén disponibles. `PUBLIC_SITE_URL` controla canonical, sitemap, robots, Open Graph y hreflang; por defecto es `https://dameforma.github.io`.
 
-El presupuesto usa `PUBLIC_GOOGLE_FORM_ES`, `PUBLIC_GOOGLE_FORM_GL` y `PUBLIC_GOOGLE_FORM_EN` como URLs de envío. Deben ser endpoints reales y compatibles con los nombres de campo del formulario. Si no se configura una URL, la web muestra un fallback honesto y nunca simula un envío. `PUBLIC_CONTACT_EMAIL` añade un enlace alternativo cuando existe.
+El presupuesto usa `PUBLIC_GOOGLE_FORM_ES`, `PUBLIC_GOOGLE_FORM_GL` y `PUBLIC_GOOGLE_FORM_EN` como enlaces públicos de respondente de Google Forms. La web los abre en Google Forms; no intenta enviar directamente campos HTML incompatibles con los identificadores de Google. Añade estos enlaces como variables de repositorio en **Settings → Secrets and variables → Actions → Variables**. Configura una casilla de consentimiento obligatoria dentro de cada Form y enlaza allí la política de privacidad. Si una URL no está configurada, la web mantiene el fallback de contacto por email.
 
 ## Google Search Console
 
@@ -34,7 +34,7 @@ El workflow de `.github/workflows/deploy.yml` construye y publica `dist` en GitH
 ## Pendiente antes de publicar
 
 - Sustituir conceptos por fotografía y proyectos reales, manteniéndolos identificados mientras sean conceptuales.
-- Configurar URLs reales de Google Forms y un email de contacto.
+- Configurar URLs reales de Google Forms y verificar una respuesta de prueba.
 - Añadir textos legales revisados y datos de negocio verificados.
 - Revisar dominio, Search Console y perfil de Google Business.
 - Verificar una recepción end-to-end con una cuenta de prueba después de configurar cada formulario.
