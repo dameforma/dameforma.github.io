@@ -108,3 +108,6 @@ p a.text-link,li a.text-link,.legal-content a,.quote-layout p a,.related-links a
 .split>*{min-width:0}
 @media(max-width:900px){.split{grid-template-columns:1fr}.at-glance{overflow-wrap:break-word}}
 body{overflow-x:clip}
+/* Consent buttons on dark banner: ghost must not fall back to UA light-grey button bg (paper text invisible on it) */
+.consent-actions .btn--ghost{background-color:transparent}
+.consent-actions .btn--dark{border-color:var(--paper)}
