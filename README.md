@@ -37,6 +37,5 @@ El workflow de `.github/workflows/deploy.yml` construye y publica `dist` en GitH
 
 - Sustituir las imágenes conceptuales por fotografías y proyectos reales cuando estén disponibles.
 - Añadir el nombre legal y el domicilio profesional de la persona titular para completar los avisos legales provisionales.
-- Configurar los formularios de Google en gallego e inglés. Mientras tanto, esas páginas ofrecen contacto por email con asunto y cuerpo precargados.
-- Revisar Search Console y la indexación tras el envío del sitemap; la indexación depende de Google.
+- Revisar Search Console y la indexación tras el envío del sitemap; la indexación depende de Google. (Propiedad verificada; sitemap reenviado el 2026-12-14, pendiente de relectura por Google.)
 - Considerar un dominio propio y completar el perfil de Google Business si corresponde a la actividad.
