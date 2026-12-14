@@ -1,0 +1,72 @@
+# DAMEFORMA — full text summary
+
+Source: https://dameforma.github.io/es/ (canonical). The same content exists in Galician
+(https://dameforma.github.io/gl/) and English (https://dameforma.github.io/en/).
+
+DAMEFORMA designs and makes custom parts for your project: businesses and individuals,
+from a counter stand to a workshop organiser or the replacement part that is no longer
+sold. Start with a photo or a few measurements — you do not need a 3D file. Over 20 years
+of experience.
+
+Based in Vigo (Galicia, Spain), working remotely for Spain and Europe. One-off pieces
+and small batches/short runs. Contact: dameformasolutions@gmail.com. Languages: es/gl/en.
+
+## What we do
+
+### Business solutions (/es/business/)
+QR, menu and tablet stands; counter displays and accessories; signage and identifiers;
+adapters for specific needs. Functional objects that improve spaces, operations and the
+customer experience.
+
+### Custom 3D printing from Vigo (/es/3d-printing/)
+Functional custom parts; adapters and replacements for parts that are no longer sold;
+enclosures and components; short runs to test or sell. Each need is assessed before
+recommending process and material.
+
+### Rapid prototyping for businesses and products (/es/prototyping/)
+Functional prototypes to test; first product versions; validate fit, use and materials;
+iterate before full production.
+
+### Organisation and modular systems (/es/modular/)
+Drawer organisers; trays and dividers; desk and workshop systems; custom modular storage.
+
+### Engineering and prototyping (/es/engineering/)
+CAD design and 3D modelling; replacement parts and adapters; jigs (custom tools and
+templates), templates and enclosures; functional prototypes and small batches.
+
+### Textile customisation and design (/es/textile/)
+Patches and applications; emblems and accessories; adaptations for creative projects;
+proposals to validate by material and technique.
+
+### Events and keepsakes (/es/events/)
+Place cards and table numbers; toppers and custom details; trophies and recognition
+pieces; keepsakes for people and pets.
+
+### For businesses (/es/companies/)
+Define the need and real-world use; choose a design and manufacturing approach; develop
+and validate the prototype; make the agreed unit or small batch. We work with shops,
+hospitality, workshops, studios, brands and organisations.
+
+## Process (/es/process/)
+1. Tell us what you need — an idea, a photo, measurements or simply a problem.
+2. We study the solution — context, constraints and real-world use.
+3. Design and validate — we shape the approach and refine before making.
+4. We make it — design becomes a useful object.
+5. Review and deliver — we check the result and coordinate delivery.
+
+## FAQ (/es/faq/)
+- Do I need a 3D design? No. You can start with an idea, a photo, an object or measurements.
+- Can you design from a photograph? We can study a reference and assess the best way to develop the solution.
+- Can you make one single unit? We can consider one-off pieces as well as small batches, depending on the project.
+- Do you work with businesses? Yes: shops, hospitality, workshops, studios, brands and organisations.
+- How long does a project take? Depends on complexity, validation and quantity; a realistic timeframe is discussed after understanding the need.
+- How is a quote calculated? Design time, materials, making, quantity and any validation required.
+
+## Quote requests (/es/quote/)
+Prepare: name, email, company (optional), project type, description of the need,
+approximate quantity, approximate dimensions, desired timeframe. No STL file required.
+
+## Accuracy notes
+Portfolio examples are design concepts, explicitly labelled, not real commissions.
+Prices, materials, tolerances and lead times are per-project; none are published as
+fixed values on this site.

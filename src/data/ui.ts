@@ -1,40 +1,94 @@
-import type { Lang } from './content';
+import type { Lang, PageKey } from './content';
 
 export const ui = {
   es: {
-    logoLabel: 'DAMEFORMA, inicio', menu: 'Menú', close: 'Cerrar menú', navigation: 'Navegación principal',
-    viewConcept: 'Ver concepto', processBlurb: 'Tú traes el contexto. Nosotros aportamos el criterio de diseño y la fabricación.',
-    concepts: ['Un soporte que ordena una barra y también la experiencia.', 'Un sistema modular para trabajar mejor.', 'Una pieza difícil de encontrar, diseñada desde cero.'],
-    conceptDescription: 'Concepto de diseño para un espacio de atención. Forma, uso y fabricación en una sola pieza.',
-    projectNote: 'Un lenguaje de módulos que crece con el espacio.', projectPiece: 'Una solución desarrollada desde la necesidad, no desde un catálogo.',
-    choose: 'Elige una opción', projectTypes: ['Solución para negocio', 'Organización modular', 'Evento o regalo personalizado', 'Pieza o recambio', 'Componente técnico', 'Prototipo', 'Personalización textil', 'Otro'],
-    consent: 'Acepto que DAMEFORMA use estos datos para responder a mi solicitud.', required: 'Campo obligatorio', invalidEmail: 'Introduce un email válido.',
-    noForm: 'El formulario online todavía no está configurado.', formReady: 'Solicitud de presupuesto', contactFallback: 'Si prefieres, también puedes contactar directamente por email.', formNotice: 'El formulario online aún no está configurado. No se envían datos desde esta página.', externalFormNote: 'El formulario se abrirá en Google Forms. Allí podrás revisar los datos, aceptar la política de privacidad y enviar la solicitud.',
-    submitExternal: 'Abrir formulario de presupuesto', emailFallback: 'Contactar por email', notFoundTitle: 'Esta forma todavía no existe.', notFoundBody: 'La página que buscas no está disponible. Podemos diseñar otra cosa.', backHome: 'Volver al inicio', b2cTitle: 'Para personas y creadores', b2cBody: 'Objetos personalizados, organización, regalos y soluciones para tu espacio.', b2bTitle: 'Para negocios y profesionales', b2bBody: 'Accesorios, componentes, útiles, prototipos y pequeñas series para necesidades reales.'
+    logoLabel: 'DAMEFORMA, inicio', homeSuffix: ', inicio', descriptor: 'Diseño a medida · Vigo', footerTagline: 'Le damos forma a tus ideas y piezas a medida.',
+    menu: 'Menú', close: 'Cerrar menú', navigation: 'Navegación principal', footerNav: 'Pie de página', breadcrumbLabel: 'Migas de pan', skipLink: 'Ir al contenido', currentLanguage: 'idioma actual',
+    langNames: { es: 'Español', gl: 'Galego', en: 'English' } as Record<Lang, string>,
+    viewConcept: 'Ver ejemplo relacionado', examplesAll: 'Ver todos los ejemplos', processBlurb: 'Tú traes el contexto. Nosotros aportamos el criterio de diseño y la fabricación.',
+    atGlanceTitle: 'DAMEFORMA, de un vistazo',
+    atGlance: ['Estudio de diseño de producto, impresión 3D y prototipado con base en Vigo', 'Trabajamos en remoto para empresas y particulares de España y Europa', 'Piezas únicas y pequeñas series: del prototipo a la pieza final', 'Empieza con una idea, una foto o unas medidas — no necesitas un archivo 3D', 'Idiomas: español, galego e inglés'],
+    needCards: [
+      { title: 'Para tu casa, tus proyectos y tus eventos', examples: ['Organizadores para tu espacio', 'Detalles para celebraciones', 'Un recuerdo de tu mascota'], links: ['modular', 'events', 'textile'] as PageKey[] },
+      { title: 'Para tu negocio o taller', examples: ['Un soporte para tu menú o tu QR', 'Letreros y etiquetas de tu espacio', 'Piezas para tu forma de trabajar'], links: ['business', 'companies'] as PageKey[] },
+      { title: 'Esa pieza que ya no encuentras', examples: ['El repuesto que ya no venden', 'Un adaptador entre dos piezas', 'Una carcasa hecha desde cero'], links: ['engineering', '3d-printing'] as PageKey[] },
+      { title: 'Una primera versión para probar', examples: ['Un prototipo para validar tu idea', 'Comprobar encaje y uso', 'Ajustar antes de fabricar en serio'], links: ['prototyping', 'solutions'] as PageKey[] }
+    ],
+    steps3: [
+      { title: 'Cuéntanoslo', body: 'Una foto, unas medidas, la pieza original o simplemente un problema.' },
+      { title: 'Lo diseñamos y lo validas', body: 'Preparamos la propuesta y ajustamos contigo antes de fabricar.' },
+      { title: 'Lo fabricamos y te lo entregamos', body: 'Convertimos el diseño validado en un objeto útil, listo para usar.' }
+    ],
+    concepts: ['Un soporte para enseñar tu menú', 'Un organizador que crece con tu taller', 'Una carcasa electrónica hecha desde cero'],
+    conceptDescription: 'Problema: un mostrador desordenado. Objeto: un soporte a medida para el menú, las cartas y el QR.',
+    projectNote: 'Problema: herramientas sin sitio fijo. Objeto: un sistema modular que crece con tu taller.',
+    projectPiece: 'Problema: una carcasa que no se encuentra. Objeto: una pieza diseñada desde cero para tu equipo.',
+    exampleAlts: ['Imagen conceptual de soportes QR y para tablet a medida en un mostrador.', 'Imagen conceptual de un organizador modular de escritorio a medida.', 'Imagen conceptual de un prototipo de carcasa electrónica a medida.'],
+    includesHeading: 'Qué incluye', relatedTitle: 'Servicios relacionados',
+    noForm: 'Escríbenos directamente', formReady: 'Solicitud de presupuesto', quoteChecklistTitle: 'Qué preparar antes de escribirnos', whatNext: 'Recibiremos tu mensaje y te diremos cómo plantearíamos tu pieza. Prepara estos datos al máximo de lo que sepas:',
+    contactFallback: 'Si prefieres, también puedes contactar directamente por email.', formNotice: 'El formulario online aún no está disponible en tu idioma. Envíanos estos datos por email, con el asunto ya preparado, y te responderemos.', externalFormNote: 'El formulario se abrirá en Google Forms. Allí podrás revisar los datos, aceptar la política de privacidad y enviar la solicitud.',
+    newTabNote: '(se abre en una pestaña nueva)', mailSubject: 'DAMEFORMA — Solicitud de presupuesto',
+    submitExternal: 'Abrir formulario de presupuesto', emailFallback: 'Contactar por email', notFoundTitle: 'Esta forma todavía no existe.', notFoundBody: 'La página que buscas no está disponible. Elige tu idioma para volver al inicio.', backHome: 'Volver al inicio'
   },
   gl: {
-    logoLabel: 'DAMEFORMA, inicio', menu: 'Menú', close: 'Pechar menú', navigation: 'Navegación principal',
-    viewConcept: 'Ver concepto', processBlurb: 'Ti achegas o contexto. Nós achegamos o criterio de deseño e a fabricación.',
-    concepts: ['Un soporte que ordena unha barra e tamén a experiencia.', 'Un sistema modular para traballar mellor.', 'Unha peza difícil de atopar, deseñada desde cero.'],
-    conceptDescription: 'Concepto de deseño para un espazo de atención. Forma, uso e fabricación nunha soa peza.',
-    projectNote: 'Unha linguaxe de módulos que medra co espazo.', projectPiece: 'Unha solución desenvolvida desde a necesidade, non desde un catálogo.',
-    choose: 'Escolle unha opción', projectTypes: ['Solución para negocio', 'Organización modular', 'Evento ou agasallo personalizado', 'Peza ou recambio', 'Compoñente técnico', 'Prototipo', 'Personalización téxtil', 'Outro'],
-    consent: 'Acepto que DAMEFORMA use estes datos para responder á miña solicitude.', required: 'Campo obrigatorio', invalidEmail: 'Introduce un email válido.',
-    noForm: 'O formulario online aínda non está configurado.', formReady: 'Solicitude de orzamento', contactFallback: 'Se o prefires, tamén podes contactar directamente por correo electrónico.', formNotice: 'O formulario online aínda non está configurado. Non se envían datos desde esta páxina.', externalFormNote: 'O formulario abrirase en Google Forms. Alí poderás revisar os datos, aceptar a política de privacidade e enviar a solicitude.',
-    submitExternal: 'Abrir formulario de orzamento', emailFallback: 'Contactar por email', notFoundTitle: 'Esta forma aínda non existe.', notFoundBody: 'A páxina que buscas non está dispoñible. Podemos deseñar outra cousa.', backHome: 'Volver ao inicio', b2cTitle: 'Para persoas e creadoras', b2cBody: 'Obxectos personalizados, organización, agasallos e solucións para o teu espazo.', b2bTitle: 'Para negocios e profesionais', b2bBody: 'Accesorios, compoñentes, útiles, prototipos e pequenas series para necesidades reais.'
+    logoLabel: 'DAMEFORMA, inicio', homeSuffix: ', inicio', descriptor: 'Deseño á medida · Vigo', footerTagline: 'Dámoslle forma ás túas ideas e pezas á medida.',
+    menu: 'Menú', close: 'Pechar menú', navigation: 'Navegación principal', footerNav: 'Pé de páxina', breadcrumbLabel: 'Migallas de pan', skipLink: 'Ir ao contido', currentLanguage: 'idioma actual',
+    langNames: { es: 'Español', gl: 'Galego', en: 'English' } as Record<Lang, string>,
+    viewConcept: 'Ver exemplo relacionado', examplesAll: 'Ver todos os exemplos', processBlurb: 'Ti achegas o contexto. Nós achegamos o criterio de deseño e a fabricación.',
+    atGlanceTitle: 'DAMEFORMA, dunha ollada',
+    atGlance: ['Estudio de deseño de produto, impresión 3D e prototipado con base en Vigo', 'Traballamos en remoto para empresas e particulares de España e Europa', 'Pezas únicas e pequenas series: do prototipo á peza final', 'Comeza cunha idea, unha foto ou unhas medidas — non precisas un arquivo 3D', 'Idiomas: español, galego e inglés'],
+    needCards: [
+      { title: 'Para a túa casa, os teus proxectos e os teus eventos', examples: ['Organizadores para o teu espazo', 'Detalles para celebracións', 'Un recordo da túa mascota'], links: ['modular', 'events', 'textile'] as PageKey[] },
+      { title: 'Para o teu negocio ou obradoiro', examples: ['Un soporte para o teu menú ou o teu QR', 'Letreiros e etiquetas do teu espazo', 'Pezas para a túa maneira de traballar'], links: ['business', 'companies'] as PageKey[] },
+      { title: 'Esa peza que xa non atopas', examples: ['A peza de reposto que xa non venden', 'Un adaptador entre dúas pezas', 'Unha carcasa feita desde cero'], links: ['engineering', '3d-printing'] as PageKey[] },
+      { title: 'Unha primeira versión para probar', examples: ['Un prototipo para validar a túa idea', 'Comprobar encaixe e uso', 'Axustar antes de fabricar en serio'], links: ['prototyping', 'solutions'] as PageKey[] }
+    ],
+    steps3: [
+      { title: 'Cóntanoslo', body: 'Unha foto, unhas medidas, a peza orixinal ou simplemente un problema.' },
+      { title: 'Deseñámolo e valídaslo', body: 'Preparamos a proposta e axustamos contigo antes de fabricar.' },
+      { title: 'Fabricámolo e entregámolo', body: 'Convertimos o deseño validado nun obxecto útil, listo para usar.' }
+    ],
+    concepts: ['Un soporte para amosar o teu menú', 'Un organizador que medra co teu obradoiro', 'Unha carcasa electrónica feita desde cero'],
+    conceptDescription: 'Problema: un mostrador desordenado. Obxecto: un soporte á medida para o menú, as cartas e o QR.',
+    projectNote: 'Problema: ferramentas sen sitio fixo. Obxecto: un sistema modular que medra co teu obradoiro.',
+    projectPiece: 'Problema: unha carcasa que non se atopa. Obxecto: unha peza deseñada desde cero para o teu equipo.',
+    exampleAlts: ['Imaxe conceptual de soportes QR e para tablet á medida nun mostrador.', 'Imaxe conceptual dun organizador modular de escritorio á medida.', 'Imaxe conceptual dun prototipo de carcasa electrónica á medida.'],
+    includesHeading: 'Que inclúe', relatedTitle: 'Servizos relacionados',
+    noForm: 'Escríbenos directamente', formReady: 'Solicitude de orzamento', quoteChecklistTitle: 'Que preparar antes de escribirnos', whatNext: 'Recibiremos a túa mensaxe e dirémosche como plantexaríamos a túa peza. Prepara estes datos ao máximo do que saibas:',
+    contactFallback: 'Se o prefires, tamén podes contactar directamente por correo electrónico.', formNotice: 'O formulario online aínda non está dispoñible no teu idioma. Envíanos estes datos por email, co asunto xa preparado, e responderémosche.', externalFormNote: 'O formulario abrirase en Google Forms. Alí poderás revisar os datos, aceptar a política de privacidade e enviar a solicitude.',
+    newTabNote: '(ábrase nunha lapela nova)', mailSubject: 'DAMEFORMA — Solicitude de orzamento',
+    submitExternal: 'Abrir formulario de orzamento', emailFallback: 'Contactar por email', notFoundTitle: 'Esta forma aínda non existe.', notFoundBody: 'A páxina que buscas non está dispoñible. Escolle o teu idioma para volver ao inicio.', backHome: 'Volver ao inicio'
   },
   en: {
-    logoLabel: 'DAMEFORMA, home', menu: 'Menu', close: 'Close menu', navigation: 'Main navigation',
-    viewConcept: 'View concept', processBlurb: 'You bring the context. We bring the design thinking and the making.',
-    concepts: ['A stand that organises a counter and the experience around it.', 'A modular system for better work.', 'A difficult-to-find part, designed from scratch.'],
-    conceptDescription: 'A design concept for a customer-facing space. Form, use and making in one piece.',
-    projectNote: 'A modular language that grows with the space.', projectPiece: 'A solution developed from a need, not from a catalogue.',
-    choose: 'Choose an option', projectTypes: ['Business solution', 'Modular organisation', 'Event or personalised gift', 'Part or replacement', 'Technical component', 'Prototype', 'Textile customisation', 'Other'],
-    consent: 'I agree that DAMEFORMA may use these details to respond to my request.', required: 'Required field', invalidEmail: 'Enter a valid email address.',
-    noForm: 'The online form is not configured yet.', formReady: 'Quote request', contactFallback: 'If you prefer, you can also contact us directly by email.', formNotice: 'The online form is not configured yet. No information is sent from this page.', externalFormNote: 'The form will open in Google Forms. There you can review the details, accept the privacy policy and submit your request.',
-    submitExternal: 'Open quote form', emailFallback: 'Contact by email', notFoundTitle: 'This form does not exist yet.', notFoundBody: 'The page you are looking for is not available. We can design something else.', backHome: 'Back to home', b2cTitle: 'For people and makers', b2cBody: 'Custom objects, organisation, gifts and solutions for your space.', b2bTitle: 'For businesses and professionals', b2bBody: 'Accessories, components, jigs, prototypes and small batches for real needs.'
+    logoLabel: 'DAMEFORMA, home', homeSuffix: ', home', descriptor: 'Custom design · Vigo', footerTagline: 'We give form to your ideas and custom parts.',
+    menu: 'Menu', close: 'Close menu', navigation: 'Main navigation', footerNav: 'Footer', breadcrumbLabel: 'Breadcrumb', skipLink: 'Skip to content', currentLanguage: 'current language',
+    langNames: { es: 'Español', gl: 'Galego', en: 'English' } as Record<Lang, string>,
+    viewConcept: 'See a related example', examplesAll: 'See all examples', processBlurb: 'You bring the context. We bring the design thinking and the making.',
+    atGlanceTitle: 'DAMEFORMA at a glance',
+    atGlance: ['Product design, 3D printing and prototyping studio based in Vigo', 'We work remotely for businesses and individuals across Spain and Europe', 'One-off parts and small batches: from prototype to finished piece', 'Start with an idea, a photo or measurements — you don’t need a 3D file', 'Languages: Spanish, Galician and English'],
+    needCards: [
+      { title: 'For your home, your projects and your events', examples: ['Organisers for your space', 'Details for celebrations', 'A keepsake of your pet'], links: ['modular', 'events', 'textile'] as PageKey[] },
+      { title: 'For your business or workshop', examples: ['A stand for your menu or QR code', 'Signs and labels for your space', 'Parts for how you work'], links: ['business', 'companies'] as PageKey[] },
+      { title: 'That part you can no longer find', examples: ['The replacement part no longer sold', 'An adapter between two parts', 'An enclosure made from scratch'], links: ['engineering', '3d-printing'] as PageKey[] },
+      { title: 'A first version to test', examples: ['A prototype to validate your idea', 'Check fit and use', 'Refine before making for real'], links: ['prototyping', 'solutions'] as PageKey[] }
+    ],
+    steps3: [
+      { title: 'Tell us about it', body: 'A photo, some measurements, the original part or simply a problem.' },
+      { title: 'We design it and you validate it', body: 'We shape the proposal and refine it with you before making.' },
+      { title: 'We make it and deliver it', body: 'We turn the validated design into a useful object, ready to use.' }
+    ],
+    concepts: ['A stand to show your menu', 'An organiser that grows with your workshop', 'An electronic enclosure made from scratch'],
+    conceptDescription: 'Problem: a cluttered counter. Object: a custom stand for the menu, lists and QR code.',
+    projectNote: 'Problem: tools without a fixed place. Object: a modular system that grows with your workshop.',
+    projectPiece: 'Problem: an enclosure that cannot be found. Object: a part designed from scratch for your equipment.',
+    exampleAlts: ['Concept visual of custom QR and tablet stands for a business counter.', 'Concept visual of a modular custom desk organiser.', 'Concept visual of a custom electronic enclosure prototype.'],
+    includesHeading: 'What this includes', relatedTitle: 'Related services',
+    noForm: 'Write to us directly', formReady: 'Quote request', quoteChecklistTitle: 'What to prepare before writing to us', whatNext: 'We will receive your message and tell you how we would approach your part. Prepare these details as far as you know them:',
+    contactFallback: 'If you prefer, you can also contact us directly by email.', formNotice: 'The online form is not available in your language yet. Send us these details by email with the subject already prepared, and we will reply.', externalFormNote: 'The form will open in Google Forms. There you can review the details, accept the privacy policy and submit your request.',
+    newTabNote: '(opens in a new tab)', mailSubject: 'DAMEFORMA — Quote request',
+    submitExternal: 'Open quote form', emailFallback: 'Contact by email', notFoundTitle: 'This form does not exist yet.', notFoundBody: 'The page you are looking for is not available. Choose your language to go home.', backHome: 'Back to home'
   }
 } as const;
 
-export type UiCopy = typeof ui[Lang];
-export const getUi = (lang: Lang): UiCopy => ui[lang];
+export type UiCopy = (typeof ui)[Lang];
+export const getUi = (lang: Lang): UiCopy => ui[lang] as UiCopy;

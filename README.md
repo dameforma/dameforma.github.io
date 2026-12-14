@@ -19,7 +19,9 @@ npm run audit
 
 ## Configuración
 
-Copia `.env.example` a `.env` y completa solo los valores reales cuando estén disponibles. `PUBLIC_SITE_URL` controla canonical, sitemap, robots, Open Graph y hreflang; por defecto es `https://dameforma.github.io`.
+Copia `.env.example` a `.env` y completa solo los valores reales cuando estén disponibles. `PUBLIC_SITE_URL` controla canonical, sitemap, robots (generado en build desde `src/pages/robots.txt.ts`), Open Graph y hreflang; por defecto es `https://dameforma.github.io`.
+
+La auditoría (`npm run audit`, sobre `dist`) comprueba las 51 rutas: canonical autorreferente, hreflang recíproco, títulos y descripciones únicos en rango, entidad de schema estable (`@id` único), paridad FAQ visible/schema en los tres idiomas, profundidad mínima de contenido, wordmark visible en el header, scripts sin la regresión del literal inerte, presencia de `llms.txt`/`llms-full.txt` e imágenes OG, y que ninguna ruta quede huérfana de enlaces internos.
 
 El presupuesto usa `PUBLIC_GOOGLE_FORM_ES`, `PUBLIC_GOOGLE_FORM_GL` y `PUBLIC_GOOGLE_FORM_EN` como enlaces públicos de respondente de Google Forms. La versión española ya está conectada al formulario publicado. Para activar gallego o inglés, añade sus enlaces como variables de repositorio en **Settings → Secrets and variables → Actions → Variables**. La web abre los formularios en Google Forms y no intenta enviar directamente campos HTML incompatibles con sus identificadores. En cada Form, configura una casilla de consentimiento obligatoria y enlaza la política de privacidad. Si una URL no está configurada, la web mantiene el fallback de contacto por email.
 
@@ -35,6 +37,6 @@ El workflow de `.github/workflows/deploy.yml` construye y publica `dist` en GitH
 
 - Sustituir las imágenes conceptuales por fotografías y proyectos reales cuando estén disponibles.
 - Añadir el nombre legal y el domicilio profesional de la persona titular para completar los avisos legales provisionales.
-- Configurar formularios en gallego e inglés si se quieren ofrecer solicitudes en esos idiomas.
+- Configurar los formularios de Google en gallego e inglés. Mientras tanto, esas páginas ofrecen contacto por email con asunto y cuerpo precargados.
 - Revisar Search Console y la indexación tras el envío del sitemap; la indexación depende de Google.
 - Considerar un dominio propio y completar el perfil de Google Business si corresponde a la actividad.

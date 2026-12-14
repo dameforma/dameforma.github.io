@@ -7,5 +7,13 @@ export default defineConfig({
   site,
   output: 'static',
   trailingSlash: 'always',
-  integrations: [sitemap({ filter: (page) => page !== `${site}/` })]
+  integrations: [
+    sitemap({
+      filter: (page) => page !== `${site}/`,
+      i18n: {
+        defaultLocale: 'es',
+        locales: { es: 'es', gl: 'gl', en: 'en' }
+      }
+    })
+  ]
 });

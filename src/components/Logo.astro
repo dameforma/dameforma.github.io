@@ -1,0 +1,15 @@
+---
+import { getUi } from '../data/ui';
+import { path, type Lang } from '../data/content';
+
+const { lang, variant = 'header' } = Astro.props as { lang: Lang; variant?: 'header' | 'footer' };
+const t = getUi(lang);
+---
+<a class:list={['logo-lockup', variant === 'footer' && 'logo-lockup--footer']} href={path(lang, 'home')}>
+  <img class="logo-mark" src="/images/brand/dameforma-brand-mark-144.webp" alt="" aria-hidden="true" width="144" height="138" loading="lazy" />
+  <span class="logo-word">
+    <span class="logo-wordmark">DAMEFORMA</span>
+    {variant === 'header' && <span class="logo-descriptor">{t.descriptor}</span>}
+    <span class="sr-only">{t.homeSuffix}</span>
+  </span>
+</a>

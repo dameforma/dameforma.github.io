@@ -14,7 +14,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      PUBLIC_SITE_URL: https://dameforma.github.io
+      PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL || 'https://dameforma.github.io' }}
       PUBLIC_GTM_ID: GTM-NBGFNTNS
       PUBLIC_GA4_ID: G-JPDNFV8N99
       PUBLIC_CONTACT_EMAIL: dameformasolutions@gmail.com

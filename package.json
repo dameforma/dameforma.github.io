@@ -3,6 +3,22 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "scripts": { "dev": "astro dev", "build": "astro build", "preview": "astro preview", "check": "astro check", "audit": "node scripts/audit.mjs", "verify": "npm run build && npm run audit" },
-  "dependencies": { "@astrojs/check": "^0.9.4", "@astrojs/sitemap": "^3.2.1", "astro": "^5.15.0", "typescript": "^5.7.3" }
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "audit": "node scripts/audit.mjs",
+    "verify": "npm run build && npm run audit"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@astrojs/sitemap": "^3.2.1",
+    "astro": "^5.15.0",
+    "typescript": "^5.7.3"
+  },
+  "allowScripts": {
+    "esbuild@0.27.7": true,
+    "sharp@0.34.5": true
+  }
 }

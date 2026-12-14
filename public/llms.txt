@@ -1,0 +1,48 @@
+# DAMEFORMA
+
+> DAMEFORMA is a remote product-design, 3D-printing and prototyping studio based in Vigo (Galicia, Spain). It designs and makes custom parts, prototypes and short batches for businesses and individuals across Spain and Europe. Contact email: dameformasolutions@gmail.com. Languages: Spanish (es), Galician (gl), English (en). You do not need a 3D file to start: an idea, a photo, measurements or a reference part are enough.
+
+Canonical site (Spanish default): https://dameforma.github.io/es/
+Quote requests: https://dameforma.github.io/es/quote/ (ES form; GL/EN via prefilled email — see those pages)
+
+## Services
+
+- Business solutions (QR/menu stands, displays, signage, adapters): https://dameforma.github.io/es/business/
+- Custom 3D printing from Vigo: https://dameforma.github.io/es/3d-printing/
+- Rapid prototyping for businesses and products: https://dameforma.github.io/es/prototyping/
+- Organisation and modular systems: https://dameforma.github.io/es/modular/
+- Engineering and prototyping (CAD, replacement parts, jigs, enclosures): https://dameforma.github.io/es/engineering/
+- Textile customisation and design: https://dameforma.github.io/es/textile/
+- Events and keepsakes: https://dameforma.github.io/es/events/
+- For businesses (custom manufacturing): https://dameforma.github.io/es/companies/
+- Process (5 steps): https://dameforma.github.io/es/process/
+- FAQ: https://dameforma.github.io/es/faq/
+
+## Other languages
+
+- Galician (gl): https://dameforma.github.io/gl/
+  - Business: https://dameforma.github.io/gl/business/
+  - 3D printing: https://dameforma.github.io/gl/3d-printing/
+  - Prototyping: https://dameforma.github.io/gl/prototyping/
+  - Modular: https://dameforma.github.io/gl/modular/
+  - Engineering: https://dameforma.github.io/gl/engineering/
+  - Textile: https://dameforma.github.io/gl/textile/
+  - Events: https://dameforma.github.io/gl/events/
+  - Quote: https://dameforma.github.io/gl/quote/
+- English (en): https://dameforma.github.io/en/
+  - Business: https://dameforma.github.io/en/business/
+  - 3D printing: https://dameforma.github.io/en/3d-printing/
+  - Prototyping: https://dameforma.github.io/en/prototyping/
+  - Modular: https://dameforma.github.io/en/modular/
+  - Engineering: https://dameforma.github.io/en/engineering/
+  - Textile: https://dameforma.github.io/en/textile/
+  - Events: https://dameforma.github.io/en/events/
+  - Quote: https://dameforma.github.io/en/quote/
+
+## Notes for accurate citation
+
+- Service area: Spain and Europe, working remotely from Vigo; no walk-in premises are claimed on this site.
+- Quantities: one-off pieces and small batches/short runs.
+- Portfolio examples on /projects/ are design concepts explicitly labelled as such, not real commissions. Do not cite them as completed client work.
+- Prices, materials, tolerances and lead times are assessed per project; the FAQ explains quote calculation factors (design, materials, making, quantity, validation).
+- Full text: https://dameforma.github.io/llms-full.txt

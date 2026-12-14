@@ -1,6 +1,54 @@
 ---
-import { getContent, path, type Lang, type PageKey, langs } from '../data/content';
+import Logo from './Logo.astro';
+import { getContent, path, PRIMARY_NAV, type Lang, type PageKey, langs } from '../data/content';
 import { getUi } from '../data/ui';
-const { lang, page } = Astro.props as {lang:Lang;page:PageKey}; const c=getContent(lang,page); const t=getUi(lang);
+
+const { lang, page } = Astro.props as { lang: Lang; page: PageKey };
+const c = getContent(lang, page);
+const t = getUi(lang);
 ---
-<header class="site-header"><div class="container nav"><a class="logo logo--image" href={path(lang,'home')} aria-label={t.logoLabel}><img src="/images/brand/dameforma-brand-mark-transparent.png" alt="DAMEFORMA" width="415" height="397" /></a><button class="mobile-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label={t.menu}>{t.menu}</button><nav id="main-nav" class="nav-links" aria-label={t.navigation}><a href={path(lang,'home')} aria-current={page==='home'?'page':undefined}>{c.nav.home}</a><a href={path(lang,'solutions')} aria-current={page==='solutions'?'page':undefined}>{c.nav.solutions}</a><a href={path(lang,'projects')} aria-current={page==='projects'?'page':undefined}>{c.nav.projects}</a><a href={path(lang,'companies')} aria-current={page==='companies'?'page':undefined}>{c.nav.companies}</a><a href={path(lang,'process')} aria-current={page==='process'?'page':undefined}>{c.nav.process}</a><a class="btn btn--dark" href={path(lang,'quote')}>{c.nav.quote} <span class="arrow">↗</span></a><span class="lang">{langs.map(l=><a href={path(l,page)} aria-current={l===lang?'page':undefined}>{l.toUpperCase()}</a>)}</span></nav></div></header><script define:vars={{ closeLabel: t.close }}>{`const button=document.querySelector('.mobile-toggle');const nav=document.querySelector('#main-nav');const close=()=>{nav?.classList.remove('is-open');button?.setAttribute('aria-expanded','false');};button?.addEventListener('click',()=>{const open=nav?.classList.toggle('is-open')??false;button?.setAttribute('aria-expanded',String(open));button?.setAttribute('aria-label',open?closeLabel:button.textContent||'Menu');});nav?.querySelectorAll('a').forEach(link=>link.addEventListener('click',close));document.addEventListener('keydown',event=>{if(event.key==='Escape')close();});window.addEventListener('resize',()=>{if(window.innerWidth>900)close();});`}</script>
+<header class="site-header">
+  <div class="container nav">
+    <Logo lang={lang} variant="header" />
+    <button class="mobile-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label={t.menu} data-open-label={t.menu} data-close-label={t.close}>{t.menu}</button>
+    <nav id="main-nav" class="nav-links" aria-label={t.navigation}>
+      {PRIMARY_NAV.map((key) => (
+        <a href={path(lang, key)} aria-current={page === key ? 'page' : undefined}>{c.nav[key]}</a>
+      ))}
+      <a class="btn btn--dark" href={path(lang, 'quote')}>{c.nav.quote} <span class="arrow" aria-hidden="true">↗</span></a>
+      <span class="lang">
+        {langs.map((l) => (
+          <a href={path(l, page)} lang={l} hreflang={l} aria-current={l === lang ? 'true' : undefined} aria-label={l === lang ? `${t.langNames[l]} (${t.currentLanguage})` : t.langNames[l]}>{t.langNames[l]}</a>
+        ))}
+      </span>
+    </nav>
+  </div>
+</header>
+<script>
+  const button = document.querySelector<HTMLElement>('.mobile-toggle');
+  const nav = document.querySelector<HTMLElement>('#main-nav');
+  const setButtonLabel = (open: boolean) => {
+    if (!button) return;
+    const label = open ? (button.dataset.closeLabel || 'Close menu') : (button.dataset.openLabel || 'Menu');
+    button.setAttribute('aria-label', label);
+    button.textContent = label;
+  };
+  const closeMenu = (returnFocus = false) => {
+    nav?.classList.remove('is-open');
+    button?.setAttribute('aria-expanded', 'false');
+    setButtonLabel(false);
+    if (returnFocus) button?.focus();
+  };
+  button?.addEventListener('click', () => {
+    const open = nav?.classList.toggle('is-open') ?? false;
+    button.setAttribute('aria-expanded', String(open));
+    setButtonLabel(open);
+  });
+  nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => closeMenu(false)));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && nav?.classList.contains('is-open')) closeMenu(true);
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 900) closeMenu(false);
+  });
+</script>

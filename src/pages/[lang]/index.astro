@@ -1,5 +1,126 @@
 ---
-import Layout from '../../layouts/Layout.astro'; import Visual from '../../components/Visual.astro'; import {langs,type Lang,getContent,path} from '../../data/content'; import {getUi} from '../../data/ui';
-export function getStaticPaths(){return langs.map(lang=>({params:{lang},props:{lang}}));} const {lang}=Astro.props as {lang:Lang}; const c=getContent(lang,'home'); const t=getUi(lang); const areas=[['business','01'],['3d-printing','02'],['prototyping','03'],['modular','04'],['engineering','05']];
+import Layout from '../../layouts/Layout.astro';
+import Visual from '../../components/Visual.astro';
+import { langs, CONTACT_EMAIL, getContent, path, type Lang } from '../../data/content';
+import { getUi } from '../../data/ui';
+
+export function getStaticPaths() {
+  return langs.map((lang) => ({ params: { lang }, props: { lang } }));
+}
+const { lang } = Astro.props as { lang: Lang };
+const c = getContent(lang, 'home');
+const t = getUi(lang);
+const email = import.meta.env.PUBLIC_CONTACT_EMAIL || CONTACT_EMAIL;
+const quoteFields = (getContent(lang, 'quote') as { fields: string[] }).fields;
+const examplePages = ['business', 'modular', 'engineering'] as const;
+const exampleImages = [
+  { src: '/images/counter-display.webp', srcset: '/images/counter-display-600.webp 600w, /images/counter-display-900.webp 900w, /images/counter-display.webp 1200w' },
+  { src: '/images/modular-organizer.webp', srcset: '/images/modular-organizer-600.webp 600w, /images/modular-organizer-900.webp 900w, /images/modular-organizer.webp 1200w' },
+  { src: '/images/electronics-prototype.webp', srcset: '/images/electronics-prototype-600.webp 600w, /images/electronics-prototype-900.webp 900w, /images/electronics-prototype.webp 1200w' }
+];
+const exampleBodies = [t.conceptDescription, t.projectNote, t.projectPiece];
 ---
-<Layout lang={lang} page="home"><section class="container hero"><div class="hero-copy"><span class="eyebrow">{c.home.eyebrow}</span><h1>{c.home.title}</h1><p class="lede">{c.home.intro}</p><div><a class="btn btn--dark" href={path(lang,'quote')}>{c.cta} <span class="arrow">↗</span></a><a class="btn btn--ghost" href={path(lang,'projects')}>{c.explore}</a></div></div><Visual lang={lang} /></section><section class="section section--dark"><div class="container split"><div class="section-head"><span class="section-number">01 / {c.home.label}</span><h2>{c.home.lead}</h2></div><p class="lede">{c.home.body}</p></div></section><section class="section"><div class="container"><div class="section-head"><span class="section-number">02 / {c.home.areas}</span><h2>{c.home.areas}</h2></div><div class="areas-grid">{areas.map(([key,no])=><a class="area" href={path(lang,key as any)}><small>{no}</small><h3>{getContent(lang,key as any).title}</h3><span class="arrow">↗</span></a>)}</div></div></section><section class="section section--sage"><div class="container"><span class="section-number">03 / {c.home.projects}</span><h2>{c.home.projects}</h2><div class="concept-grid">{t.concepts.map((concept)=><a href={path(lang,'projects')} class="concept"><small>{c.concept}</small><h3>{concept}</h3><span>{t.viewConcept} ↗</span></a>)}</div></div></section><section class="section"><div class="container"><div class="feature-list"><a class="area" href={path(lang,'solutions')}><small>B2C</small><h3>{t.b2cTitle}</h3><p>{t.b2cBody}</p><span class="arrow">↗</span></a><a class="area" href={path(lang,'companies')}><small>B2B</small><h3>{t.b2bTitle}</h3><p>{t.b2bBody}</p><span class="arrow">↗</span></a></div></div></section><section class="section"><div class="container split"><div class="section-head"><span class="section-number">04 / {c.home.process}</span><h2>{c.home.process}</h2></div><div><p class="lede">{t.processBlurb}</p><a class="btn btn--ghost" href={path(lang,'process')}>{c.nav.process} <span class="arrow">↗</span></a></div></div></section><section class="section section--dark"><div class="container split"><div><span class="section-number">05 / {c.nav.companies}</span><h2>{c.home.business}</h2></div><div><p class="lede">{c.home.businessBody}</p><a class="btn" href={path(lang,'companies')}>{c.nav.companies} <span class="arrow">↗</span></a></div></div></section><section class="cta-band"><div class="container split"><h2>{c.home.closing}</h2><a class="btn btn--dark" href={path(lang,'quote')}>{c.cta} <span class="arrow">↗</span></a></div></section></Layout>
+<Layout lang={lang} page="home">
+  <section class="container hero">
+    <div class="hero-copy">
+      <span class="eyebrow">{c.home.eyebrow}</span>
+      <h1>{c.home.title}</h1>
+      <p class="lede">{c.home.intro}</p>
+      <div>
+        <a class="btn btn--dark" href={path(lang, 'quote')}>{c.nav.quote} <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="btn btn--ghost" href={path(lang, 'projects')}>{c.explore}</a>
+      </div>
+      <p class="proof-line">{c.home.proof}</p>
+    </div>
+    <Visual lang={lang} />
+  </section>
+
+  <section class="section section--dark" aria-labelledby="services-heading">
+    <div class="container">
+      <div class="split">
+        <div class="section-head">
+          <span class="section-number">01 / {c.home.label}</span>
+          <h2 id="services-heading">{c.home.areas}</h2>
+          {lang === 'en' && <p class="lede">{c.home.lead}</p>}
+        </div>
+        <div class="at-glance">
+          <h3>{t.atGlanceTitle}</h3>
+          <ul>{t.atGlance.map((item) => <li>{item}</li>)}</ul>
+        </div>
+      </div>
+      <div class="need-grid">
+        {t.needCards.map((card) => (
+          <article class="need-card">
+            <h3>{card.title}</h3>
+            <ul>{card.examples.map((example) => <li>{example}</li>)}</ul>
+            <p class="need-links">
+              {card.links.map((key, i) => (
+                <span>
+                  {i > 0 && <span aria-hidden="true"> · </span>}
+                  <a href={path(lang, key)}>{getContent(lang, key).title} <span class="arrow" aria-hidden="true">↗</span></a>
+                </span>
+              ))}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="examples-heading">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-number">02 / {c.home.projects}</span>
+        <h2 id="examples-heading">{c.home.projects}</h2>
+        <p class="concept-note">{c.concept}. <a href={path(lang, 'projects')}>{t.examplesAll} <span class="arrow" aria-hidden="true">↗</span></a></p>
+      </div>
+      <div class="example-grid">
+        {examplePages.map((key, i) => (
+          <a class="example-card" href={path(lang, key)}>
+            <img src={exampleImages[i].src} srcset={exampleImages[i].srcset} sizes="(max-width: 900px) 100vw, 33vw" alt={t.exampleAlts[i]} width="1200" height="896" loading="lazy" />
+            <span class="example-card-body">
+              <h3>{t.concepts[i]}</h3>
+              <p>{exampleBodies[i]}</p>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sage" aria-labelledby="how-heading">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-number">03 / {c.nav.process}</span>
+        <h2 id="how-heading">{c.home.process}</h2>
+      </div>
+      <ol class="steps-strip">
+        {t.steps3.map((step, i) => (
+          <li>
+            <span class="step-no">0{i + 1}</span>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </li>
+        ))}
+      </ol>
+      <p><a class="btn btn--ghost btn--on-sage" href={path(lang, 'process')}>{c.nav.process} <span class="arrow" aria-hidden="true">↗</span></a></p>
+    </div>
+  </section>
+
+  <section class="cta-band" aria-labelledby="cta-heading">
+    <div class="container split">
+      <div>
+        <h2 id="cta-heading">{c.home.closing}</h2>
+        <ul class="checklist">
+          <li>{quoteFields[4]}</li>
+          <li>{quoteFields[5]}</li>
+          <li>{quoteFields[7]}</li>
+        </ul>
+      </div>
+      <div>
+        <a class="btn btn--dark" href={path(lang, 'quote')}>{c.nav.quote} <span class="arrow" aria-hidden="true">↗</span></a>
+        <p class="cta-email"><a href={`mailto:${email}`}>{email}</a></p>
+      </div>
+    </div>
+  </section>
+</Layout>

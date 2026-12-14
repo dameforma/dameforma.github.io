@@ -1,6 +1,46 @@
 ---
 import '../styles/global.css';
+import { langs, path } from '../data/content';
 import { getUi } from '../data/ui';
-const t = getUi('es');
+
+const copy = Object.fromEntries(langs.map((lang) => {
+  const t = getUi(lang);
+  return [lang, { title: t.notFoundTitle, body: t.notFoundBody, backHome: t.backHome, home: path(lang, 'home') }];
+}));
 ---
-<!doctype html><html lang="es"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width" /><meta name="robots" content="noindex" /><title>DAMEFORMA — 404</title></head><body><main class="not-found container"><div><span class="eyebrow">404 / DAMEFORMA</span><h1>{t.notFoundTitle}</h1><p class="lede">{t.notFoundBody}</p><a class="btn btn--dark" href="/es">{t.backHome} <span class="arrow">↗</span></a></div></main></body></html>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>DAMEFORMA — 404</title>
+  </head>
+  <body>
+    <main class="not-found container" id="main">
+      <div>
+        <span class="eyebrow">404 / DAMEFORMA</span>
+        <h1 id="nf-title">{copy.es.title}</h1>
+        <p class="lede" id="nf-body">{copy.es.body}</p>
+        <p class="nf-links">
+          <a class="btn btn--dark" href="/es/" data-nf-lang="es">ES</a>
+          <a class="btn btn--ghost" href="/gl/" data-nf-lang="gl">GL</a>
+          <a class="btn btn--ghost" href="/en/" data-nf-lang="en">EN</a>
+        </p>
+        <p><a class="text-link" id="nf-quote" href="/es/quote/">Solicitar presupuesto</a></p>
+      </div>
+    </main>
+    <script define:vars={{ copy }}>
+      const segment = location.pathname.split('/').filter(Boolean)[0];
+      const lang = copy[segment] ? segment : 'es';
+      document.documentElement.lang = lang;
+      const entry = copy[lang];
+      const titleEl = document.getElementById('nf-title');
+      const bodyEl = document.getElementById('nf-body');
+      if (titleEl && entry) titleEl.textContent = entry.title;
+      if (bodyEl && entry) bodyEl.textContent = entry.body;
+      const quote = document.getElementById('nf-quote');
+      if (quote) quote.href = `/${lang}/quote/`;
+    </script>
+  </body>
+</html>

@@ -1,4 +1,48 @@
 ---
-import { getContent, path, type Lang } from '../data/content'; const {lang}=Astro.props as {lang:Lang}; const c=getContent(lang,'home'); const hasAnalytics=Boolean(import.meta.env.PUBLIC_GTM_ID);
+import Logo from './Logo.astro';
+import { getContent, path, SERVICE_PAGES, CONTACT_EMAIL, type Lang } from '../data/content';
+import { getUi } from '../data/ui';
+
+const { lang } = Astro.props as { lang: Lang };
+const c = getContent(lang, 'home');
+const t = getUi(lang);
+const hasAnalytics = Boolean(import.meta.env.PUBLIC_GTM_ID);
+const email = import.meta.env.PUBLIC_CONTACT_EMAIL || CONTACT_EMAIL;
+const servicesLabel = lang === 'en' ? 'Services' : lang === 'gl' ? 'Servizos' : 'Servicios';
+const explore: Array<[keyof typeof c.nav, string]> = [
+  ['solutions', path(lang, 'solutions')],
+  ['projects', path(lang, 'projects')],
+  ['companies', path(lang, 'companies')],
+  ['process', path(lang, 'process')],
+  ['quote', path(lang, 'quote')],
+  ['faq', path(lang, 'faq')]
+];
 ---
-<footer class="footer"><div class="container footer-grid"><div><a class="logo logo--image logo--footer" href={path(lang,'home')} aria-label={lang==='en'?'DAMEFORMA home':lang==='gl'?'DAMEFORMA, inicio':'DAMEFORMA, inicio'}><img src="/images/brand/dameforma-brand-mark-transparent.png" alt="DAMEFORMA" width="415" height="397" loading="lazy" /></a><p>{c.footer}</p></div><div class="footer-links"><a href={path(lang,'solutions')}>{c.nav.solutions}</a><a href={path(lang,'projects')}>{c.nav.projects}</a><a href={path(lang,'process')}>{c.nav.process}</a></div><div class="footer-links"><a href={path(lang,'companies')}>{c.nav.companies}</a><a href={path(lang,'quote')}>{c.nav.quote}</a><a href={path(lang,'faq')}>{c.nav.faq}</a></div><div class="footer-links footer-links--legal"><a href={path(lang,'legal')}>{lang==='en'?'Legal notice':lang==='gl'?'Aviso legal':'Aviso legal'}</a><a href={path(lang,'privacy')}>{lang==='en'?'Privacy policy':lang==='gl'?'Política de privacidade':'Privacidad'}</a><a href={path(lang,'cookies')}>{lang==='en'?'Cookie policy':lang==='gl'?'Política de cookies':'Cookies'}</a>{hasAnalytics && <button type="button" class="footer-settings" data-open-analytics>{lang==='en'?'Analytics settings':lang==='gl'?'Configurar analítica':'Configurar analítica'}</button>}</div></div><div class="container fineprint"><span>{c.location}</span><span>{c.legal}</span></div></footer>
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <Logo lang={lang} variant="footer" />
+      <p class="footer-tagline">{t.footerTagline}</p>
+      <p>{c.footer}</p>
+      <p><a class="footer-email" href={`mailto:${email}`}>{email}</a></p>
+    </div>
+    <nav class="footer-links" aria-label={t.footerNav}>
+      <span class="footer-heading">{t.footerNav}</span>
+      {explore.map(([key, href]) => <a href={href}>{c.nav[key]}</a>)}
+    </nav>
+    <nav class="footer-links" aria-label={servicesLabel}>
+      <span class="footer-heading">{servicesLabel}</span>
+      {SERVICE_PAGES.map((key) => <a href={path(lang, key)}>{getContent(lang, key).title}</a>)}
+    </nav>
+    <nav class="footer-links footer-links--legal" aria-label={lang === 'en' ? 'Legal' : lang === 'gl' ? 'Legal' : 'Legal'}>
+      <a href={path(lang, 'legal')}>{getContent(lang, 'legal').title}</a>
+      <a href={path(lang, 'privacy')}>{getContent(lang, 'privacy').title}</a>
+      <a href={path(lang, 'cookies')}>{getContent(lang, 'cookies').title}</a>
+      {hasAnalytics && <button type="button" class="footer-settings" data-open-analytics>{lang === 'en' ? 'Analytics settings' : lang === 'gl' ? 'Configurar analítica' : 'Configurar analítica'}</button>}
+    </nav>
+  </div>
+  <div class="container fineprint">
+    <span>{c.location}</span>
+    <span>{c.legal}</span>
+  </div>
+</footer>

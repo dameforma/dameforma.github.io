@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://dameforma.github.io/sitemap-index.xml

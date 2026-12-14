@@ -3,27 +3,139 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Analytics from '../components/Analytics.astro';
-import { type Lang, type PageKey, getContent, path, langs } from '../data/content';
-const { lang, page = 'home', title, description } = Astro.props as { lang: Lang; page?: PageKey; title?: string; description?: string };
+import { type Lang, type PageKey, getContent, path, langs, SERVICE_PAGES, CONTACT_EMAIL } from '../data/content';
+import { seo } from '../data/seo';
+import { faq } from '../data/faq';
+import { getUi } from '../data/ui';
+
+const { lang, page = 'home' } = Astro.props as { lang: Lang; page?: PageKey };
 const c = getContent(lang, page);
-const pageData = (c[page] as any) || {};
-const seoTitles: Record<PageKey,string> = {
-  home: lang==='en'?'Product design, 3D printing & prototyping | DAMEFORMA':lang==='gl'?'Deseño de produto e impresión 3D | DAMEFORMA':'Diseño de producto e impresión 3D | DAMEFORMA',
-  '3d-printing':lang==='en'?'Custom 3D printing from Vigo | DAMEFORMA':lang==='gl'?'Impresión 3D á medida desde Vigo | DAMEFORMA':'Impresión 3D a medida desde Vigo | DAMEFORMA',
-  prototyping:lang==='en'?'Rapid prototyping for businesses | DAMEFORMA':lang==='gl'?'Prototipado rápido para empresas | DAMEFORMA':'Prototipado para empresas | DAMEFORMA',
-  solutions:`${pageData.title} | DAMEFORMA`, business:`${pageData.title} | DAMEFORMA`, modular:`${pageData.title} | DAMEFORMA`, textile:`${pageData.title} | DAMEFORMA`, events:`${pageData.title} | DAMEFORMA`, engineering:`${pageData.title} | DAMEFORMA`, projects:`${pageData.title} | DAMEFORMA`, companies:`${pageData.title} | DAMEFORMA`, process:`${pageData.title} | DAMEFORMA`, quote:`${pageData.title} | DAMEFORMA`, faq:`${pageData.title} | DAMEFORMA`, legal:`${pageData.title} | DAMEFORMA`, privacy:`${pageData.title} | DAMEFORMA`, cookies:`${pageData.title} | DAMEFORMA`
-};
-const siteTitle = title || seoTitles[page];
-const homeDescriptions: Record<Lang,string> = {
-  es:'Diseño de producto, impresión 3D y prototipado desde Vigo. Servicio remoto para empresas y particulares de España y Europa.',
-  gl:'Deseño de produto, impresión 3D e prototipado desde Vigo. Servizo remoto para empresas e particulares de España e Europa.',
-  en:'Product design, 3D printing and prototyping from Vigo. Remote service for businesses and individuals across Spain and Europe.'
-};
-const siteDescription = description || (page==='home' ? homeDescriptions[lang] : pageData.intro || c.footer);
+const t = getUi(lang);
+const pageData = (c[page] as Record<string, unknown>) || {};
+const siteTitle = seo[lang][page].title;
+const siteDescription = seo[lang][page].description;
 const siteUrl = import.meta.env.PUBLIC_SITE_URL || 'https://dameforma.github.io';
-const canonical = new URL(path(lang,page), siteUrl);
+const canonical = new URL(path(lang, page), siteUrl);
 const verification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
-const schema = { '@context':'https://schema.org', '@type':'ProfessionalService', name:'DAMEFORMA', description:siteDescription, url:canonical, logo:new URL('/images/brand/dameforma-logo-horizontal.webp',siteUrl), areaServed:[{ '@type':'City',name:'Vigo' },{ '@type':'AdministrativeArea',name:'Galicia' },{ '@type':'Country',name:'Spain' },{ '@type':'Place',name:'Europe' }], serviceType:lang==='en'?['Product design','3D printing','Rapid prototyping','Small-batch manufacturing']:lang==='gl'?['Deseño de produto','Impresión 3D','Prototipado rápido','Fabricación de pequenas series']:['Diseño de producto','Impresión 3D','Prototipado rápido','Fabricación de pequeñas series'], inLanguage:lang };
-const breadcrumb = page === 'home' ? null : { '@context':'https://schema.org', '@type':'BreadcrumbList', itemListElement:[{ '@type':'ListItem', position:1, name:c.nav.home, item:new URL(path(lang,'home'),siteUrl) },{ '@type':'ListItem', position:2, name:siteTitle, item:canonical }] };
+const email = import.meta.env.PUBLIC_CONTACT_EMAIL || CONTACT_EMAIL;
+
+const orgUrl = new URL('/es/', siteUrl);
+const orgId = `${orgUrl.href}#organization`;
+const knowsAbout: Record<Lang, string[]> = {
+  es: ['Diseño de producto', 'Impresión 3D', 'Prototipado rápido', 'Fabricación de pequeñas series', 'Piezas de sustitución y adaptadores', 'Sistemas modulares a medida', 'Personalización textil'],
+  gl: ['Deseño de produto', 'Impresión 3D', 'Prototipado rápido', 'Fabricación de pequenas series', 'Pezas de substitución e adaptadores', 'Sistemas modulares á medida', 'Personalización téxtil'],
+  en: ['Product design', '3D printing', 'Rapid prototyping', 'Small-batch manufacturing', 'Replacement parts and adapters', 'Custom modular systems', 'Textile customisation']
+};
+const slogan: Record<Lang, string> = {
+  es: 'Hay cosas que no se encuentran. Se diseñan.',
+  gl: 'Hai cousas que non se atopan. Deseñanse.',
+  en: 'Some things can’t be found. They have to be designed.'
+};
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': orgId,
+  name: 'DAMEFORMA',
+  url: orgUrl.href,
+  logo: { '@type': 'ImageObject', url: new URL('/images/brand/dameforma-logo-lockup.png', siteUrl).href, width: 840, height: 252, caption: 'DAMEFORMA' },
+  description: seo[lang].home.description,
+  slogan: slogan[lang],
+  email,
+  areaServed: [
+    { '@type': 'City', name: 'Vigo' },
+    { '@type': 'AdministrativeArea', name: 'Galicia' },
+    { '@type': 'Country', name: 'Spain' }
+  ],
+  availableLanguage: ['es', 'gl', 'en'],
+  inLanguage: ['es', 'gl', 'en'],
+  knowsAbout: knowsAbout[lang],
+  contactPoint: { '@type': 'ContactPoint', email, availableLanguage: ['es', 'gl', 'en'], areaServed: 'Europe' },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    itemListElement: SERVICE_PAGES.map((key) => ({
+      '@type': 'Service',
+      '@id': `${new URL(path(lang, key), siteUrl).href}#service`,
+      name: getContent(lang, key).title,
+      serviceType: getContent(lang, key).title,
+      provider: { '@id': orgId },
+      url: new URL(path(lang, key), siteUrl).href,
+      inLanguage: lang
+    }))
+  }
+};
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${new URL('/', siteUrl).href}#website`,
+  name: 'DAMEFORMA',
+  url: orgUrl.href,
+  publisher: { '@id': orgId },
+  inLanguage: ['es', 'gl', 'en']
+};
+const faqSchema = page === 'faq' ? {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq[lang].map(([question, answer]) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: { '@type': 'Answer', text: answer }
+  }))
+} : null;
+const breadcrumb = page === 'home' ? null : {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: c.nav.home, item: new URL(path(lang, 'home'), siteUrl).href },
+    { '@type': 'ListItem', position: 2, name: String(pageData.title || siteTitle), item: canonical.href }
+  ]
+};
+const ogImage = new URL(`/og-${lang}.png`, siteUrl);
+const ogLocale = lang === 'en' ? 'en_GB' : lang === 'gl' ? 'gl_ES' : 'es_ES';
+const ogAlternates = langs.filter((l) => l !== lang).map((l) => (l === 'en' ? 'en_GB' : l === 'gl' ? 'gl_ES' : 'es_ES'));
 ---
-<!doctype html><html lang={lang}><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width" /><meta name="description" content={siteDescription} /><meta name="robots" content="index,follow" /><meta name="theme-color" content="#182C36" /><link rel="canonical" href={canonical} /><meta property="og:site_name" content="DAMEFORMA" /><meta property="og:title" content={siteTitle} /><meta property="og:description" content={siteDescription} /><meta property="og:type" content="website" /><meta property="og:url" content={canonical} /><meta property="og:locale" content={lang === 'en' ? 'en_GB' : lang === 'gl' ? 'gl_ES' : 'es_ES'} /><meta property="og:image" content={new URL('/og.svg',siteUrl)} /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={siteTitle} /><meta name="twitter:description" content={siteDescription} /><meta name="twitter:image" content={new URL('/og.svg',siteUrl)} />{verification && <meta name="google-site-verification" content={verification} />}{langs.map((l)=><link rel="alternate" hreflang={l} href={new URL(path(l,page),siteUrl)} />)}<link rel="alternate" hreflang="x-default" href={new URL(path('es',page),siteUrl)} /><link rel="icon" href="/images/brand/dameforma-brand-mark-transparent.png" type="image/png" sizes="415x397" /><link rel="apple-touch-icon" href="/images/brand/dameforma-brand-mark-transparent.png" /><script type="application/ld+json" set:html={JSON.stringify(schema)} />{breadcrumb && <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />}<title>{siteTitle}</title></head><body><Header lang={lang} page={page} /><main><slot /></main><Footer lang={lang} /><Analytics lang={lang} /></body></html>
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={siteDescription} />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#182C36" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:site_name" content="DAMEFORMA" />
+    <meta property="og:title" content={siteTitle} />
+    <meta property="og:description" content={siteDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ogLocale} />
+    {ogAlternates.map((locale) => <meta property="og:locale:alternate" content={locale} />)}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content={`DAMEFORMA — ${slogan[lang]}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={siteTitle} />
+    <meta name="twitter:description" content={siteDescription} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={`DAMEFORMA — ${slogan[lang]}`} />
+    {verification && <meta name="google-site-verification" content={verification} />}
+    {langs.map((l) => <link rel="alternate" hreflang={l} href={new URL(path(l, page), siteUrl)} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(path('es', page), siteUrl)} />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/images/brand/favicon-48.png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+    {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
+    {breadcrumb && <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />}
+    <title>{siteTitle}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t.skipLink}</a>
+    <Header lang={lang} page={page} />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer lang={lang} />
+    <Analytics lang={lang} />
+  </body>
+</html>
