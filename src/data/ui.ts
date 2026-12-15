@@ -15,7 +15,7 @@ export const ui = {
       { title: 'Una primera versión para probar', examples: ['Un prototipo para validar tu idea', 'Comprobar encaje y uso', 'Ajustar antes de fabricar en serio'], links: ['prototyping', 'solutions'] as PageKey[] }
     ],
     steps3: [
-      { title: 'Cuéntanoslo', body: 'Una foto, unas medidas, la pieza original o simplemente un problema.' },
+      { title: 'Cuéntanoslo', body: 'Una foto, unas medidas o simplemente un problema: cuéntanos qué tienes, también un archivo STL si ya lo tienes.' },
       { title: 'Lo diseñamos y lo validas', body: 'Preparamos la propuesta y ajustamos contigo antes de fabricar.' },
       { title: 'Lo fabricamos y te lo entregamos', body: 'Convertimos el diseño validado en un objeto útil, listo para usar.' }
     ],
@@ -46,7 +46,7 @@ export const ui = {
       { title: 'Unha primeira versión para probar', examples: ['Un prototipo para validar a túa idea', 'Comprobar encaixe e uso', 'Axustar antes de fabricar en serio'], links: ['prototyping', 'solutions'] as PageKey[] }
     ],
     steps3: [
-      { title: 'Cóntanoslo', body: 'Unha foto, unhas medidas, a peza orixinal ou simplemente un problema.' },
+      { title: 'Cóntanoslo', body: 'Unha foto, unhas medidas ou simplemente un problema: cóntanos que tes, tamén un arquivo STL se xa o tes.' },
       { title: 'Deseñámolo e valídaslo', body: 'Preparamos a proposta e axustamos contigo antes de fabricar.' },
       { title: 'Fabricámolo e entregámolo', body: 'Convertimos o deseño validado nun obxecto útil, listo para usar.' }
     ],
@@ -77,7 +77,7 @@ export const ui = {
       { title: 'A first version to test', examples: ['A prototype to validate your idea', 'Check fit and use', 'Refine before making for real'], links: ['prototyping', 'solutions'] as PageKey[] }
     ],
     steps3: [
-      { title: 'Tell us about it', body: 'A photo, some measurements, the original part or simply a problem.' },
+      { title: 'Tell us about it', body: 'A photo, some measurements or simply a problem: tell us what you have, including an STL file if you already have one.' },
       { title: 'We design it and you validate it', body: 'We shape the proposal and refine it with you before making.' },
       { title: 'We make it and deliver it', body: 'We turn the validated design into a useful object, ready to use.' }
     ],

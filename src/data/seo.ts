@@ -5,7 +5,7 @@ export interface SeoEntry { title: string; description: string }
 /** Keyword-led titles (≤~60 chars) and dedicated meta descriptions (~135–160 chars) per page × locale. */
 export const seo: Record<Lang, Record<PageKey, SeoEntry>> = {
   es: {
-    home: { title: 'Diseño de producto e impresión 3D desde Vigo | DAMEFORMA', description: 'DAMEFORMA diseña y fabrica piezas a medida en Vigo: impresión 3D, prototipado y pequeñas series para empresas y particulares de España y Europa.' },
+    home: { title: 'Diseño de producto e impresión 3D desde Vigo | DAMEFORMA', description: 'DAMEFORMA diseña y fabrica piezas a medida en Vigo: impresión 3D online, prototipado y pequeñas series para empresas y particulares de España y Europa.' },
     solutions: { title: 'Diseño, impresión 3D y prototipado a medida | DAMEFORMA', description: 'Servicios de diseño de producto, impresión 3D y prototipado a medida desde Vigo, en remoto para España y Europa. Empieza con una foto o unas medidas.' },
     business: { title: 'Piezas y accesorios a medida para negocios | DAMEFORMA', description: 'Soportes, expositores, señalética y adaptadores a medida para negocios: objetos funcionales que mejoran tu espacio y la experiencia de tus clientes.' },
     modular: { title: 'Organizadores y sistemas modulares a medida | DAMEFORMA', description: 'Organizadores, bandejas y sistemas modulares hechos a medida para tu casa, escritorio o taller. Diseñados según tu espacio y tu manera de trabajar.' },
@@ -24,7 +24,7 @@ export const seo: Record<Lang, Record<PageKey, SeoEntry>> = {
     cookies: { title: 'Política de cookies | DAMEFORMA', description: 'Política de cookies de DAMEFORMA: la analítica opcional solo se activa con tu consentimiento y puedes cambiar tu elección cuando quieras.' }
   },
   gl: {
-    home: { title: 'Deseño de produto e impresión 3D desde Vigo | DAMEFORMA', description: 'DAMEFORMA deseña e fabrica pezas á medida en Vigo: impresión 3D, prototipado e pequenas series para empresas e particulares de España e Europa.' },
+    home: { title: 'Deseño de produto e impresión 3D desde Vigo | DAMEFORMA', description: 'DAMEFORMA deseña e fabrica pezas á medida en Vigo: impresión 3D en liña, prototipado e pequenas series para empresas e particulares de España e Europa.' },
     solutions: { title: 'Deseño, impresión 3D e prototipado á medida | DAMEFORMA', description: 'Servizos de deseño de produto, impresión 3D e prototipado á medida desde Vigo, en remoto para España e Europa. Comeza cunha foto ou unhas medidas.' },
     business: { title: 'Pezas e accesorios á medida para negocios | DAMEFORMA', description: 'Soportes, expositores, sinalética e adaptadores á medida para negocios: obxectos funcionais que melloran o teu espazo e a experiencia dos clientes.' },
     modular: { title: 'Organizadores e sistemas modulares á medida | DAMEFORMA', description: 'Organizadores, bandexas e sistemas modulares feitos á medida para a túa casa, escritorio ou obradoiro. Deseñados segundo o teu espazo e traballo.' },
@@ -43,7 +43,7 @@ export const seo: Record<Lang, Record<PageKey, SeoEntry>> = {
     cookies: { title: 'Política de cookies | DAMEFORMA', description: 'Política de cookies de DAMEFORMA: a analítica opcional só se activa co teu consentimento e podes cambiar a túa elección cando queiras.' }
   },
   en: {
-    home: { title: 'Product design & 3D printing from Vigo | DAMEFORMA', description: 'DAMEFORMA designs and makes custom parts in Vigo: 3D printing, prototyping and small batches for businesses and individuals across Spain and Europe.' },
+    home: { title: 'Product design & 3D printing from Vigo | DAMEFORMA', description: 'DAMEFORMA designs and makes custom parts in Vigo: online 3D printing, prototyping and small batches for businesses and individuals across Spain and Europe.' },
     solutions: { title: 'Custom design, 3D printing & prototyping | DAMEFORMA', description: 'Product design, 3D printing and prototyping services made to measure from Vigo, remotely for Spain and Europe. Start with a photo or measurements.' },
     business: { title: 'Custom parts & accessories for businesses | DAMEFORMA', description: 'Custom stands, displays, signage and adapters for businesses: functional objects that improve your space and your customers’ experience.' },
     modular: { title: 'Custom organisers & modular systems | DAMEFORMA', description: 'Organisers, trays and modular systems made to measure for your home, desk or workshop. Designed around your space and your way of working.' },

@@ -70,6 +70,7 @@ hospitality, workshops, studios, brands and organisations.
 - How is a quote calculated? Design time, materials, making, quantity and any validation required.
 - Can you make pieces for a wedding or event? Yes: cake toppers, place cards, table numbers, ring holders/boxes, signage and guest favours. Tell us what you need, approximate quantities and your date, and we will assess your case.
 - I already have an STL file — can you print it? Yes, if it is yours or you have a licence to print it, we assess it and print it as-is; if you have no file, we design it with you from an idea, a photo or a reference.
+- Do you ship across Spain and Europe? We work remotely from Vigo and coordinate delivery across Spain and Europe.
 
 ## Quote requests (/es/quote/)
 Prepare: name, email, company (optional), project type, description of the need,
