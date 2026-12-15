@@ -47,7 +47,7 @@ else {
 }
 
 // --- llms.txt / llms-full.txt / OG / favicon presence in dist ---
-for (const file of ['llms.txt', 'llms-full.txt', 'og-es.png', 'og-gl.png', 'og-en.png', 'favicon.ico', 'images/brand/apple-touch-icon.png', 'images/brand/dameforma-logo-lockup.png']) {
+for (const file of ['llms.txt', 'llms-full.txt', 'og-es.png', 'og-gl.png', 'og-en.png', 'og-events-es.jpg', 'og-events-gl.jpg', 'og-events-en.jpg', 'favicon.ico', 'images/brand/apple-touch-icon.png', 'images/brand/dameforma-logo-lockup.png']) {
   if (!existsSync(join(dist, file))) fail(`Missing deployed asset: ${file}`);
 }
 if (existsSync(join(dist, 'llms.txt'))) {
@@ -134,6 +134,7 @@ for (const locale of locales) {
       if (arts !== 8) fail(`${label}: events page should list 8 offerings, found ${arts} articles`);
       if (!html.includes('custom-display-concept.webp')) fail(`${label}: events visual image missing`);
       if (!html.includes('event-intake')) fail(`${label}: events intake checklist missing`);
+      if (!html.includes(`/og-events-${locale}.jpg`)) fail(`${label}: events OG image missing`);
     }
   }
 }
