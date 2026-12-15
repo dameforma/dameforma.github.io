@@ -123,3 +123,23 @@ body{overflow-x:clip}
 .event-intake{background:rgba(105,124,114,.12);border-left:3px solid var(--amber);padding:22px 26px;margin-top:36px}
 .event-intake h3{margin-bottom:10px}
 .event-intake p{margin:10px 0 0}
+/* Instagram carousel (homepage): static cards, horizontal scroll-snap, no third-party scripts */
+.ig-section{background:var(--paper)}
+.ig-carousel{margin-top:44px}
+.ig-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin;scrollbar-color:var(--sage) transparent}
+.ig-track::-webkit-scrollbar{height:8px}
+.ig-track::-webkit-scrollbar-thumb{background:var(--sage)}
+.ig-card{flex:0 0 min(320px,82vw);scroll-snap-align:start;display:block;background:var(--ink);color:var(--paper);overflow:hidden;text-decoration:none;transition:transform .28s ease}
+.ig-card img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--sage)}
+.ig-card-body{padding:20px 22px 22px;display:grid;gap:8px}
+.ig-card-body small{font-weight:700;color:var(--amber);letter-spacing:.06em}
+.ig-card-body h3{font-size:1.25rem}
+.ig-view{font-weight:700;font-size:.9rem}
+.ig-card:hover{transform:translateY(-5px)}
+.ig-card:hover h3{text-decoration:underline;text-underline-offset:4px}
+.ig-card--follow{background:var(--sage)}
+.ig-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}
+.ig-controls .btn{padding:10px 16px}
+.ig-profile-link{margin-left:auto}
+@media(max-width:620px){.ig-profile-link{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.ig-card{transition:none}.ig-track{scroll-behavior:auto!important}}
