@@ -143,14 +143,14 @@ for (const locale of locales) {
   if (!html.includes('at-glance')) fail(`${locale}/home: at-a-glance block missing`);
 }
 
-// --- FAQ parity: 6 visible Q&A + FAQPage schema, GL quote-calculation present ---
+// --- FAQ parity: 8 visible Q&A + FAQPage schema, GL quote-calculation present ---
 for (const locale of locales) {
   const html = read(routeFile(locale, 'faq'));
   const details = (html.match(/<details>/g) || []).length;
-  if (details !== 6) fail(`${locale}/faq: expected 6 visible Q&A, found ${details}`);
+  if (details !== 8) fail(`${locale}/faq: expected 8 visible Q&A, found ${details}`);
   if (!html.includes('"@type":"FAQPage"')) fail(`${locale}/faq: FAQPage schema missing`);
   const schemaCount = (html.match(/"@type":"Question"/g) || []).length;
-  if (schemaCount !== 6) fail(`${locale}/faq: FAQPage schema should carry 6 questions, found ${schemaCount}`);
+  if (schemaCount !== 8) fail(`${locale}/faq: FAQPage schema should carry 8 questions, found ${schemaCount}`);
 }
 if (!stripTags(read(routeFile('gl', 'faq'))).includes('Como se calcula un orzamento')) fail('gl/faq: missing quote-calculation answer');
 if (stripTags(read(routeFile('gl', 'engineering'))).includes('Peças')) fail('gl/engineering: Portuguese "Peças" still present');

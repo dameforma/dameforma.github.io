@@ -73,6 +73,12 @@ const readPrivacy = lang === 'en' ? 'Read the privacy policy' : lang === 'gl' ? 
             </article>
           ))}
         </div>
+        {page === 'events' && (
+          <figure class="service-visual">
+            <img src="/images/custom-display-concept.webp" srcset="/images/custom-display-concept-600.webp 600w, /images/custom-display-concept-900.webp 900w, /images/custom-display-concept.webp 1200w" sizes="(max-width: 900px) 100vw, 900px" alt={t.weddingAlt} width="1200" height="896" loading="lazy" />
+            <figcaption>{c.concept}</figcaption>
+          </figure>
+        )}
       </div>
     </section>
   )}

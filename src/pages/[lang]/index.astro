@@ -84,6 +84,13 @@ const exampleBodies = [t.conceptDescription, t.projectNote, t.projectPiece];
             </span>
           </a>
         ))}
+        <a class="example-card" href={path(lang, 'events')}>
+          <img src="/images/custom-display-concept.webp" srcset="/images/custom-display-concept-600.webp 600w, /images/custom-display-concept-900.webp 900w, /images/custom-display-concept.webp 1200w" sizes="(max-width: 900px) 100vw, 33vw" alt={t.weddingAlt} width="1200" height="896" loading="lazy" />
+          <span class="example-card-body">
+            <h3>{t.weddingConcept}</h3>
+            <p>{t.weddingBody}</p>
+          </span>
+        </a>
       </div>
     </div>
   </section>
