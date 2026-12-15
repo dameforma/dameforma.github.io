@@ -21,7 +21,8 @@ customer experience.
 ### Custom 3D printing from Vigo (/es/3d-printing/)
 Functional custom parts; adapters and replacements for parts that are no longer sold;
 enclosures and components; short runs to test or sell. Each need is assessed before
-recommending process and material.
+recommending process and material. Printing is FDM with filaments such as PLA, PETG,
+ABS, ASA, flexible TPU, PC and PA (nylon), including carbon-fibre composites when needed.
 
 ### Rapid prototyping for businesses and products (/es/prototyping/)
 Functional prototypes to test; first product versions; validate fit, use and materials;
@@ -32,7 +33,9 @@ Drawer organisers; trays and dividers; desk and workshop systems; custom modular
 
 ### Engineering and prototyping (/es/engineering/)
 CAD design and 3D modelling; replacement parts and adapters; jigs (custom tools and
-templates), templates and enclosures; functional prototypes and small batches.
+templates), templates and enclosures; functional prototypes and small batches;
+prototypes with electronics (enclosures, mounts and holders for ESP32, Arduino or
+Raspberry Pi boards, and functional prototypes combining printed parts with electronics).
 
 ### Textile customisation and design (/es/textile/)
 Patches and applications; emblems and accessories; adaptations for creative projects;
@@ -71,6 +74,8 @@ hospitality, workshops, studios, brands and organisations.
 - Can you make pieces for a wedding or event? Yes: cake toppers, place cards, table numbers, ring holders/boxes, signage and guest favours. Tell us what you need, approximate quantities and your date, and we will assess your case.
 - I already have an STL file — can you print it? Yes, if it is yours or you have a licence to print it, we assess it and print it as-is; if you have no file, we design it with you from an idea, a photo or a reference.
 - Do you ship across Spain and Europe? We work remotely from Vigo and coordinate delivery across Spain and Europe.
+- What materials do you print with? FDM filaments such as PLA, PETG, ABS, ASA, flexible TPU, PC and PA (nylon), including carbon-fibre composites, chosen by use (strength, flexibility, temperature, outdoor).
+- Can you combine the printed part with electronics? Yes: enclosures, mounts and holders for ESP32, Arduino or Raspberry Pi boards, and functional prototypes integrating electronics.
 
 ## Quote requests (/es/quote/)
 Prepare: name, email, company (optional), project type, description of the need,

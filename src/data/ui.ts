@@ -7,7 +7,7 @@ export const ui = {
     langNames: { es: 'Español', gl: 'Galego', en: 'English' } as Record<Lang, string>,
     viewConcept: 'Ver ejemplo relacionado', examplesAll: 'Ver todos los ejemplos', processBlurb: 'Tú traes el contexto. Nosotros aportamos el criterio de diseño y la fabricación.',
     atGlanceTitle: 'DAMEFORMA, de un vistazo',
-    atGlance: ['Estudio de diseño de producto, impresión 3D y prototipado con base en Vigo', 'Trabajamos en remoto para empresas y particulares de España y Europa', 'Piezas únicas y pequeñas series: del prototipo a la pieza final', 'Empieza con una idea, una foto o unas medidas — no necesitas un archivo 3D', 'Idiomas: español, galego e inglés'],
+    atGlance: ['Estudio de diseño de producto, impresión 3D y prototipado con base en Vigo', 'Trabajamos en remoto para empresas y particulares de España y Europa', 'Piezas únicas y pequeñas series: del prototipo a la pieza final', 'Impresión 3D FDM: PLA, PETG, ABS, ASA, TPU, PC y nailon, con fibra de carbono cuando hace falta', 'Prototipos con electrónica: ESP32, Arduino y Raspberry Pi', 'Empieza con una idea, una foto o unas medidas — no necesitas un archivo 3D', 'Idiomas: español, galego e inglés'],
     needCards: [
       { title: 'Bodas, eventos y casa', examples: ['Un topper con vuestros nombres para la tarta', 'Marcasitios para vuestra mesa', 'Un recuerdo para cada invitado'], links: ['events', 'modular', 'textile'] as PageKey[] },
       { title: 'Para tu negocio o taller', examples: ['Un soporte para tu menú o tu QR', 'Letreros y etiquetas de tu espacio', 'Piezas para tu forma de trabajar'], links: ['business', 'companies'] as PageKey[] },
@@ -38,7 +38,7 @@ export const ui = {
     langNames: { es: 'Español', gl: 'Galego', en: 'English' } as Record<Lang, string>,
     viewConcept: 'Ver exemplo relacionado', examplesAll: 'Ver todos os exemplos', processBlurb: 'Ti achegas o contexto. Nós achegamos o criterio de deseño e a fabricación.',
     atGlanceTitle: 'DAMEFORMA, dunha ollada',
-    atGlance: ['Estudio de deseño de produto, impresión 3D e prototipado con base en Vigo', 'Traballamos en remoto para empresas e particulares de España e Europa', 'Pezas únicas e pequenas series: do prototipo á peza final', 'Comeza cunha idea, unha foto ou unhas medidas — non precisas un arquivo 3D', 'Idiomas: español, galego e inglés'],
+    atGlance: ['Estudio de deseño de produto, impresión 3D e prototipado con base en Vigo', 'Traballamos en remoto para empresas e particulares de España e Europa', 'Pezas únicas e pequenas series: do prototipo á peza final', 'Impresión 3D FDM: PLA, PETG, ABS, ASA, TPU, PC e nailon, con fibra de carbono cando fai falta', 'Prototipos con electrónica: ESP32, Arduino e Raspberry Pi', 'Comeza cunha idea, unha foto ou unhas medidas — non precisas un arquivo 3D', 'Idiomas: español, galego e inglés'],
     needCards: [
       { title: 'Bodas, eventos e casa', examples: ['Un topper cos vosos nomes para a tarta', 'Marcaprazas para a vosa mesa', 'Un recordo para cada convidado'], links: ['events', 'modular', 'textile'] as PageKey[] },
       { title: 'Para o teu negocio ou obradoiro', examples: ['Un soporte para o teu menú ou o teu QR', 'Letreiros e etiquetas do teu espazo', 'Pezas para a túa maneira de traballar'], links: ['business', 'companies'] as PageKey[] },
@@ -69,7 +69,7 @@ export const ui = {
     langNames: { es: 'Español', gl: 'Galego', en: 'English' } as Record<Lang, string>,
     viewConcept: 'See a related example', examplesAll: 'See all examples', processBlurb: 'You bring the context. We bring the design thinking and the making.',
     atGlanceTitle: 'DAMEFORMA at a glance',
-    atGlance: ['Product design, 3D printing and prototyping studio based in Vigo', 'We work remotely for businesses and individuals across Spain and Europe', 'One-off parts and small batches: from prototype to finished piece', 'Start with an idea, a photo or measurements — you don’t need a 3D file', 'Languages: Spanish, Galician and English'],
+    atGlance: ['Product design, 3D printing and prototyping studio based in Vigo', 'We work remotely for businesses and individuals across Spain and Europe', 'One-off parts and small batches: from prototype to finished piece', 'FDM 3D printing: PLA, PETG, ABS, ASA, TPU, PC and nylon, with carbon fibre when needed', 'Prototypes with electronics: ESP32, Arduino and Raspberry Pi', 'Start with an idea, a photo or measurements — you don’t need a 3D file', 'Languages: Spanish, Galician and English'],
     needCards: [
       { title: 'Weddings, events and home', examples: ['Cake topper with both your names', 'Place cards for your table', 'A keepsake for every guest'], links: ['events', 'modular', 'textile'] as PageKey[] },
       { title: 'For your business or workshop', examples: ['A stand for your menu or QR code', 'Signs and labels for your space', 'Parts for how you work'], links: ['business', 'companies'] as PageKey[] },
