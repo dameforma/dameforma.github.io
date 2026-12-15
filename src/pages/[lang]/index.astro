@@ -76,17 +76,18 @@ const exampleBodies = [t.conceptDescription, t.projectNote, t.projectPiece];
       </div>
       <div class="example-grid">
         {examplePages.map((key, i) => (
-          <a class="example-card" href={path(lang, key)}>
-            <img src={exampleImages[i].src} srcset={exampleImages[i].srcset} sizes="(max-width: 900px) 100vw, 33vw" alt={t.exampleAlts[i]} width="1200" height="896" loading="lazy" />
+          <a class="example-card" href={path(lang, key)} aria-label={t.concepts[i]}>
+            <img src={exampleImages[i].src} srcset={exampleImages[i].srcset} sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1100px) 33vw, 280px" alt="" width="1200" height="896" loading="lazy" />
             <span class="example-card-body">
               <h3>{t.concepts[i]}</h3>
               <p>{exampleBodies[i]}</p>
             </span>
           </a>
         ))}
-        <a class="example-card" href={path(lang, 'events')}>
-          <img src="/images/custom-display-concept.webp" srcset="/images/custom-display-concept-600.webp 600w, /images/custom-display-concept-900.webp 900w, /images/custom-display-concept.webp 1200w" sizes="(max-width: 900px) 100vw, 33vw" alt={t.weddingAlt} width="1200" height="896" loading="lazy" />
+        <a class="example-card" href={path(lang, 'events')} aria-label={t.weddingConcept}>
+          <img src="/images/custom-display-concept.webp" srcset="/images/custom-display-concept-600.webp 600w, /images/custom-display-concept-900.webp 900w, /images/custom-display-concept.webp 1200w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1100px) 33vw, 280px" alt="" width="1200" height="896" loading="lazy" />
           <span class="example-card-body">
+            <small>{c.concept}</small>
             <h3>{t.weddingConcept}</h3>
             <p>{t.weddingBody}</p>
           </span>

@@ -19,8 +19,8 @@ export const faq: Record<Lang, [string, string][]> = {
     ['Traballades con empresas?', 'Si. Traballamos con comercios, hostalaría, obradoiros, estudos, marcas e organizacións.'],
     ['Canto tarda un proxecto?', 'Depende da complexidade, validación e cantidade. Falaremos dun prazo realista ao entender a necesidade.'],
     ['Como se calcula un orzamento?', 'Valoramos deseño, materiais, fabricación, cantidade e a validación que poida requirir.'],
-    ['Podedes facer pezas para unha voda ou un evento?', 'Si: toppers para tartas, marcaprazas, números de mesa, soporte para os aneis, cartelería e detalles para convidados. Cóntanos que precisas, as cantidades aproximadas e a data, e valoramos o teu caso.'],
-    ['Xa teño un arquivo STL dun modelo que me gusta, podédelo imprimir?', 'Si. Se o arquivo é teu ou tes licenza para imprimilo, imprimímolo tal cal. E se non tes arquivo, deseñámolo contigo a partir dunha idea, unha foto ou unha referencia.']
+    ['Podedes facer pezas para unha voda ou un evento?', 'Si: toppers para tartas, marcaprazas, números de mesa, soporte para os aneis, sinalética e detalles para convidados. Cóntanos que precisas, as cantidades aproximadas e a data, e valoramos o teu caso.'],
+    ['Xa teño un arquivo STL dun modelo que me gusta, podedes imprimilo?', 'Si. Se o arquivo é teu ou tes licenza para imprimilo, estudámolo e imprimímolo tal cal. E se non tes arquivo, deseñámolo contigo a partir dunha idea, unha foto ou unha referencia.']
   ],
   en: [
     ['Do I need a 3D design?', 'No. You can start with an idea, a photo, an object or a few measurements.'],

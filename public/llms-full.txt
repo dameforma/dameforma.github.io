@@ -38,9 +38,16 @@ templates), templates and enclosures; functional prototypes and small batches.
 Patches and applications; emblems and accessories; adaptations for creative projects;
 proposals to validate by material and technique.
 
-### Events and keepsakes (/es/events/)
-Place cards and table numbers; toppers and custom details; trophies and recognition
-pieces; keepsakes for people and pets.
+### Weddings and events (/es/events/)
+Personalised cake toppers (names and date); place cards with each guest's name; table
+numbers, welcome signs and seating plans; ring boxes/holders; guest favours (keyrings,
+magnets, hearts); details for communions, christenings, showers and birthdays; small
+trophies, temporary signage and badge holders for company events; silhouette-style
+couple figures and keepsakes of people and pets assessed from a photo/reference. Pieces
+are designed as a matching set for the whole table. If a client already has an STL file
+that is theirs or licensed for printing, it is assessed and printed as-is; otherwise it
+is designed with them from an idea or reference. Wedding enquiries should include the
+event date, approximate quantities/tables and names.
 
 ### For businesses (/es/companies/)
 Define the need and real-world use; choose a design and manufacturing approach; develop
@@ -61,6 +68,8 @@ hospitality, workshops, studios, brands and organisations.
 - Do you work with businesses? Yes: shops, hospitality, workshops, studios, brands and organisations.
 - How long does a project take? Depends on complexity, validation and quantity; a realistic timeframe is discussed after understanding the need.
 - How is a quote calculated? Design time, materials, making, quantity and any validation required.
+- Can you make pieces for a wedding or event? Yes: cake toppers, place cards, table numbers, ring holders/boxes, signage and guest favours. Tell us what you need, approximate quantities and your date, and we will assess your case.
+- I already have an STL file — can you print it? Yes, if it is yours or you have a licence to print it, we assess it and print it as-is; if you have no file, we design it with you from an idea, a photo or a reference.
 
 ## Quote requests (/es/quote/)
 Prepare: name, email, company (optional), project type, description of the need,

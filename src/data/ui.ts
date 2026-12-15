@@ -9,7 +9,7 @@ export const ui = {
     atGlanceTitle: 'DAMEFORMA, de un vistazo',
     atGlance: ['Estudio de diseño de producto, impresión 3D y prototipado con base en Vigo', 'Trabajamos en remoto para empresas y particulares de España y Europa', 'Piezas únicas y pequeñas series: del prototipo a la pieza final', 'Empieza con una idea, una foto o unas medidas — no necesitas un archivo 3D', 'Idiomas: español, galego e inglés'],
     needCards: [
-      { title: 'Bodas, eventos y casa', examples: ['Un topper con vuestros nombres para la tarta', 'Marcasitios para vuestra mesa', 'Un recuerdo para cada invitado'], links: ['modular', 'events', 'textile'] as PageKey[] },
+      { title: 'Bodas, eventos y casa', examples: ['Un topper con vuestros nombres para la tarta', 'Marcasitios para vuestra mesa', 'Un recuerdo para cada invitado'], links: ['events', 'modular', 'textile'] as PageKey[] },
       { title: 'Para tu negocio o taller', examples: ['Un soporte para tu menú o tu QR', 'Letreros y etiquetas de tu espacio', 'Piezas para tu forma de trabajar'], links: ['business', 'companies'] as PageKey[] },
       { title: 'Esa pieza que ya no encuentras', examples: ['El repuesto que ya no venden', 'Un adaptador entre dos piezas', 'Una carcasa hecha desde cero'], links: ['engineering', '3d-printing'] as PageKey[] },
       { title: 'Una primera versión para probar', examples: ['Un prototipo para validar tu idea', 'Comprobar encaje y uso', 'Ajustar antes de fabricar en serio'], links: ['prototyping', 'solutions'] as PageKey[] }
@@ -25,6 +25,7 @@ export const ui = {
     projectPiece: 'Problema: una carcasa que no se encuentra. Objeto: una pieza diseñada desde cero para tu equipo.',
     exampleAlts: ['Imagen conceptual de soportes QR y para tablet a medida en un mostrador.', 'Imagen conceptual de un organizador modular de escritorio a medida.', 'Imagen conceptual de un prototipo de carcasa electrónica a medida.'],
     weddingConcept: 'Marcasitios y números de mesa para vuestra boda', weddingBody: 'Problema: una mesa sin personalidad. Objeto: marcasitios, número de mesa y detalles a juego para vuestro gran día.', weddingAlt: 'Imagen conceptual de una mesa de boda con marcasitio, número de mesa y detalles en forma de corazón.',
+    eventIntakeTitle: 'Para pedir presupuesto, prepara:', eventIntakeItems: ['La fecha del evento', 'Nombres: de la pareja y lista de invitados (aproximada para empezar)', 'Cantidades aproximadas (invitados y mesas)', 'Una foto de referencia o el estilo que te gusta'], eventIntakeNote: 'Revisamos nombres, fecha y diseño contigo antes de fabricar la serie.', eventsCompanyHint: '¿Evento de empresa? También hacemos piezas para eventos corporativos:',
     includesHeading: 'Qué incluye', relatedTitle: 'Servicios relacionados',
     noForm: 'Escríbenos directamente', formReady: 'Solicitud de presupuesto', quoteChecklistTitle: 'Qué preparar antes de escribirnos', whatNext: 'Recibiremos tu mensaje y te diremos cómo plantearíamos tu pieza. Prepara estos datos al máximo de lo que sepas:',
     contactFallback: 'Si prefieres, también puedes contactar directamente por email.', formNotice: 'El formulario online aún no está disponible en tu idioma. Envíanos estos datos por email, con el asunto ya preparado, y te responderemos.', externalFormNote: 'El formulario se abrirá en Google Forms. Allí podrás revisar los datos, aceptar la política de privacidad y enviar la solicitud.',
@@ -39,7 +40,7 @@ export const ui = {
     atGlanceTitle: 'DAMEFORMA, dunha ollada',
     atGlance: ['Estudio de deseño de produto, impresión 3D e prototipado con base en Vigo', 'Traballamos en remoto para empresas e particulares de España e Europa', 'Pezas únicas e pequenas series: do prototipo á peza final', 'Comeza cunha idea, unha foto ou unhas medidas — non precisas un arquivo 3D', 'Idiomas: español, galego e inglés'],
     needCards: [
-      { title: 'Bodas, eventos e casa', examples: ['Un topper cos vosos nomes para a tarta', 'Marcaprazas para a vosa mesa', 'Un recordo para cada convidado'], links: ['modular', 'events', 'textile'] as PageKey[] },
+      { title: 'Bodas, eventos e casa', examples: ['Un topper cos vosos nomes para a tarta', 'Marcaprazas para a vosa mesa', 'Un recordo para cada convidado'], links: ['events', 'modular', 'textile'] as PageKey[] },
       { title: 'Para o teu negocio ou obradoiro', examples: ['Un soporte para o teu menú ou o teu QR', 'Letreiros e etiquetas do teu espazo', 'Pezas para a túa maneira de traballar'], links: ['business', 'companies'] as PageKey[] },
       { title: 'Esa peza que xa non atopas', examples: ['A peza de reposto que xa non venden', 'Un adaptador entre dúas pezas', 'Unha carcasa feita desde cero'], links: ['engineering', '3d-printing'] as PageKey[] },
       { title: 'Unha primeira versión para probar', examples: ['Un prototipo para validar a túa idea', 'Comprobar encaixe e uso', 'Axustar antes de fabricar en serio'], links: ['prototyping', 'solutions'] as PageKey[] }
@@ -55,6 +56,7 @@ export const ui = {
     projectPiece: 'Problema: unha carcasa que non se atopa. Obxecto: unha peza deseñada desde cero para o teu equipo.',
     exampleAlts: ['Imaxe conceptual de soportes QR e para tablet á medida nun mostrador.', 'Imaxe conceptual dun organizador modular de escritorio á medida.', 'Imaxe conceptual dun prototipo de carcasa electrónica á medida.'],
     weddingConcept: 'Marcaprazas e números de mesa para a vosa voda', weddingBody: 'Problema: unha mesa sen personalidade. Obxecto: marcaprazas, número de mesa e detalles a xogo para o voso gran día.', weddingAlt: 'Imaxe conceptual dunha mesa de voda con marcaprazas, número de mesa e detalles en forma de corazón.',
+    eventIntakeTitle: 'Para pedir orzamento, prepara:', eventIntakeItems: ['A data do evento', 'Nomes: da parella e lista de convidados (aproximada para empezar)', 'Cantidades aproximadas (convidados e mesas)', 'Unha foto de referencia ou o estilo que che gusta'], eventIntakeNote: 'Revisamos nomes, data e deseño contigo antes de fabricar a serie.', eventsCompanyHint: 'Evento de empresa? Tamén facemos pezas para eventos corporativos:',
     includesHeading: 'Que inclúe', relatedTitle: 'Servizos relacionados',
     noForm: 'Escríbenos directamente', formReady: 'Solicitude de orzamento', quoteChecklistTitle: 'Que preparar antes de escribirnos', whatNext: 'Recibiremos a túa mensaxe e dirémosche como plantexaríamos a túa peza. Prepara estes datos ao máximo do que saibas:',
     contactFallback: 'Se o prefires, tamén podes contactar directamente por correo electrónico.', formNotice: 'O formulario online aínda non está dispoñible no teu idioma. Envíanos estes datos por email, co asunto xa preparado, e responderémosche.', externalFormNote: 'O formulario abrirase en Google Forms. Alí poderás revisar os datos, aceptar a política de privacidade e enviar a solicitude.',
@@ -69,7 +71,7 @@ export const ui = {
     atGlanceTitle: 'DAMEFORMA at a glance',
     atGlance: ['Product design, 3D printing and prototyping studio based in Vigo', 'We work remotely for businesses and individuals across Spain and Europe', 'One-off parts and small batches: from prototype to finished piece', 'Start with an idea, a photo or measurements — you don’t need a 3D file', 'Languages: Spanish, Galician and English'],
     needCards: [
-      { title: 'Weddings, events and home', examples: ['Cake topper with both your names', 'Place cards for your table', 'A keepsake for every guest'], links: ['modular', 'events', 'textile'] as PageKey[] },
+      { title: 'Weddings, events and home', examples: ['Cake topper with both your names', 'Place cards for your table', 'A keepsake for every guest'], links: ['events', 'modular', 'textile'] as PageKey[] },
       { title: 'For your business or workshop', examples: ['A stand for your menu or QR code', 'Signs and labels for your space', 'Parts for how you work'], links: ['business', 'companies'] as PageKey[] },
       { title: 'That part you can no longer find', examples: ['The replacement part no longer sold', 'An adapter between two parts', 'An enclosure made from scratch'], links: ['engineering', '3d-printing'] as PageKey[] },
       { title: 'A first version to test', examples: ['A prototype to validate your idea', 'Check fit and use', 'Refine before making for real'], links: ['prototyping', 'solutions'] as PageKey[] }
@@ -85,6 +87,7 @@ export const ui = {
     projectPiece: 'Problem: an enclosure that cannot be found. Object: a part designed from scratch for your equipment.',
     exampleAlts: ['Concept visual of custom QR and tablet stands for a business counter.', 'Concept visual of a modular custom desk organiser.', 'Concept visual of a custom electronic enclosure prototype.'],
     weddingConcept: 'Place cards and table numbers for your wedding', weddingBody: 'Problem: a table without personality. Object: matching place cards, table number and favours for your big day.', weddingAlt: 'Concept visual of a wedding table with a place card holder, table number and heart favours.',
+    eventIntakeTitle: 'To request a quote, prepare:', eventIntakeItems: ['The event date', 'Names: both of you plus a guest list (approximate to start)', 'Approximate quantities (guests and tables)', 'A reference photo or the style you like'], eventIntakeNote: 'We review names, date and design with you before making the batch.', eventsCompanyHint: 'Company event? We also make pieces for corporate events:',
     includesHeading: 'What this includes', relatedTitle: 'Related services',
     noForm: 'Write to us directly', formReady: 'Quote request', quoteChecklistTitle: 'What to prepare before writing to us', whatNext: 'We will receive your message and tell you how we would approach your part. Prepare these details as far as you know them:',
     contactFallback: 'If you prefer, you can also contact us directly by email.', formNotice: 'The online form is not available in your language yet. Send us these details by email with the subject already prepared, and we will reply.', externalFormNote: 'The form will open in Google Forms. There you can review the details, accept the privacy policy and submit your request.',

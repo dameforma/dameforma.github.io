@@ -56,6 +56,12 @@ if (existsSync(join(dist, 'llms.txt'))) {
     if (!llms.includes(needle)) fail(`llms.txt missing: ${needle}`);
   }
 }
+if (existsSync(join(dist, 'llms-full.txt'))) {
+  const llmsFull = read(join(dist, 'llms-full.txt'));
+  for (const needle of ['cake toppers', 'licence to print it', 'Can you make pieces for a wedding']) {
+    if (!llmsFull.includes(needle)) fail(`llms-full.txt missing wedding/STL content: ${needle}`);
+  }
+}
 
 // --- Per-page checks across all 51 routes ---
 const titlesByLocale = { es: new Map(), gl: new Map(), en: new Map() };
@@ -120,6 +126,14 @@ for (const locale of locales) {
     // Quote CTA present everywhere except quote/legal pages
     if (!['quote', 'legal', 'privacy', 'cookies'].includes(page) && !html.includes(`href="${routePath(locale, 'quote')}"`)) {
       fail(`${label}: missing quote CTA`);
+    }
+
+    // Events landing page: 8 offerings + wedding visual present/absent checks
+    if (page === 'events') {
+      const arts = (html.match(/<article>/g) || []).length;
+      if (arts !== 8) fail(`${label}: events page should list 8 offerings, found ${arts} articles`);
+      if (!html.includes('custom-display-concept.webp')) fail(`${label}: events visual image missing`);
+      if (!html.includes('event-intake')) fail(`${label}: events intake checklist missing`);
     }
   }
 }

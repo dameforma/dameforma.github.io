@@ -22,9 +22,9 @@ const email = import.meta.env.PUBLIC_CONTACT_EMAIL || CONTACT_EMAIL;
 const orgUrl = new URL('/es/', siteUrl);
 const orgId = `${orgUrl.href}#organization`;
 const knowsAbout: Record<Lang, string[]> = {
-  es: ['Diseño de producto', 'Impresión 3D', 'Prototipado rápido', 'Fabricación de pequeñas series', 'Piezas de sustitución y adaptadores', 'Sistemas modulares a medida', 'Personalización textil'],
-  gl: ['Deseño de produto', 'Impresión 3D', 'Prototipado rápido', 'Fabricación de pequenas series', 'Pezas de substitución e adaptadores', 'Sistemas modulares á medida', 'Personalización téxtil'],
-  en: ['Product design', '3D printing', 'Rapid prototyping', 'Small-batch manufacturing', 'Replacement parts and adapters', 'Custom modular systems', 'Textile customisation']
+  es: ['Diseño de producto', 'Impresión 3D', 'Prototipado rápido', 'Fabricación de pequeñas series', 'Piezas de sustitución y adaptadores', 'Sistemas modulares a medida', 'Personalización textil', 'Toppers de tarta personalizados para bodas', 'Marcasitios y detalles para invitados'],
+  gl: ['Deseño de produto', 'Impresión 3D', 'Prototipado rápido', 'Fabricación de pequenas series', 'Pezas de substitución e adaptadores', 'Sistemas modulares á medida', 'Personalización téxtil', 'Toppers de tarta personalizados para vodas', 'Marcaprazas e detalles para convidados'],
+  en: ['Product design', '3D printing', 'Rapid prototyping', 'Small-batch manufacturing', 'Replacement parts and adapters', 'Custom modular systems', 'Textile customisation', 'Personalised wedding cake toppers', 'Place cards and wedding favours']
 };
 const slogan: Record<Lang, string> = {
   es: 'Hay cosas que no se encuentran. Se diseñan.',
@@ -57,6 +57,7 @@ const schema = {
       '@id': `${new URL(path(lang, key), siteUrl).href}#service`,
       name: getContent(lang, key).title,
       serviceType: getContent(lang, key).title,
+      description: seo[lang][key].description,
       provider: { '@id': orgId },
       url: new URL(path(lang, key), siteUrl).href,
       inLanguage: lang

@@ -13,7 +13,7 @@ Quote requests: https://dameforma.github.io/es/quote/ (ES form; GL/EN via prefil
 - Organisation and modular systems: https://dameforma.github.io/es/modular/
 - Engineering and prototyping (CAD, replacement parts, jigs, enclosures): https://dameforma.github.io/es/engineering/
 - Textile customisation and design: https://dameforma.github.io/es/textile/
-- Events and keepsakes: https://dameforma.github.io/es/events/
+- Weddings and events (cake toppers, place cards, table numbers, ring boxes, guest favours, communions and corporate-event pieces; bring-your-own-STL welcome with licence): https://dameforma.github.io/es/events/
 - For businesses (custom manufacturing): https://dameforma.github.io/es/companies/
 - Process (5 steps): https://dameforma.github.io/es/process/
 - FAQ: https://dameforma.github.io/es/faq/
