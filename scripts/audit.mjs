@@ -156,6 +156,7 @@ for (const locale of locales) {
   if (!text.includes(heroTokens[locale])) fail(`${locale}/home: hero offer token "${heroTokens[locale]}" missing`);
   for (const needle of ['Vigo', '3D']) if (!text.includes(needle)) fail(`${locale}/home: hero missing "${needle}"`);
   if (!html.includes('at-glance')) fail(`${locale}/home: at-a-glance block missing`);
+  if (!html.includes('share.google/pArPsruM3qyhAk3bD')) fail(`${locale}/home: schema sameAs (Google Business Profile) missing`);
 }
 
 // --- FAQ parity: 11 visible Q&A + FAQPage schema, GL quote-calculation present ---
