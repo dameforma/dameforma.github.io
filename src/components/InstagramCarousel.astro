@@ -1,0 +1,55 @@
+---
+import { INSTAGRAM_HANDLE, INSTAGRAM_PROFILE_URL, instagramPosts } from '../data/instagram';
+import { getUi } from '../data/ui';
+import type { Lang } from '../data/content';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = getUi(lang);
+const profileUrl = import.meta.env.PUBLIC_INSTAGRAM_URL || INSTAGRAM_PROFILE_URL;
+const posts = instagramPosts.slice(0, 6);
+const regionLabel = `${t.instagramTitle} — ${INSTAGRAM_HANDLE}`;
+---
+<section class="section ig-section" aria-labelledby="instagram-heading">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-number">04 / Instagram</span>
+      <h2 id="instagram-heading">{t.instagramTitle}</h2>
+      <p class="lede">{t.instagramLead}</p>
+    </div>
+    <div class="ig-carousel">
+      <div class="ig-track" role="region" aria-label={regionLabel} tabindex="0" data-ig-track>
+        {posts.map((post) => (
+          <a class="ig-card" href={post.url} target="_blank" rel="noopener noreferrer" aria-label={`${post.title[lang]} — ${t.instagramViewPost} ${INSTAGRAM_HANDLE}`}>
+            <img src={post.image} alt={post.alt[lang]} width={post.width} height={post.height} loading="lazy" />
+            <span class="ig-card-body">
+              <small>{INSTAGRAM_HANDLE}</small>
+              <h3>{post.title[lang]}</h3>
+              <span class="ig-view">{t.instagramViewPost} <span aria-hidden="true">↗</span></span>
+            </span>
+          </a>
+        ))}
+        <a class="ig-card ig-card--follow" href={profileUrl} target="_blank" rel="noopener noreferrer" aria-label={`${t.instagramFollow} ${INSTAGRAM_HANDLE}`}>
+          <img src="/images/instagram/dia-1-dandole-forma.webp" alt="" width="900" height="1125" loading="lazy" aria-hidden="true" />
+          <span class="ig-card-body">
+            <small>{INSTAGRAM_HANDLE}</small>
+            <h3>{t.instagramFollow}</h3>
+            <span class="ig-view">@dameformasolutions <span aria-hidden="true">↗</span></span>
+          </span>
+        </a>
+      </div>
+      <div class="ig-controls">
+        <button type="button" class="btn btn--ghost ig-prev" aria-label={t.instagramPrev}>←</button>
+        <button type="button" class="btn btn--ghost ig-next" aria-label={t.instagramNext}>→</button>
+        <a class="btn btn--dark ig-profile-link" href={profileUrl} target="_blank" rel="noopener noreferrer">{t.instagramFollow} {INSTAGRAM_HANDLE} <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const track = document.querySelector('[data-ig-track]');
+  if (track) {
+    const step = () => Math.min(track.clientWidth * 0.85, 340);
+    document.querySelector('.ig-prev')?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    document.querySelector('.ig-next')?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+  }
+</script>

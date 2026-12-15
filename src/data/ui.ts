@@ -30,7 +30,8 @@ export const ui = {
     noForm: 'Escríbenos directamente', formReady: 'Solicitud de presupuesto', quoteChecklistTitle: 'Qué preparar antes de escribirnos', whatNext: 'Recibiremos tu mensaje y te diremos cómo plantearíamos tu pieza. Prepara estos datos al máximo de lo que sepas:',
     contactFallback: 'Si prefieres, también puedes contactar directamente por email.', formNotice: 'El formulario online aún no está disponible en tu idioma. Envíanos estos datos por email, con el asunto ya preparado, y te responderemos.', externalFormNote: 'El formulario se abrirá en Google Forms. Allí podrás revisar los datos, aceptar la política de privacidad y enviar la solicitud.',
     newTabNote: '(se abre en una pestaña nueva)', mailSubject: 'DAMEFORMA — Solicitud de presupuesto',
-    submitExternal: 'Abrir formulario de presupuesto', emailFallback: 'Contactar por email', notFoundTitle: 'Esta forma todavía no existe.', notFoundBody: 'La página que buscas no está disponible. Elige tu idioma para volver al inicio.', backHome: 'Volver al inicio'
+    submitExternal: 'Abrir formulario de presupuesto', emailFallback: 'Contactar por email', notFoundTitle: 'Esta forma todavía no existe.', notFoundBody: 'La página que buscas no está disponible. Elige tu idioma para volver al inicio.', backHome: 'Volver al inicio',
+    instagramTitle: 'En Instagram, día a día', instagramLead: 'El taller en marcha: piezas, pruebas y algún que otro cable rebelde. Síguenos y cuéntanos qué necesitas que hagamos.', instagramFollow: 'Seguir en Instagram', instagramViewPost: 'Ver publicación', instagramPrev: 'Publicaciones anteriores', instagramNext: 'Publicaciones siguientes'
   },
   gl: {
     logoLabel: 'DAMEFORMA, inicio', homeSuffix: ', inicio', descriptor: 'Deseño á medida · Vigo', footerTagline: 'Dámoslle forma ás túas ideas e pezas á medida.',
@@ -61,7 +62,8 @@ export const ui = {
     noForm: 'Escríbenos directamente', formReady: 'Solicitude de orzamento', quoteChecklistTitle: 'Que preparar antes de escribirnos', whatNext: 'Recibiremos a túa mensaxe e dirémosche como plantexaríamos a túa peza. Prepara estes datos ao máximo do que saibas:',
     contactFallback: 'Se o prefires, tamén podes contactar directamente por correo electrónico.', formNotice: 'O formulario online aínda non está dispoñible no teu idioma. Envíanos estes datos por email, co asunto xa preparado, e responderémosche.', externalFormNote: 'O formulario abrirase en Google Forms. Alí poderás revisar os datos, aceptar a política de privacidade e enviar a solicitude.',
     newTabNote: '(ábrase nunha lapela nova)', mailSubject: 'DAMEFORMA — Solicitude de orzamento',
-    submitExternal: 'Abrir formulario de orzamento', emailFallback: 'Contactar por email', notFoundTitle: 'Esta forma aínda non existe.', notFoundBody: 'A páxina que buscas non está dispoñible. Escolle o teu idioma para volver ao inicio.', backHome: 'Volver ao inicio'
+    submitExternal: 'Abrir formulario de orzamento', emailFallback: 'Contactar por email', notFoundTitle: 'Esta forma aínda non existe.', notFoundBody: 'A páxina que buscas non está dispoñible. Escolle o teu idioma para volver ao inicio.', backHome: 'Volver ao inicio',
+    instagramTitle: 'En Instagram, día a día', instagramLead: 'O obradoiro en marcha: pezas, probas e algún que outro cable rebelde. Síguenos e cóntanos que precisas que fagamos.', instagramFollow: 'Seguir en Instagram', instagramViewPost: 'Ver publicación', instagramPrev: 'Publicacións anteriores', instagramNext: 'Publicacións seguintes'
   },
   en: {
     logoLabel: 'DAMEFORMA, home', homeSuffix: ', home', descriptor: 'Custom design · Vigo', footerTagline: 'We give form to your ideas and custom parts.',
@@ -92,7 +94,8 @@ export const ui = {
     noForm: 'Write to us directly', formReady: 'Quote request', quoteChecklistTitle: 'What to prepare before writing to us', whatNext: 'We will receive your message and tell you how we would approach your part. Prepare these details as far as you know them:',
     contactFallback: 'If you prefer, you can also contact us directly by email.', formNotice: 'The online form is not available in your language yet. Send us these details by email with the subject already prepared, and we will reply.', externalFormNote: 'The form will open in Google Forms. There you can review the details, accept the privacy policy and submit your request.',
     newTabNote: '(opens in a new tab)', mailSubject: 'DAMEFORMA — Quote request',
-    submitExternal: 'Open quote form', emailFallback: 'Contact by email', notFoundTitle: 'This form does not exist yet.', notFoundBody: 'The page you are looking for is not available. Choose your language to go home.', backHome: 'Back to home'
+    submitExternal: 'Open quote form', emailFallback: 'Contact by email', notFoundTitle: 'This form does not exist yet.', notFoundBody: 'The page you are looking for is not available. Choose your language to go home.', backHome: 'Back to home',
+    instagramTitle: 'On Instagram, day to day', instagramLead: 'The workshop in motion: parts, tests and the odd rebellious cable. Follow us and tell us what you need made.', instagramFollow: 'Follow on Instagram', instagramViewPost: 'View post', instagramPrev: 'Previous posts', instagramNext: 'Next posts'
   }
 } as const;
 

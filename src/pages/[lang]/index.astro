@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Visual from '../../components/Visual.astro';
+import InstagramCarousel from '../../components/InstagramCarousel.astro';
 import { langs, CONTACT_EMAIL, getContent, path, type Lang } from '../../data/content';
 import { getUi } from '../../data/ui';
 
@@ -114,6 +115,8 @@ const exampleBodies = [t.conceptDescription, t.projectNote, t.projectPiece];
       <p><a class="btn btn--ghost btn--on-sage" href={path(lang, 'process')}>{c.nav.process} <span class="arrow" aria-hidden="true">↗</span></a></p>
     </div>
   </section>
+
+  <InstagramCarousel lang={lang} />
 
   <section class="cta-band" aria-labelledby="cta-heading">
     <div class="container split">

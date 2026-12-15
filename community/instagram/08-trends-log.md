@@ -1,0 +1,29 @@
+# Trends, topics & outward engagement log
+
+Maintained by the trend-scout automation (Tue/Thu 12:00 Europe/Madrid) and read by
+the publisher before each post. Every run appends: trends spotted, accounts checked,
+comments made (verbatim + post URL), follows made (account + why), and
+"Trend notes for publisher" (what to borrow/adapt next — paraphrased, never copied verbatim).
+
+## Watchlist (seed)
+- **Benchmark:** @protofy.xyz (and @protofy.xyz_eng) — serial builds "Día X…", named people, fails on camera, few hashtags, cliffhanger + question. See `05-protofy-benchmark.md`.
+- **3D printing / prototyping ES:** makers, print-farm and product-design accounts found via search/explore each run.
+- **Local Vigo/Galicia:** hospitality, retail, workshops, studios (future counter-stand / signage clients and collaborators).
+- **Weddings/events Galicia:** planners, venues, photographers, cake artists (topper/place-card ecosystem).
+- **Electronics/makers:** ESP32/Arduino/Raspberry Pi prototype accounts.
+
+## Follow policy (trend-scout runs)
+Follow **max 5 new accounts per run**, only if they clearly fit the watchlist and post
+relevant content regularly. Log handle + category + why. Never follow/unfollow in bulk,
+never follow-then-unfollow, never buy/gift-chase. Comments: **max 10 per run**, specific
+and human (a detail, a real question, or a useful material opinion) — no emoji-only,
+no copy-paste, no pitching DameForma, no prices. If in doubt, don't comment.
+
+## 2026-12-15 — seed (from initial Protofy research)
+- Protofy pattern confirmed: near-daily Reels, serialised workshop builds, humour + failures,
+  community questions drive comments; silly blooper posts coexist with 67K-like project posts.
+- Trend notes for publisher: keep "Día X dándole forma" serial frame; end every caption with
+  one specific question; mundane problem → attempt/fail → result; borrow formats, not copy.
+
+## Runs
+<!-- trend-scout appends dated sections below -->
