@@ -50,7 +50,7 @@ const schema = {
   inLanguage: ['es', 'gl', 'en'],
   knowsAbout: knowsAbout[lang],
   contactPoint: { '@type': 'ContactPoint', email, availableLanguage: ['es', 'gl', 'en'], areaServed: 'Europe' },
-  sameAs: ['https://share.google/pArPsruM3qyhAk3bD', ...(import.meta.env.PUBLIC_INSTAGRAM_URL ? [import.meta.env.PUBLIC_INSTAGRAM_URL] : [])],
+  sameAs: ['https://share.google/pArPsruM3qyhAk3bD', 'https://www.linkedin.com/in/dame-forma-77718b454', ...(import.meta.env.PUBLIC_INSTAGRAM_URL ? [import.meta.env.PUBLIC_INSTAGRAM_URL] : [])],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     itemListElement: SERVICE_PAGES.map((key) => ({
