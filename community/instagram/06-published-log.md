@@ -1,5 +1,14 @@
 # Published posts log
 
+## 2026-12-16 — Bootstrap batch (partial — Instagram checkpoint)
+Goal: populate grid from 2 → 7 posts. Published before checkpoint:
+- **#3 El cajón de los cables** (carousel, adapted): https://www.instagram.com/p/DhAOWfMDZS8/ — assets `meme-cables-antes.jpg` + modular-organizer concept, AI label ON, Vigo.
+- **#4 Materiales PLA o PETG** (photo, adapted): published ✓ (composer confirmed "Se ha compartido") — URL TBD, fetch from grid after checkpoint clears. Asset: electronics-prototype concept.
+- ⛔ BLOCKED at checkpoint "Confirma que eres una persona" after #4 (rapid-publishing burst likely trigger; handoff to user timed out 2026-12-16). Pending: #5 cómo empezar (`de-una-foto.jpg`), #7 negocio (`meme-negocio-mostrador.jpg`), #10 bodas (`meme-boda-a-juego.jpg`), plus website carousel refresh for #3/#4.
+- Lesson: manual same-day bursts trigger IG checkpoints — scheduled 1/day cadence is safer. Do not circumvent checkpoints; user completes verification in the DameForma profile, then resume.
+- Checkpoint detail (2026-12-16): flow is intro → mobile number only (SMS/WhatsApp code); no skip/email option in-flow (Menu = Descargar tu información / Cerrar sesión; Back loops to same step). Options advised: (1) personal mobile number (only visible to account holder per IG text; removable later in settings), (2) cool-down 24–48h with no attempts then retry login (may offer email method; anecdotal), (3) Meta Account Recovery Hub. Never use virtual/temp/rented numbers (ban + recycled-number risk).
+- Decision 2026-12-16: **wait / cool-down**. Publisher (`aut_279940741001ZJKZlFHPncAycE`) and trend scout (`aut_27993e8fb001Yv4hsGdIlX801V`) PAUSED so no automated attempts poke the checkpoint. Weekly review left active (Mon 21 Dec; will log BLOCKED if still unresolved). Resume = user says "continue" (after entering a personal number, or after ~24–48h quiet to retry login) → unpause both, finish bootstrap #5/#7/#10, fetch #4 URL, refresh website carousel.
+
 ## 2026-12-15 — Día 1 dándole forma (first managed post)
 - URL: https://www.instagram.com/p/Dg98VC9p5Vb/
 - Format: photo post, 4:5 crop, asset `assets/reel-photo-to-part-cover.jpg`
