@@ -1,0 +1,53 @@
+# TikTok / Reels — 2D animation kit
+
+Simple, on-brand 2D motion pieces (1080x1920, 30 fps, H.264) rendered locally,
+published manually. Part of the human-usage policy: **no automation touches the
+TikTok account** — drafts are prepared here, the user posts (and adds the
+trending sound in-app, which is what the algorithm rewards anyway).
+
+## Brand tokens (mirror of `src/styles/global.css`)
+| Token | Hex | Use |
+|---|---|---|
+| Ink | `#182c36` | dark background, text on paper |
+| Paper | `#f3f0e9` | light background, text on ink |
+| Amber | `#e7b76b` | accent, highlights, progress bar |
+| Sage | `#52645b` | secondary text/details |
+| Cream | `#fffdf8` | pure text on dark |
+
+Fonts: Segoe UI Bold / Regular / Light (system stack, same look as the web).
+
+## Structure
+```
+community/tiktok/
+├── animate.py        # engine: scenes -> MP4 via Pillow + bundled ffmpeg
+├── scenes/           # one .py per animation (scene DSL, see docstring)
+│   └── 01-hook-roto.py
+├── samples/          # rendered MP4s for review
+├── 02-trends.md      # trend notes from the trend brief runs
+└── README.md
+```
+
+## Create a new animation
+1. Copy a scene: `scenes/01-hook-roto.py` → `scenes/NN-slug.py`.
+2. Layers available: `Text` (anim: `pop`, `slide_up`, `slide_down`, `typewriter`,
+   `static`), `Bar` (amber accent line), `Ring` (self-drawing circle),
+   `ImageLayer` (brand mark / PNG), plus the automatic `Progress` bar.
+3. Every layer takes `start`/`end`/`fin` (fade-in) / `fout`. Omit `end` to stay
+   on screen until the end.
+4. Render: `cd community/tiktok; python animate.py scenes/NN-slug.py samples/NN-slug.mp4`
+5. Verify frames: extract stills with ffmpeg (`imageio_ffmpeg.get_ffmpeg_exe()`)
+   before publishing.
+
+## Publishing rules (manual)
+- Vertical 1080x1920, 6–10 s hooks; text big enough to read in 3 seconds.
+- Add the trending sound **inside the TikTok app** (never embed audio here).
+- Caption: hook sentence + 1 question + 3–5 hashtags; AI assets get the caption
+  line "Animación de concepto generada con IA." and the platform AI label.
+- No prices, no guarantees, no invented client work; concepts stay concepts.
+- One post/day max, human pacing.
+
+## Trend agent
+`aut_289e44e01001C83HpjutiKYhzW` (DameForma TikTok trend brief, Tue/Thu 12:00):
+**repo-only web research** (never TikTok itself), appends blended general +
+3D-printing/maker trend notes and 3 hook ideas to `02-trends.md`. The user picks
+what becomes an animation.
