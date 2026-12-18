@@ -40,22 +40,8 @@ notifications check once the user approves expanding its scope.
 No automation touches LinkedIn either (human-usage policy, 2026-12-17).
 
 ## Cross-posts
-- **IG #7 negocio → LinkedIn: DRAFTED, not posted** (2026-12-18). DameForma Chrome
-  (`chrome-this-computer-2`) disconnected mid-flow (relay restart) before publishing.
-  Ready to post next session when reconnected:
-  - Image: clean `counter-display` concept (temp `linkedin-negocio.jpg`, 1200×896) — no meme bars.
-  - Alt text: "Imagen conceptual generada con IA: mostrador de cafetería con soporte impreso en 3D para código QR, carta y tablet."
-  - Caption draft:
-    > El mostrador, en orden.
-    >
-    > Un soporte a medida para el QR de pagos, la carta o la tablet: en su sitio, sin taladrar ni improvisar.
-    >
-    > Diseñamos y fabricamos piezas así para hostelería y pequeños negocios en toda España, en remoto: empieza con una foto y unas medidas.
-    >
-    > ¿Qué se os desordena siempre en el mostrador? Os leo 👇
-    >
-    > Imagen de concepto generada con IA.
-    > Web: dameforma.github.io/es/quote/
-    >
-    > #Impresion3D #Hosteleria #DisenoDeProducto #Vigo #Galicia
-  - IG original: https://www.instagram.com/dameformasolutions/p/DhFmaIvp-pS/
+- **IG #7 negocio → LinkedIn: PUBLISHED 2026-12-18**:
+  https://www.linkedin.com/feed/update/urn:li:activity:7539702711685038081/
+  (clean counter-display concept image, alt-style caption, AI disclosure, quote link).
+- Queue (1 LinkedIn post/day max): #8 prototipo, #9 recambio, #10 bodas — adapt each to
+  B2B tone; drafts in `11-drafts.md` when prepared.

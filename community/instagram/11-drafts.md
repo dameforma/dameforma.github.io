@@ -1,50 +1,61 @@
 # Draft pack — ready to publish (manual, one post/day)
 
-Scheme (agreed 2026-12-17/18): **agent drafts + notifies, user publishes manually.**
-Nothing here publishes itself. Publish max **1 post/day, ≥24h apart**; switch the
-**AI label ON** for these (AI-generated assets); location **Vigo, Galicia, España**.
+Scheme (agreed 2026-12-17/18): **agent drafts + notifies, user publishes manually**
+(or authorizes a one-off in-session publish). Nothing here publishes itself.
+Publish max **1 post/day, ≥24h apart**; switch the **AI label ON** for AI-generated
+assets; location **Vigo, Galicia, España**; 4:5 crop; Original filter.
 
 ---
 
-## DRAFT 1 — #7 Negocio: "Mostrador en orden" ✅ PUBLISHED 2026-12-18
-Published in-session with user OK: https://www.instagram.com/dameformasolutions/p/DhFmaIvp-pS/
-(LinkedIn cross-post drafted — see `10-linkedin.md` — pending DameForma Chrome reconnect.)
-
-- **Asset:** `assets/meme-negocio-mostrador.jpg` (concept, text bars included — 4:5)
-- **Format:** photo post
-- **Caption (ready to paste, 452 chars):**
-
-> Tu mostrador, en orden 📋
-> QR para pagos, carta visible, tablet donde toca. Sin taladrar, sin inventar: un soporte a medida para lo que ya tienes.
-> ¿Qué se te desordena siempre en el mostrador? Cuéntanoslo y vemos si tiene arreglo (suele tenerlo).
-> Imagen de concepto generada con IA.
-> #Impresion3D #Hosteleria #PequenoNegocio #Vigo #Galicia #DisenoDeProducto
-
-- **Steps:** Crear → Publicación → upload asset → 4:5 crop → Original filter →
-  paste caption → location Vigo → **AI label ON** → Compartir.
-- **Alt text (if asked):** "Imagen conceptual generada con IA: un mostrador de cafetería ordenado con un soporte para código QR y menú."
-
-## DRAFT 2 — #10 Bodas: "Nombres, fecha… y todo a juego" (publish the following day)
-
-- **Asset:** `assets/meme-boda-a-juego.jpg` (concept, text bars included — 4:5)
-- **Format:** photo post
-- **Caption (ready to paste, 411 chars):**
-
-> Nombres, fecha… y todo a juego 💍
-> Topper para la tarta, marcasitios y números de mesa como un solo conjunto. A juego, sí, pero sin venderte el set entero si no lo necesitas.
-> Contadnos vuestra fecha y qué piezas os faltan; el resto lo diseñamos a medida.
-> Imagen de concepto generada con IA.
-> #BodasGalicia #BodasVigo #DetallesBoda #Impresion3D #TopperTarta
-
-- **Steps:** same as Draft 1.
-- **Alt text (if asked):** "Imagen conceptual generada con IA: detalle de mesa de boda con topper de tarta, marcasitios y número de mesa a juego."
+## PUBLISHED 2026-12-18
+- #7 Mostrador en orden → https://www.instagram.com/dameformasolutions/p/DhFmaIvp-pS/
+  (+ LinkedIn cross-post: activity 7539702711685038081)
+- #8 Prototipo ≠ pieza final (carousel) → https://www.instagram.com/dameformasolutions/p/DhFvvo3jQ0K/
+- #9 De foto borrosa a pieza que encaja → https://www.instagram.com/dameformasolutions/p/DhFwCdCJiex/
+- #10 Nombres, fecha… y todo a juego → https://www.instagram.com/dameformasolutions/p/DhFwSXapp07/
 
 ---
 
-## After publishing (tell me "published" + optionally the post link)
+## DRAFT 3 — #6 Errores que todos hacemos (publish next)
 
-1. I log the URL in `06-published-log.md` and add the website carousel card.
-2. Next drafts from the calendar: #6 errores (spaghetti fail asset ready),
-   #8 prototipo ≠ pieza final, #9 foto borrosa, #11 checklist bodas, #12 cierre.
-3. Engagement stays manual (15 min on mobile, Mon/Wed/Fri) — I can prep comment
-   ideas in this file if you want.
+- **Asset:** `assets/meme-spaghetti-fail.jpg` (concept + text bars, 4:5)
+- **Format:** photo post
+- **Caption (ready to paste, ~420 chars):**
+
+> Errores que todos hacemos al empezar (también nosotros) 🍝
+> Esa impresión que acaba en espagueti no es un fracaso: es información. Nivelación, temperatura, soportes… cada desastre enseña algo.
+> Cuéntanos tu desastre maker 😅 el peor gana mención honorífica.
+> Imagen de concepto generada con IA.
+> #Impresion3D #FDM #MakerEspaña #Vigo #Galicia #FabricacionDigital
+
+- **Alt text (if asked):** "Imagen conceptual generada con IA: un fallo de impresión 3D en espagueti naranja sobre la cama, con una mano sosteniendo la pieza fallida."
+
+## DRAFT 4 — #11 Checklist mesa de boda (carousel 1 slide or photo)
+
+- **Assets:** `assets/wedding-set-concept.jpg` (Gemini scene, no text bars yet) →
+  compose with `make-memes.py`-style bars if needed.
+- **Caption (ready to paste, ~430 chars):**
+
+> Checklist: tu mesa de boda a juego en 6 piezas 💍
+> Topper · marcasitios · número de mesa · cartel de bienvenida · porta-anillos · detalle para invitados.
+> ¿No necesitas las 6? Perfecto: hacemos solo las que te encajen, a medida.
+> Guarda esta checklist para vuestra planificación 📌
+> Imagen de concepto generada con IA.
+> #BodasGalicia #DetallesBoda #TopperTarta #Impresion3D #BodasVigo
+
+## DRAFT 5 — #12 Cierre de 4 semanas (needs footage or concept fallback)
+
+- **Needs:** real footage from the user OR a concept-scene fallback (Gemini).
+- **Angle:** lo que aprendimos en 4 semanas enseñándoos el taller → invitación
+  "Mándanos esa foto de la pieza que no encuentras". Draft at month end with the
+  Insights review (metrics first, then post).
+
+---
+
+## LinkedIn queue (1/day max)
+- Next: adapt #8 (prototipo) for B2B tone, clean electronics-prototype image,
+  alt text, AI disclosure, quote link. Then #9, #10. See `10-linkedin.md`.
+
+## After publishing (tell me "published" + the post link)
+1. I log the URL in `06-published-log.md` and sync the website carousel.
+2. Engagement stays manual (15 min on mobile, Mon/Wed/Fri).

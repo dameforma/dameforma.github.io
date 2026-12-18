@@ -1,5 +1,19 @@
 # Published posts log
 
+## 2026-12-18 (later) — #8, #9, #10 published to meet calendar
+User asked to publish several to catch up with the calendar. All in supervised
+interactive sessions, 4:5, Vigo location, AI label ON, one at a time:
+- **#8 Prototipo ≠ pieza final** (carousel, 5 slides composed with `make-carousel8.py`-style
+  meme bars from electronics-prototype concept): https://www.instagram.com/dameformasolutions/p/DhFvvo3jQ0K/
+- **#9 De foto borrosa a pieza que encaja** (photo, adapted Reel; `meme-recambio-urgente.jpg`):
+  https://www.instagram.com/dameformasolutions/p/DhFwCdCJiex/
+- **#10 Nombres, fecha… y todo a juego** (photo, bodas; `meme-boda-a-juego.jpg`):
+  https://www.instagram.com/dameformasolutions/p/DhFwSXapp07/
+- **LinkedIn cross-post #7** (clean counter image, adapted B2B caption):
+  https://www.linkedin.com/feed/update/urn:li:activity:7539702711685038081/
+- Remaining calendar items: #6 errores (spaghetti asset ready), #11 checklist bodas,
+  #12 cierre (needs real footage or concept fallback).
+
 ## 2026-12-18 — #5 published manually by user (draft-and-notify scheme starts)
 - **#5 De una foto a la pieza** (photo, adapted from calendar #5 "Tu pieza se rompió"):
   published manually by the user on 2026-12-18 from the draft prepared in-session
