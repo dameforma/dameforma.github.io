@@ -20,6 +20,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 import importlib.util
 import math
+import random
 import subprocess
 import sys
 
@@ -39,6 +40,7 @@ FONTS = {
     "bold": r"C:\Windows\Fonts\segoeuib.ttf",
     "regular": r"C:\Windows\Fonts\segoeui.ttf",
     "light": r"C:\Windows\Fonts\segoeuil.ttf",
+    "emoji": r"C:\Windows\Fonts\seguiemj.ttf",
 }
 
 _cache = {}
@@ -266,7 +268,216 @@ class Progress(Layer):
         ImageDraw.Draw(frame).rectangle([0, H - self.height, w, H], fill=self.color)
 
 
+# ---- Motion-graphics pieces ----
+class Card(Layer):
+    """Rounded box with shadow that pops in; optional wiggle rotation."""
+
+    def __init__(self, y, w=860, h=460, fill=PAPER, radius=44, outline=None,
+                 anim="pop", rotate=0.0, wiggle=0.0, shadow=True, **kw):
+        super().__init__(**kw)
+        self.y, self.w, self.h, self.fill, self.radius = y, w, h, fill, radius
+        self.outline, self.anim, self.rotate, self.wiggle = outline, anim, rotate, wiggle
+        self.shadow = shadow
+
+    def draw(self, frame, t):
+        vis = self.local(t)
+        if not vis:
+            return
+        pin, alpha = vis
+        k = lerp(0.6, 1.0, out_back(pin, 1.8))
+        w, h = max(2, int(self.w * k)), max(2, int(self.h * k))
+        pad = 90
+        im = Image.new("RGBA", (w + pad, h + pad), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        x0, y0 = pad // 2, pad // 2
+        if self.shadow:
+            d.rounded_rectangle([x0 + 8, y0 + 18, x0 + w + 8, y0 + h + 18],
+                                radius=int(self.radius * k), fill=(8, 16, 20, 90))
+        d.rounded_rectangle([x0, y0, x0 + w, y0 + h], radius=int(self.radius * k),
+                            fill=self.fill + (int(255 * alpha),),
+                            outline=(self.outline + (int(255 * alpha),)) if self.outline else None,
+                            width=6 if self.outline else 0)
+        ang = self.rotate + self.wiggle * math.sin((t - self.start) * 5.0)
+        if abs(ang) > 0.05:
+            im = im.rotate(ang, resample=Image.BICUBIC)
+        frame.paste(im, ((W - im.width) // 2, self.y - im.height // 2), im)
+
+
+class Highlight(Layer):
+    """Marker-style rounded stroke behind a word."""
+
+    def __init__(self, y, w=420, h=70, color=AMBER, radius=18, **kw):
+        kw.setdefault("fin", 0.45)
+        super().__init__(**kw)
+        self.y, self.w, self.h, self.color, self.radius = y, w, h, color, radius
+
+    def draw(self, frame, t):
+        vis = self.local(t)
+        if not vis:
+            return
+        pin, alpha = vis
+        w = int(self.w * ease_out_cubic(pin))
+        ov = Image.new("RGBA", frame.size, (0, 0, 0, 0))
+        ImageDraw.Draw(ov).rounded_rectangle(
+            [(W - w) // 2, self.y - self.h // 2, (W + w) // 2, self.y + self.h // 2],
+            radius=self.radius, fill=self.color + (int(255 * alpha),))
+        frame.paste(ov, (0, 0), ov)
+
+
+class Emoji(Layer):
+    """Color emoji (Segoe UI Emoji) with pop / wiggle."""
+
+    def __init__(self, char, y, size=150, anim="pop", wiggle=0.0, x=None, **kw):
+        super().__init__(**kw)
+        self.char, self.y, self.size, self.anim = char, y, size, anim
+        self.wiggle, self.x = wiggle, x
+        self._im = None
+
+    def _render(self):
+        if self._im is not None:
+            return self._im
+        f = font("emoji", self.size)
+        probe = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
+        bbox = probe.textbbox((0, 0), self.char, font=f, embedded_color=True)
+        im = Image.new("RGBA", (bbox[2] - bbox[0] + 40, bbox[3] - bbox[1] + 40), (0, 0, 0, 0))
+        ImageDraw.Draw(im).text((20 - bbox[0], 20 - bbox[1]), self.char, font=f,
+                                embedded_color=True)
+        self._im = im
+        return im
+
+    def draw(self, frame, t):
+        vis = self.local(t)
+        if not vis:
+            return
+        pin, alpha = vis
+        im = self._render()
+        if self.anim == "pop":
+            k = lerp(0.4, 1.0, out_back(pin, 2.4))
+            im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))),
+                           Image.LANCZOS)
+        ang = self.wiggle * math.sin((t - self.start) * 7.0) if self.wiggle else 0
+        if abs(ang) > 0.05:
+            im = im.rotate(ang, resample=Image.BICUBIC)
+        if alpha < 1:
+            im = im.copy()
+            im.putalpha(im.getchannel("A").point(lambda v: int(v * alpha)))
+        x = (W - im.width) // 2 if self.x is None else self.x
+        frame.paste(im, (x, self.y - im.height // 2), im)
+
+
+class Arrow(Layer):
+    """Hand-drawn curved arrow that draws itself on."""
+
+    def __init__(self, x1, y1, x2, y2, curve=0.35, width=10, color=AMBER, head=36, **kw):
+        kw.setdefault("fin", 0.6)
+        super().__init__(**kw)
+        self.x1, self.y1, self.x2, self.y2 = x1, y1, x2, y2
+        self.curve, self.width, self.color, self.head = curve, width, color, head
+
+    def draw(self, frame, t):
+        vis = self.local(t)
+        if not vis:
+            return
+        pin, alpha = vis
+        p = ease_in_out_cubic(pin)
+        cx = (self.x1 + self.x2) / 2 + (self.y2 - self.y1) * self.curve
+        cy = (self.y1 + self.y2) / 2 - (self.x2 - self.x1) * self.curve
+        n = 60
+        pts = []
+        for i in range(n + 1):
+            u = (i / n) * p
+            x = (1 - u) ** 2 * self.x1 + 2 * (1 - u) * u * cx + u ** 2 * self.x2
+            y = (1 - u) ** 2 * self.y1 + 2 * (1 - u) * u * cy + u ** 2 * self.y2
+            pts.append((x, y))
+        if len(pts) < 2:
+            return
+        ov = Image.new("RGBA", frame.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(ov)
+        c = self.color + (int(255 * alpha),)
+        d.line(pts, fill=c, width=self.width, joint="curve")
+        if p > 0.97:
+            (xa, ya), (xb, yb) = pts[-6], pts[-1]
+            ang = math.atan2(yb - ya, xb - xa)
+            for da in (2.6, -2.6):
+                d.line([xb, yb,
+                        xb + self.head * math.cos(ang + da),
+                        yb + self.head * math.sin(ang + da)], fill=c, width=self.width)
+        frame.paste(ov, (0, 0), ov)
+
+
+class Dots(Layer):
+    """Confetti burst of dots around a center."""
+
+    def __init__(self, cx, cy, n=16, spread=300, colors=(AMBER, SAGE, PAPER),
+                 seed=7, size=16, **kw):
+        kw.setdefault("fin", 0.7)
+        super().__init__(**kw)
+        self.cx, self.cy, self.spread = cx, cy, spread
+        rng = random.Random(seed)
+        self.items = [(rng.uniform(0, 2 * math.pi), rng.uniform(0.45, 1.0),
+                       rng.choice(colors), rng.uniform(7, size)) for _ in range(n)]
+
+    def draw(self, frame, t):
+        vis = self.local(t)
+        if not vis:
+            return
+        pin, alpha = vis
+        p = ease_out_cubic(pin)
+        ov = Image.new("RGBA", frame.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(ov)
+        for ang, dist, col, r in self.items:
+            x = self.cx + math.cos(ang) * self.spread * dist * p
+            y = self.cy + math.sin(ang) * self.spread * dist * p - 60 * p * p
+            rr = r * (1 - p)
+            if rr > 0.5:
+                d.ellipse([x - rr, y - rr, x + rr, y + rr],
+                          fill=col + (int(255 * alpha * (1 - p * 0.7)),))
+        frame.paste(ov, (0, 0), ov)
+
+
+class ChapterDots(Layer):
+    """Row of chapter dots; the active one pops in amber."""
+
+    def __init__(self, times, y=110, r=12, gap=46, color=AMBER,
+                 inactive=(120, 130, 125), **kw):
+        kw.setdefault("fin", 0)
+        super().__init__(**kw)
+        self.times, self.y, self.r, self.gap = times, y, r, gap
+        self.color, self.inactive = color, inactive
+
+    def draw(self, frame, t):
+        ov = Image.new("RGBA", frame.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(ov)
+        n = len(self.times)
+        x0 = W / 2 - (n - 1) * self.gap / 2
+        for i, ts in enumerate(self.times):
+            x = x0 + i * self.gap
+            if t < ts:
+                r = self.r * 0.8
+                d.ellipse([x - r, self.y - r, x + r, self.y + r],
+                          fill=self.inactive + (70,))
+                continue
+            active = (i == n - 1) or (t < self.times[i + 1])
+            local = clamp01((t - ts) / 0.3)
+            r = self.r * (1.0 + (0.35 if active else 0.0) * out_back(local))
+            c = self.color if active else self.inactive
+            d.ellipse([x - r, self.y - r, x + r, self.y + r], fill=c + (255,))
+        frame.paste(ov, (0, 0), ov)
+
+
 # ---- Renderer ----
+def bg_at(t, scene):
+    segs = scene.get("bg_segments")
+    if not segs:
+        return scene.get("bg", INK)
+    for i, (s, e, c) in enumerate(segs):
+        if s <= t < e:
+            if i == 0:
+                return c
+            return mix(segs[i - 1][2], c, clamp01((t - s) / 0.25))
+    return segs[-1][2]
+
+
 def render(scene, out_path):
     duration = scene["duration"]
     layers = list(scene.get("layers", []))
@@ -285,10 +496,9 @@ def render(scene, out_path):
         str(out_path),
     ]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    bg = scene.get("bg", INK)
     for f in range(total):
         t = f / FPS
-        frame = Image.new("RGB", (W, H), bg)
+        frame = Image.new("RGB", (W, H), bg_at(t, scene))
         for layer in layers:
             layer.draw(frame, t)
         proc.stdin.write(frame.tobytes())
