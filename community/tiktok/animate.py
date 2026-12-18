@@ -125,8 +125,11 @@ class Text(Layer):
         self.weight, self.anim, self.x, self.max_w = weight, anim, x, max_w
         self.align, self.line_gap = align, line_gap
         self.letter = letter if letter is not None else 0
+        self._cache = None
 
     def _render(self):
+        if self._cache is not None:
+            return self._cache
         f = font(self.weight, self.size)
         probe = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
         lines = []
@@ -142,6 +145,7 @@ class Text(Layer):
             x = (im.width - lw) / 2 if self.align == "center" else 10
             d.text((x, y), ln, font=f, fill=self.color + (255,))
             y += lh
+        self._cache = im
         return im
 
     def draw(self, frame, t):
@@ -164,11 +168,13 @@ class Text(Layer):
             cutoff = int(im.width * frac)
             mask = Image.new("L", im.size, 0)
             ImageDraw.Draw(mask).rectangle([0, 0, cutoff, im.height], fill=255)
+            im = im.copy()
             im.putalpha(Image.composite(im.getchannel("A"), Image.new("L", im.size, 0), mask))
             dy = 0
         else:  # static
             dy = 0
         if alpha < 1:
+            im = im.copy()
             a = im.getchannel("A").point(lambda v: int(v * alpha))
             im.putalpha(a)
         x = (W - im.width) // 2 if self.x is None else self.x
