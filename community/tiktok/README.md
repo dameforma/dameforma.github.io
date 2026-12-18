@@ -31,11 +31,14 @@ community/tiktok/
 1. Copy a scene: `scenes/01-hook-roto.py` → `scenes/NN-slug.py`.
 2. Layers available: `Text` (anim: `pop`, `slide_up`, `slide_down`, `typewriter`,
    `static`), `Card` (rounded box with shadow + wiggle), `Highlight` (marker stroke
-   behind a word), `Emoji` (color emoji, pop/wiggle), `Bar` (amber accent line),
-   `Ring` (self-drawing circle), `Arrow` (hand-drawn curved arrow),
-   `Dots` (confetti burst), `ChapterDots` (section progress dots),
-   `ImageLayer` (brand mark / PNG), plus the automatic `Progress` bar.
-   Backgrounds can change per block with `scene["bg_segments"] = [(start, end, color), ...]`.
+   behind a word), `Emoji` (color emoji, pop/wiggle), `Character` (blob mascot:
+   bounce, blink, wave, moods smile/wow/hmm), `Gear` (spinning cog), `Printer`
+   (FDM printer with moving head + growing print), `SpeechBubble` (dialogue),
+   `Sparkles` (twinkling stars), `Bar` (amber accent line), `Ring` (self-drawing
+   circle), `Arrow` (hand-drawn curved arrow), `Dots` (confetti burst),
+   `ChapterDots` (section progress dots), `ImageLayer` (brand mark / PNG), plus the
+   automatic `Progress` bar. Backgrounds can change per block with
+   `scene["bg_segments"] = [(start, end, color), ...]`.
 3. Every layer takes `start`/`end`/`fin` (fade-in) / `fout`. Omit `end` to stay
    on screen until the end.
 4. Render: `cd community/tiktok; python animate.py scenes/NN-slug.py samples/NN-slug.mp4`

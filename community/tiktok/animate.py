@@ -465,6 +465,226 @@ class ChapterDots(Layer):
         frame.paste(ov, (0, 0), ov)
 
 
+class Character(Layer):
+    """Rounded-blob mascot: bounces, blinks, waves, mood face."""
+
+    def __init__(self, y, size=240, body=AMBER, mood="smile", anim="bounce",
+                 x=None, wave=0.0, **kw):
+        super().__init__(**kw)
+        self.y, self.size, self.body = y, size, body
+        self.mood, self.anim, self.x, self.wave = mood, anim, x, wave
+
+    def draw(self, frame, t):
+        vis = self.local(t)
+        if not vis:
+            return
+        pin, alpha = vis
+        s = self.size
+        bounce = abs(math.sin((t - self.start) * 3.4)) if self.anim == "bounce" else 0
+        bob = -bounce * s * 0.10
+        squash = 1.0 + 0.06 * max(0.0, math.cos((t - self.start) * 3.4)) if self.anim == "bounce" else 1.0
+        w = int(s * (2 - squash))
+        h = int(s * 0.9 * squash)
+        im = Image.new("RGBA", (w + 60, h + 90), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        d.rounded_rectangle([30, 30, 30 + w, 30 + h], radius=int(min(w, h) * 0.32),
+                            fill=self.body + (255,), outline=INK + (255,), width=5)
+        ey = 30 + h * 0.38
+        blink = ((t - self.start) % 2.8) < 0.14
+        for sx in (-1, 1):
+            cx = 30 + w / 2 + sx * w * 0.22
+            if blink:
+                d.line([cx - 14, ey, cx + 14, ey], fill=INK + (255,), width=6)
+            else:
+                d.ellipse([cx - 16, ey - 18, cx + 16, ey + 18], fill=(255, 255, 255, 255),
+                          outline=INK + (255,), width=4)
+                d.ellipse([cx - 7, ey - 7, cx + 7, ey + 9], fill=INK + (255,))
+        my = 30 + h * 0.62
+        if self.mood == "smile":
+            d.arc([30 + w * 0.36, my - 18, 30 + w * 0.64, my + 26], 20, 160,
+                  fill=INK + (255,), width=6)
+        elif self.mood == "wow":
+            d.ellipse([30 + w * 0.44, my - 14, 30 + w * 0.56, my + 22],
+                      outline=INK + (255,), width=5)
+        else:
+            d.line([30 + w * 0.42, my + 6, 30 + w * 0.58, my - 2], fill=INK + (255,), width=6)
+        ay = 30 + h * 0.58
+        for sx in (-1, 1):
+            lift = math.sin((t - self.start) * 6) * 14 if (self.wave and sx > 0) else 0
+            x0 = 30 if sx < 0 else 30 + w
+            d.line([x0, ay, x0 + sx * 26, ay + 20 - lift], fill=INK + (255,), width=8)
+        if alpha < 1:
+            im.putalpha(im.getchannel("A").point(lambda v: int(v * alpha)))
+        x = (W - im.width) // 2 if self.x is None else self.x
+        frame.paste(im, (x, int(self.y - im.height / 2 + bob)), im)
+
+
+class Gear(Layer):
+    """Cog silhouette that spins."""
+
+    def __init__(self, cx, cy, r=90, teeth=8, color=SAGE, spin=1.6, hole=0.42, **kw):
+        super().__init__(**kw)
+        self.cx, self.cy, self.r, self.teeth = cx, cy, r, teeth
+        self.color, self.spin, self.hole = color, spin, hole
+
+    def draw(self, frame, t):
+        vis = self.local(t)
+        if not vis:
+            return
+        pin, alpha = vis
+        n = self.teeth * 4
+        rot = self.spin * (t - self.start)
+        size = int(self.r * 2 + 40)
+        c = size / 2
+        pts = []
+        for i in range(n):
+            ang = rot + i / n * 2 * math.pi
+            rr = self.r if (i % 4 in (0, 1)) else self.r * 0.78
+            pts.append((c + math.cos(ang) * rr, c + math.sin(ang) * rr))
+        im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        d.polygon(pts, fill=self.color + (int(255 * alpha),))
+        hole_r = self.r * self.hole
+        a = im.getchannel("A")
+        ImageDraw.Draw(a).ellipse([c - hole_r, c - hole_r, c + hole_r, c + hole_r], fill=0)
+        im.putalpha(a)
+        frame.paste(im, (int(self.cx - c), int(self.cy - c)), im)
+
+
+class Printer(Layer):
+    """Front-view FDM printer; the head moves and the print grows while printing."""
+
+    def __init__(self, y, scale=1.0, color=INK, accent=AMBER, x=None,
+                 print_start=None, print_end=None, **kw):
+        super().__init__(**kw)
+        self.y, self.s, self.color, self.accent = y, scale, color, accent
+        self.x = x
+        self.ps, self.pe = print_start, print_end
+
+    def draw(self, frame, t):
+        vis = self.local(t)
+        if not vis:
+            return
+        pin, alpha = vis
+        s = self.s
+        w, h = int(380 * s), int(300 * s)
+        im = Image.new("RGBA", (w + 60, h + 120), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        c = self.color + (int(255 * alpha),)
+        a = self.accent + (int(255 * alpha),)
+        x0, y0 = 30, 30
+        # frame posts + top bar
+        d.rounded_rectangle([x0, y0, x0 + 14, y0 + h], radius=7, fill=c)
+        d.rounded_rectangle([x0 + w - 14, y0, x0 + w, y0 + h], radius=7, fill=c)
+        d.rounded_rectangle([x0, y0, x0 + w, y0 + 16], radius=8, fill=c)
+        # bed
+        bed_y = y0 + h - 10
+        d.rounded_rectangle([x0 + 20, bed_y, x0 + w - 20, bed_y + 14], radius=7, fill=c)
+        # spool
+        d.ellipse([x0 + w - 70, y0 + 30, x0 + w - 10, y0 + 90], outline=c, width=8)
+        # print progress
+        p = 0.0
+        if self.ps is not None and t > self.ps:
+            p = clamp01((t - self.ps) / ((self.pe or self.ps + 3) - self.ps))
+        head_x = x0 + w / 2 + math.sin(t * 5) * (w * 0.22) * (1 if p < 1 else 0)
+        head_y = bed_y - 30 - p * 70
+        # filament
+        d.line([x0 + w - 40, y0 + 60, head_x, head_y], fill=a, width=5)
+        # printed object (layers)
+        layers_n = 7
+        for i in range(int(layers_n * p)):
+            lw = 90 - i * 6
+            ly = bed_y - 8 - i * 10
+            d.rounded_rectangle([x0 + w / 2 - lw / 2, ly, x0 + w / 2 + lw / 2, ly + 9],
+                                radius=4, fill=a)
+        # head
+        d.rounded_rectangle([head_x - 26, head_y - 16, head_x + 26, head_y + 16],
+                            radius=6, fill=c)
+        d.rectangle([head_x - 6, head_y + 16, head_x + 6, head_y + 26], fill=a)
+        frame.paste(im, ((W - im.width) // 2 if self.x is None else self.x,
+                        int(self.y - im.height / 2)), im)
+
+
+class SpeechBubble(Layer):
+    """Rounded bubble with a tail and wrapped text."""
+
+    def __init__(self, text, y, x=None, w=600, fill=PAPER, color=INK, size=44,
+                 tail=(0, 70), **kw):
+        super().__init__(**kw)
+        self.text, self.y, self.x, self.w = text, y, x, w
+        self.fill, self.color, self.size, self.tail = fill, color, size, tail
+
+    def _render(self):
+        f = font("bold", self.size)
+        probe = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
+        lines = wrap(probe, self.text, f, self.w - 70)
+        lh = int(self.size * 1.2)
+        h = lh * len(lines) + 60
+        im = Image.new("RGBA", (self.w + 40, h + 40), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        d.rounded_rectangle([20, 20, 20 + self.w, 20 + h], radius=32,
+                            fill=self.fill + (255,), outline=INK + (255,), width=5)
+        tx, ty = self.w / 2 + 20 + self.tail[0], 20 + h
+        d.polygon([(tx - 22, ty - 4), (tx + 22, ty - 4), (tx + self.tail[0] * 0.2, ty + self.tail[1])],
+                  fill=self.fill + (255,), outline=INK + (255,))
+        y = 20 + 30
+        for ln in lines:
+            lw = d.textlength(ln, font=f)
+            d.text(((self.w - lw) / 2 + 20, y), ln, font=f, fill=self.color + (255,))
+            y += lh
+        return im
+
+    def draw(self, frame, t):
+        vis = self.local(t)
+        if not vis:
+            return
+        pin, alpha = vis
+        im = self._render()
+        k = lerp(0.6, 1.0, out_back(pin, 2.0))
+        im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.LANCZOS)
+        if alpha < 1:
+            im = im.copy()
+            im.putalpha(im.getchannel("A").point(lambda v: int(v * alpha)))
+        x = (W - im.width) // 2 if self.x is None else self.x
+        frame.paste(im, (x, self.y - im.height // 2), im)
+
+
+class Sparkles(Layer):
+    """Twinkling 4-point stars around a center."""
+
+    def __init__(self, cx, cy, n=8, spread=260, color=AMBER, seed=5, size=30, **kw):
+        kw.setdefault("fin", 0.3)
+        super().__init__(**kw)
+        self.cx, self.cy, self.color = cx, cy, color
+        rng = random.Random(seed)
+        self.items = [(rng.uniform(0, 2 * math.pi), rng.uniform(0.35, 1.0),
+                       rng.uniform(0.7, 1.4), rng.uniform(0, 2 * math.pi), size * rng.uniform(0.6, 1.2))
+                      for _ in range(n)]
+        self.spread = spread
+
+    def draw(self, frame, t):
+        vis = self.local(t)
+        if not vis:
+            return
+        pin, alpha = vis
+        ov = Image.new("RGBA", frame.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(ov)
+        for ang, dist, speed, phase, size in self.items:
+            x = self.cx + math.cos(ang) * self.spread * dist
+            y = self.cy + math.sin(ang) * self.spread * dist
+            tw = max(0.0, math.sin((t - self.start) * 5 * speed + phase))
+            r = size * tw * ease_out_cubic(pin)
+            if r < 1:
+                continue
+            pts = []
+            for i in range(8):
+                aa = i / 8 * 2 * math.pi
+                rr = r if i % 2 == 0 else r * 0.28
+                pts.append((x + math.cos(aa) * rr, y + math.sin(aa) * rr))
+            d.polygon(pts, fill=self.color + (int(255 * alpha),))
+        frame.paste(ov, (0, 0), ov)
+
+
 # ---- Renderer ----
 def bg_at(t, scene):
     segs = scene.get("bg_segments")
