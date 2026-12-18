@@ -20,6 +20,38 @@ export const INSTAGRAM_PROFILE_URL = 'https://www.instagram.com/dameformasolutio
 
 export const instagramPosts: InstagramPost[] = [
   {
+    url: 'https://www.instagram.com/dameformasolutions/p/DhAOgYUpLRH/',
+    image: '/images/instagram/materiales-pla-petg.webp',
+    width: 900,
+    height: 672,
+    title: {
+      es: '¿PLA o PETG? Materiales sin humo',
+      gl: '¿PLA ou PETG? Materiais sen fume',
+      en: 'PLA or PETG? Materials without the waffle',
+    },
+    alt: {
+      es: 'Imagen conceptual generada con IA: una carcasa electrónica impresa en 3D sobre una mesa de taller, junto a un calibre y bocetos técnicos.',
+      gl: 'Imaxe conceptual xerada con IA: unha carcasa electrónica impresa en 3D sobre unha mesa de obradoiro, xunto a un calibre e bocetos técnicos.',
+      en: 'AI-generated concept image: a 3D-printed electronics enclosure on a workshop bench, next to a caliper and technical sketches.',
+    },
+  },
+  {
+    url: 'https://www.instagram.com/dameformasolutions/p/DhAOWfMDZS8/',
+    image: '/images/instagram/cajon-de-los-cables.webp',
+    width: 900,
+    height: 1125,
+    title: {
+      es: 'El cajón de los cables',
+      gl: 'O caixón dos cables',
+      en: 'The cable drawer',
+    },
+    alt: {
+      es: 'Imagen conceptual generada con IA: un cajón desordenado lleno de cables y cargadores, con el texto «El cajón de los cables».',
+      gl: 'Imaxe conceptual xerada con IA: un caixón desordenado cheo de cables e cargadores, co texto «O caixón dos cables».',
+      en: 'AI-generated concept image: a messy drawer full of cables and chargers, with the text “The cable drawer”.',
+    },
+  },
+  {
     url: 'https://www.instagram.com/p/Dg98VC9p5Vb/',
     image: '/images/instagram/dia-1-dandole-forma.webp',
     width: 900,

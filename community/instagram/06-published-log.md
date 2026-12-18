@@ -1,9 +1,20 @@
 # Published posts log
 
+## 2026-12-18 — #5 published manually by user (draft-and-notify scheme starts)
+- **#5 De una foto a la pieza** (photo, adapted from calendar #5 "Tu pieza se rompió"):
+  published manually by the user on 2026-12-18 from the draft prepared in-session
+  (asset `assets/de-una-foto.jpg`, 4:5, caption "De una foto a la pieza 📐 …",
+  Vigo location, AI disclosure line). **URL pending** — the DameForma Chrome profile
+  (`chrome-this-computer-2`) was not connected when checked 2026-12-18; fetch from
+  the grid next time it's open, then add the website carousel card.
+- **Scheme agreed 2026-12-17/18:** agent drafts + notifies (`11-drafts.md`), user
+  publishes manually. No automation touches IG/LinkedIn. Max 1 post/day, ≥24h apart.
+  Next drafts ready: #7 negocio, then #10 bodas.
+
 ## 2026-12-16 — Bootstrap batch (partial — Instagram checkpoint)
 Goal: populate grid from 2 → 7 posts. Published before checkpoint:
 - **#3 El cajón de los cables** (carousel, adapted): https://www.instagram.com/p/DhAOWfMDZS8/ — assets `meme-cables-antes.jpg` + modular-organizer concept, AI label ON, Vigo.
-- **#4 Materiales PLA o PETG** (photo, adapted): published ✓ (composer confirmed "Se ha compartido") — URL TBD, fetch from grid after checkpoint clears. Asset: electronics-prototype concept.
+- **#4 Materiales PLA o PETG** (photo, adapted): https://www.instagram.com/dameformasolutions/p/DhAOgYUpLRH/ (URL fetched from grid 2026-12-17). Asset: electronics-prototype concept.
 - ⛔ BLOCKED at checkpoint "Confirma que eres una persona" after #4 (rapid-publishing burst likely trigger; handoff to user timed out 2026-12-16). Pending: #5 cómo empezar (`de-una-foto.jpg`), #7 negocio (`meme-negocio-mostrador.jpg`), #10 bodas (`meme-boda-a-juego.jpg`), plus website carousel refresh for #3/#4.
 - Lesson: manual same-day bursts trigger IG checkpoints — scheduled 1/day cadence is safer. Do not circumvent checkpoints; user completes verification in the DameForma profile, then resume.
 - Checkpoint detail (2026-12-16): flow is intro → mobile number only (SMS/WhatsApp code); no skip/email option in-flow (Menu = Descargar tu información / Cerrar sesión; Back loops to same step). Options advised: (1) personal mobile number (only visible to account holder per IG text; removable later in settings), (2) cool-down 24–48h with no attempts then retry login (may offer email method; anecdotal), (3) Meta Account Recovery Hub. Never use virtual/temp/rented numbers (ban + recycled-number risk).

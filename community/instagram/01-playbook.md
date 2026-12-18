@@ -88,12 +88,19 @@ Voice: warm, Galician-direct, competent. Short sentences. One light joke maximum
 
 1. **You drop raw material** whenever: a quick phone photo/video, a broken part, a sketch, a "mira esto" message. No need to polish it.
 2. **I return a draft pack:** hook, script or carousel slides, caption, hashtags, cover text, CTA, best post slot.
-3. **You approve** (or tweak). Only then do I publish/schedule in the browser, or set it up for one-tap posting.
+3. **You publish** (scheme agreed 2026-12-18: "you draft it and notify me, I hit publish") —
+   max 1 post/day, ≥24h apart. No automation touches IG/LinkedIn (see `07-automation.md`).
 4. **I log results weekly:** reach, saves/shares, profile visits, link clicks, conversations started → quote requests. Monthly: keep/kill/adjust pillars.
 5. **Escalation to you, always:** prices and deadlines, complaints, legal/safety parts, any collaboration/gift request, anyone asking to buy an STL licence, press.
 
 ## 7. Rules of the house
 - Concepts are labelled concepts. Real client work only with permission.
+- **Pacing & platform safety (2026-12-17):** Instagram flagged automated activity
+  after the 2026-12-16 same-day burst. All posting/engagement is now manual and
+  human-paced: max 1 post/day, ≥24h apart, varied times, no bursts; engagement
+  windows (Mon/Wed/Fri, 15 min) are done by the user on mobile or by an assisted
+  in-session run with user approval. No automation touches IG/LinkedIn
+  (see `07-automation.md` human-usage policy).
 - STL files: we only print files the client owns/has a licence for — say it, don't be shy.
 - No mass following/unfollowing, no bought followers, no comment pods, no cold DM spam.
 - Every public reply is written as if the client's future boss is reading it (because sometimes they are).
