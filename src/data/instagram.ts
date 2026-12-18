@@ -20,6 +20,38 @@ export const INSTAGRAM_PROFILE_URL = 'https://www.instagram.com/dameformasolutio
 
 export const instagramPosts: InstagramPost[] = [
   {
+    url: 'https://www.instagram.com/dameformasolutions/p/DhFmaIvp-pS/',
+    image: '/images/instagram/mostrador-en-orden.webp',
+    width: 900,
+    height: 1125,
+    title: {
+      es: 'Tu mostrador, en orden',
+      gl: 'O teu mostrador, en orde',
+      en: 'Your counter, in order',
+    },
+    alt: {
+      es: 'Imagen conceptual generada con IA: mostrador de cafetería con soportes impresos en 3D para el código QR, la carta y una tablet, con el texto «El mostrador, en orden».',
+      gl: 'Imaxe conceptual xerada con IA: mostrador de cafetería con soportes impresos en 3D para o código QR, a carta e unha tablet, co texto «O mostrador, en orde».',
+      en: 'AI-generated concept image: café counter with 3D-printed stands for the QR code, menu and a tablet, with the text “Your counter, in order”.',
+    },
+  },
+  {
+    url: 'https://www.instagram.com/dameformasolutions/p/DhDZaMMplj2/',
+    image: '/images/instagram/de-una-foto-a-la-pieza.webp',
+    width: 895,
+    height: 1120,
+    title: {
+      es: 'De una foto a la pieza',
+      gl: 'Dunha foto á peza',
+      en: 'From a photo to the part',
+    },
+    alt: {
+      es: 'Imagen conceptual generada con IA: una mano fotografía con el móvil una pieza rota blanca junto a una regla metálica, con una impresora 3D trabajando al fondo.',
+      gl: 'Imaxe conceptual xerada con IA: unha man fotografía co móbil unha peza rota branca xunto a unha regra metálica, cunha impresora 3D traballando ao fondo.',
+      en: 'AI-generated concept image: a hand photographs a broken white part with a phone next to a metal ruler, with a 3D printer working in the background.',
+    },
+  },
+  {
     url: 'https://www.instagram.com/dameformasolutions/p/DhAOgYUpLRH/',
     image: '/images/instagram/materiales-pla-petg.webp',
     width: 900,

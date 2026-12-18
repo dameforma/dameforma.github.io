@@ -6,7 +6,9 @@ Nothing here publishes itself. Publish max **1 post/day, ≥24h apart**; switch 
 
 ---
 
-## DRAFT 1 — #7 Negocio: "Mostrador en orden" (publish next, ≥24h after #5)
+## DRAFT 1 — #7 Negocio: "Mostrador en orden" ✅ PUBLISHED 2026-12-18
+Published in-session with user OK: https://www.instagram.com/dameformasolutions/p/DhFmaIvp-pS/
+(LinkedIn cross-post drafted — see `10-linkedin.md` — pending DameForma Chrome reconnect.)
 
 - **Asset:** `assets/meme-negocio-mostrador.jpg` (concept, text bars included — 4:5)
 - **Format:** photo post

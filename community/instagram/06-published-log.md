@@ -4,12 +4,18 @@
 - **#5 De una foto a la pieza** (photo, adapted from calendar #5 "Tu pieza se rompió"):
   published manually by the user on 2026-12-18 from the draft prepared in-session
   (asset `assets/de-una-foto.jpg`, 4:5, caption "De una foto a la pieza 📐 …",
-  Vigo location, AI disclosure line). **URL pending** — the DameForma Chrome profile
-  (`chrome-this-computer-2`) was not connected when checked 2026-12-18; fetch from
-  the grid next time it's open, then add the website carousel card.
-- **Scheme agreed 2026-12-17/18:** agent drafts + notifies (`11-drafts.md`), user
-  publishes manually. No automation touches IG/LinkedIn. Max 1 post/day, ≥24h apart.
-  Next drafts ready: #7 negocio, then #10 bodas.
+  Vigo location, AI disclosure line). URL: https://www.instagram.com/dameformasolutions/p/DhDZaMMplj2/
+  (fetched from grid 2026-12-18; site card added same day).
+- **#7 Tu mostrador, en orden** (photo, calendar #7 negocio, adapted): published
+  2026-12-18 in a supervised interactive session with the user's explicit OK
+  ("you can publish whatever you need now") — asset `meme-negocio-mostrador.jpg`
+  (Gemini-draft copy `bootstrap-negocio.jpg`), 4:5, AI label ON, Vigo.
+  URL: https://www.instagram.com/dameformasolutions/p/DhFmaIvp-pS/
+- **Scheme:** agent drafts + notifies (`11-drafts.md`); user publishes manually —
+  or authorizes a one-off interactive publish in-session. No automations on
+  IG/LinkedIn ever. LinkedIn cross-post of #7 drafted but NOT posted 2026-12-18
+  (DameForma Chrome disconnected mid-flow).
+  Next draft ready: #10 bodas (≥24h spacing).
 
 ## 2026-12-16 — Bootstrap batch (partial — Instagram checkpoint)
 Goal: populate grid from 2 → 7 posts. Published before checkpoint:

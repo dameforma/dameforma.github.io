@@ -16,6 +16,8 @@ Instagram or LinkedIn, ever.**
 - **Agreed scheme (2026-12-18): "you draft it and notify me, I hit publish."**
   The agent prepares drafts (`11-drafts.md`) and notifies; the **user publishes
   manually**. Max **1 post/day, ≥24h between posts**, no same-day bursts, varied times.
+  The user may also authorize a one-off interactive publish in-session (done once
+  for #7, 2026-12-18, with the DameForma profile open) — automated runs stay banned.
 - Engagement (comments/follows) is manual: the user does the 15-min windows
   (Mon/Wed/Fri) on mobile. The agent may prep comment ideas in-session, on request.
 - The paused IG automations below are kept **only as records**. Do not resume them;
