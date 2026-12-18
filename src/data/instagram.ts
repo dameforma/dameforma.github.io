@@ -20,6 +20,54 @@ export const INSTAGRAM_PROFILE_URL = 'https://www.instagram.com/dameformasolutio
 
 export const instagramPosts: InstagramPost[] = [
   {
+    url: 'https://www.instagram.com/dameformasolutions/p/DhFwSXapp07/',
+    image: '/images/instagram/boda-todo-a-juego.webp',
+    width: 900,
+    height: 1125,
+    title: {
+      es: 'Nombres, fecha… y todo a juego',
+      gl: 'Nomes, data… e todo a xogo',
+      en: 'Names, date… everything matching',
+    },
+    alt: {
+      es: 'Imagen conceptual generada con IA: detalle de mesa de boda con topper de tarta, marcasitios y número de mesa a juego, con el texto «Vuestros nombres, a juego».',
+      gl: 'Imaxe conceptual xerada con IA: detalle de mesa de voda con topper de torta, marcaprazas e número de mesa a xogo, co texto «Os vosos nomes, a xogo».',
+      en: 'AI-generated concept image: wedding table detail with cake topper, place cards and matching table number, with the text “Your names, matching”.',
+    },
+  },
+  {
+    url: 'https://www.instagram.com/dameformasolutions/p/DhFwCdCJiex/',
+    image: '/images/instagram/de-foto-borrosa-a-pieza.webp',
+    width: 900,
+    height: 1125,
+    title: {
+      es: 'De foto borrosa a pieza que encaja',
+      gl: 'De foto borrosa a peza que encaixa',
+      en: 'From blurry photo to fitting part',
+    },
+    alt: {
+      es: 'Imagen conceptual generada con IA: una carcasa electrónica impresa en 3D junto a un calibre y bocetos, con el texto «Se me ha roto» y «foto + medidas = lo rediseñamos».',
+      gl: 'Imaxe conceptual xerada con IA: unha carcasa electrónica impresa en 3D xunto a un calibre e bocetos, co texto «Rompeume» e «foto + medidas = rediseñámolo».',
+      en: 'AI-generated concept image: a 3D-printed electronics enclosure next to a caliper and sketches, with the text “It broke” and “photo + measurements = we redesign it”.',
+    },
+  },
+  {
+    url: 'https://www.instagram.com/dameformasolutions/p/DhFvvo3jQ0K/',
+    image: '/images/instagram/prototipo-no-es-pieza-final.webp',
+    width: 900,
+    height: 1125,
+    title: {
+      es: 'Prototipo ≠ pieza final',
+      gl: 'Prototipo ≠ peza final',
+      en: 'Prototype ≠ final part',
+    },
+    alt: {
+      es: 'Imagen conceptual generada con IA: carcasa electrónica impresa en 3D sobre plano con calibre, primera diapositiva del carrusel «Prototipo ≠ pieza final. Y menos mal.»',
+      gl: 'Imaxe conceptual xerada con IA: carcasa electrónica impresa en 3D sobre plano con calibre, primeira diapositiva do carrusel «Prototipo ≠ peza final. E menos mal.»',
+      en: 'AI-generated concept image: 3D-printed electronics enclosure on a technical drawing with calipers, first slide of the carousel “Prototype ≠ final part. And good thing.”',
+    },
+  },
+  {
     url: 'https://www.instagram.com/dameformasolutions/p/DhFmaIvp-pS/',
     image: '/images/instagram/mostrador-en-orden.webp',
     width: 900,
@@ -81,38 +129,6 @@ export const instagramPosts: InstagramPost[] = [
       es: 'Imagen conceptual generada con IA: un cajón desordenado lleno de cables y cargadores, con el texto «El cajón de los cables».',
       gl: 'Imaxe conceptual xerada con IA: un caixón desordenado cheo de cables e cargadores, co texto «O caixón dos cables».',
       en: 'AI-generated concept image: a messy drawer full of cables and chargers, with the text “The cable drawer”.',
-    },
-  },
-  {
-    url: 'https://www.instagram.com/p/Dg98VC9p5Vb/',
-    image: '/images/instagram/dia-1-dandole-forma.webp',
-    width: 900,
-    height: 1125,
-    title: {
-      es: 'Día 1 dándole forma',
-      gl: 'Día 1 dándolle forma',
-      en: 'Day 1 — giving form',
-    },
-    alt: {
-      es: 'Imagen conceptual generada con IA: una mano sostiene una pieza rota y la pieza nueva naranja, con una impresora 3D trabajando al fondo.',
-      gl: 'Imaxe conceptual xerada con IA: unha man sostén unha peza rota e a peza nova laranxa, cunha impresora 3D traballando ao fondo.',
-      en: 'AI-generated concept image: a hand holds a broken part and the new orange part, with a 3D printer working in the background.',
-    },
-  },
-  {
-    url: 'https://www.instagram.com/p/Dg9zz5JDdWl/',
-    image: '/images/instagram/asi-empieza-dameforma.webp',
-    width: 896,
-    height: 896,
-    title: {
-      es: 'Así empieza DAMEFORMA',
-      gl: 'Así comeza DAMEFORMA',
-      en: 'This is how DAMEFORMA starts',
-    },
-    alt: {
-      es: 'Imagen conceptual generada con IA de un taller de diseño e impresión 3D con piezas, una impresora y herramientas sobre una mesa.',
-      gl: 'Imaxe conceptual xerada con IA dun obradoiro de deseño e impresión 3D con pezas, unha impresora e ferramentas sobre unha mesa.',
-      en: 'AI-generated concept image of a design and 3D printing workshop with parts, a printer and tools on a table.',
     },
   },
 ];
