@@ -68,4 +68,14 @@ for (sec, t) in zip(SECTIONS, STARTS):
     bg_segments.append((t, t + 3.65, sec[0]))
 bg_segments.append((END_CARD, DURATION, INK))
 
-scene = dict(duration=DURATION, bg=INK, bg_segments=bg_segments, layers=layers)
+scene = dict(duration=DURATION, bg=INK, bg_segments=bg_segments, layers=layers,
+             narration=[
+                 (0.4, "¿Qué se puede fabricar con una impresora 3D?"),
+                 (3.8, "Recambios y adaptadores."),
+                 (7.45, "Soportes y señalética."),
+                 (11.1, "Bodas y eventos, todo a juego."),
+                 (14.75, "Prototipos antes de fabricar."),
+                 (18.4, "Organización para el taller."),
+                 (22.05, "¡Y lo que se te ocurra! Una foto y unas medidas."),
+                 (26.2, "DameForma, Vigo."),
+             ])

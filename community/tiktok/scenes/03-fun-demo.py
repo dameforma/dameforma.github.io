@@ -12,6 +12,12 @@ scene = dict(
     duration=12.0,
     bg=INK,
     bg_segments=[(0, 4.2, INK), (4.2, 8.4, PAPER), (8.4, 12.0, INK)],
+    narration=[
+        (0.5, "¿Se rompió otra vez?"),
+        (2.2, "Tranqui, tiene arreglo."),
+        (4.8, "La imprimimos."),
+        (9.0, "¡Lista! DameForma, Vigo."),
+    ],
     layers=[
         # -- 0-4.2s: la pieza se rompe --
         Character(y=1250, size=260, body=AMBER, mood="hmm", start=0.2, end=4.2, wave=1),

@@ -10,6 +10,12 @@ from animate import (AMBER, INK, PAPER, SAGE, Bar, ImageLayer, Ring, Text)  # no
 scene = dict(
     duration=8.0,
     bg=INK,
+    narration=[
+        (0.5, "¿Se te rompió?"),
+        (2.8, "No hace falta archivo 3D."),
+        (4.0, "Una foto y cuatro medidas."),
+        (5.5, "DameForma, Vigo."),
+    ],
     layers=[
         Ring(cx=540, cy=640, r=300, width=4, color=SAGE, start=0.1, spin=6.0, fin=1.4),
         Text("¿Se te rompió?", y=640, size=130, color=PAPER, start=0.3, end=2.4,

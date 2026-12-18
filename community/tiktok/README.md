@@ -47,8 +47,11 @@ community/tiktok/
 
 ## Publishing rules (manual)
 - Vertical 1080x1920, 6–10 s hooks; text big enough to read in 3 seconds.
-- **No voiceover** (user decision 2026-12-18): the text carries the message and the
-  user adds the trending sound **inside the TikTok app** (never embed audio here).
+- **Voice: Windows TTS in Spanish** (Microsoft Helena Desktop, es-ES) via
+  `scene["narration"] = [(start_s, text), ...]` in animate.py. The user approved the
+  default voice (2026-12-18). Keep lines short so they fit between beats.
+- The user still adds the trending sound **inside the TikTok app** if wanted
+  (never embed audio here beyond the TTS voiceover).
 - Caption: hook sentence + 1 question + 3–5 hashtags; AI assets get the caption
   line "Animación de concepto generada con IA." and the platform AI label.
 - No prices, no guarantees, no invented client work; concepts stay concepts.

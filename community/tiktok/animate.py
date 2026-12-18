@@ -685,6 +685,53 @@ class Sparkles(Layer):
         frame.paste(ov, (0, 0), ov)
 
 
+# ---- TTS + audio ----
+DEFAULT_VOICE = "Microsoft Helena Desktop"
+
+
+def tts(text, out_wav, voice=DEFAULT_VOICE, rate=0):
+    """Synthesize Spanish speech to a WAV file using Windows SAPI voices."""
+    out_wav = Path(out_wav).resolve()
+    out_wav.parent.mkdir(parents=True, exist_ok=True)
+    txt = out_wav.with_suffix(".txt")
+    txt.write_text(text, encoding="utf-8")
+    ps = (
+        "Add-Type -AssemblyName System.Speech; "
+        "$s = New-Object System.Speech.Synthesis.SpeechSynthesizer; "
+        f"$s.SelectVoice('{voice}'); $s.Rate = {rate}; "
+        f"$s.SetOutputToWaveFile('{out_wav}'); "
+        f"$s.Speak((Get-Content -Raw -Encoding UTF8 '{txt}')); $s.Dispose()"
+    )
+    subprocess.run(["powershell", "-NoProfile", "-Command", ps], check=True)
+    txt.unlink(missing_ok=True)
+    return out_wav
+
+
+def mix_narration(beats, out_wav, tmp_dir=None):
+    """beats = [(start_seconds, text), ...] -> one mixed WAV at out_wav."""
+    out_wav = Path(out_wav).resolve()
+    tmp_dir = Path(tmp_dir or out_wav.parent)
+    ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
+    clips = []
+    for i, (start, text) in enumerate(beats):
+        wav = tts(text, tmp_dir / f"_tts_{i}.wav")
+        clips.append((start, wav))
+    cmd = [ffmpeg, "-y", "-loglevel", "error"]
+    for _, wav in clips:
+        cmd += ["-i", str(wav)]
+    filters, labels = [], []
+    for i, (start, _) in enumerate(clips):
+        ms = int(start * 1000)
+        filters.append(f"[{i}:a]adelay={ms}:all=1[a{i}]")
+        labels.append(f"[a{i}]")
+    filters.append(f"{''.join(labels)}amix=inputs={len(clips)}:normalize=0[out]")
+    cmd += ["-filter_complex", ";".join(filters), "-map", "[out]", str(out_wav)]
+    subprocess.run(cmd, check=True)
+    for _, wav in clips:
+        Path(wav).unlink(missing_ok=True)
+    return out_wav
+
+
 # ---- Renderer ----
 def bg_at(t, scene):
     segs = scene.get("bg_segments")
@@ -707,13 +754,14 @@ def render(scene, out_path):
     ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    video_tmp = out_path.with_name(out_path.stem + ".video.mp4")
     cmd = [
         ffmpeg, "-y", "-loglevel", "error",
         "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
         "-i", "-",
         "-c:v", "libx264", "-preset", "medium", "-crf", "20",
         "-pix_fmt", "yuv420p", "-movflags", "+faststart",
-        str(out_path),
+        str(video_tmp),
     ]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for f in range(total):
@@ -724,7 +772,21 @@ def render(scene, out_path):
         proc.stdin.write(frame.tobytes())
     proc.stdin.close()
     proc.wait()
-    print(f"wrote {out_path} ({duration}s, {W}x{H}@{FPS})")
+
+    audio = scene.get("audio")
+    if scene.get("narration"):
+        audio = str(out_path.with_name(out_path.stem + ".narration.wav"))
+        mix_narration(scene["narration"], audio)
+    if audio:
+        subprocess.run(
+            [ffmpeg, "-y", "-loglevel", "error", "-i", str(video_tmp), "-i", str(audio),
+             "-c:v", "copy", "-c:a", "aac", "-af", "apad", "-shortest",
+             str(out_path)], check=True)
+        video_tmp.unlink(missing_ok=True)
+    else:
+        video_tmp.replace(out_path)
+    print(f"wrote {out_path} ({duration}s, {W}x{H}@{FPS}"
+          f"{', con voz' if audio else ''})")
 
 
 def load_scene(path):
