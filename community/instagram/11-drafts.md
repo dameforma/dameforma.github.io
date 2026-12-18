@@ -5,6 +5,11 @@ Scheme (agreed 2026-12-17/18): **agent drafts + notifies, user publishes manuall
 Publish max **1 post/day, ≥24h apart**; switch the **AI label ON** for AI-generated
 assets; location **Vigo, Galicia, España**; 4:5 crop; Original filter.
 
+**Rule (2026-12-18, user request): every new post gets an ORIGINAL image.** Do not
+recycle website concept images. Generate a fresh scene per post with
+`tools.generate_image` (or Gemini in the DameForma profile), save as
+`assets/post<N>-<slug>-original.*`, then compose meme bars if the format needs them.
+
 ---
 
 ## PUBLISHED 2026-12-18
@@ -18,7 +23,8 @@ assets; location **Vigo, Galicia, España**; 4:5 crop; Original filter.
 
 ## DRAFT 3 — #6 Errores que todos hacemos (publish next)
 
-- **Asset:** `assets/meme-spaghetti-fail.jpg` (concept + text bars, 4:5)
+- **Asset:** original image `assets/post6-errores-original.jpeg` (generated 2026-12-18,
+  Nano Banana 3) → composed with text bars: `assets/meme-errores-original.jpg` (4:5)
 - **Format:** photo post
 - **Caption (ready to paste, ~420 chars):**
 
@@ -32,8 +38,8 @@ assets; location **Vigo, Galicia, España**; 4:5 crop; Original filter.
 
 ## DRAFT 4 — #11 Checklist mesa de boda (carousel 1 slide or photo)
 
-- **Assets:** `assets/wedding-set-concept.jpg` (Gemini scene, no text bars yet) →
-  compose with `make-memes.py`-style bars if needed.
+- **Assets:** original image `assets/post11-boda-checklist-original.jpeg` (generated
+  2026-12-18) → clean photo (no bars; caption carries the checklist).
 - **Caption (ready to paste, ~430 chars):**
 
 > Checklist: tu mesa de boda a juego en 6 piezas 💍
@@ -45,7 +51,8 @@ assets; location **Vigo, Galicia, España**; 4:5 crop; Original filter.
 
 ## DRAFT 5 — #12 Cierre de 4 semanas (needs footage or concept fallback)
 
-- **Needs:** real footage from the user OR a concept-scene fallback (Gemini).
+- **Original concept image:** `assets/post12-cierre-original.jpeg` (generated 2026-12-18)
+  ready as fallback if no real footage arrives.
 - **Angle:** lo que aprendimos en 4 semanas enseñándoos el taller → invitación
   "Mándanos esa foto de la pieza que no encuentras". Draft at month end with the
   Insights review (metrics first, then post).

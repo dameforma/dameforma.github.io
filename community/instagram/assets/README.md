@@ -12,6 +12,14 @@ concept images in `public/images/`. Re-run after editing text there.
 
 All are **concept** images — captions must keep that label until real, permitted work exists.
 
+## Original per-post images (2026-12-18, Gemini Nano Banana 3 in DameForma profile)
+Rule: every new post gets an ORIGINAL image, no recycling of the website library.
+| File | For | Notes |
+|---|---|---|
+| `post6-errores-original.jpeg` | #6 errores | workshop failed-print spaghetti; bars composed in `meme-errores-original.jpg` |
+| `post11-boda-checklist-original.jpeg` | #11 checklist bodas | stone-walled Galicia wedding table, clean (no bars) |
+| `post12-cierre-original.jpeg` | #12 cierre | workshop shelf with finished pieces, clean (no bars) |
+
 ## AI-generated scenes (DONE 2026-12-15 via Gemini, DameForma profile)
 Workflow tested end-to-end: Gemini (Nano Banana 3) in `chrome-this-computer-2` →
 "Download full size" (first click once went unresponsive/no file — retry worked) →
