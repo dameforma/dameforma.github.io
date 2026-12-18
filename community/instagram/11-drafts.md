@@ -36,26 +36,45 @@ recycle website concept images. Generate a fresh scene per post with
 
 - **Alt text (if asked):** "Imagen conceptual generada con IA: un fallo de impresión 3D en espagueti naranja sobre la cama, con una mano sosteniendo la pieza fallida."
 
-## DRAFT 4 — #11 Checklist mesa de boda (carousel 1 slide or photo)
+## DRAFT 4 — #11 Checklist mesa de boda (photo)
 
 - **Assets:** original image `assets/post11-boda-checklist-original.jpeg` (generated
   2026-12-18) → clean photo (no bars; caption carries the checklist).
+- **Format:** photo post
 - **Caption (ready to paste, ~430 chars):**
 
-> Checklist: tu mesa de boda a juego en 6 piezas 💍
+> Checklist: tu mesa de boda a juego 💍
 > Topper · marcasitios · número de mesa · cartel de bienvenida · porta-anillos · detalle para invitados.
-> ¿No necesitas las 6? Perfecto: hacemos solo las que te encajen, a medida.
+> En la foto faltan algunas a propósito: ¿no necesitas las 6? Perfecto, hacemos solo las que te encajen, a medida.
 > Guarda esta checklist para vuestra planificación 📌
 > Imagen de concepto generada con IA.
 > #BodasGalicia #DetallesBoda #TopperTarta #Impresion3D #BodasVigo
 
-## DRAFT 5 — #12 Cierre de 4 semanas (needs footage or concept fallback)
+- **Alt text (if asked):** "Imagen conceptual generada con IA: mesa de boda en una casa de piedra gallega con tarta y topper, marcasitios, números de mesa, portallaves y detalles para invitados en tonos crema y terracota."
+
+## DRAFT 5 — #12 Cierre de 4 semanas (photo)
 
 - **Original concept image:** `assets/post12-cierre-original.jpeg` (generated 2026-12-18)
-  ready as fallback if no real footage arrives.
-- **Angle:** lo que aprendimos en 4 semanas enseñándoos el taller → invitación
-  "Mándanos esa foto de la pieza que no encuentras". Draft at month end with the
-  Insights review (metrics first, then post).
+  → clean photo, use if no real footage arrives (it can follow the Insights review).
+- **Format:** photo post
+- **Caption (ready to paste, ~420 chars):**
+
+> Cuatro semanas dándole forma 🛠️
+> Un organizador, un soporte, un topper de boda, una carcasa… todo empezó igual: una foto, unas medidas o una idea a medio definir.
+> Gracias por acompañarnos en el taller. Lo que viene lo elegís vosotros: ¿qué pieza os gustaría ver primero?
+> Imagen de concepto generada con IA.
+> #Impresion3D #Vigo #Galicia #DisenoDeProducto #Prototipado
+
+- **Alt text (if asked):** "Imagen conceptual generada con IA: estantería de taller con piezas impresas en 3D variadas y una mano colocando otra."
+- **Note:** draft at month end together with the Insights review (metrics first, then post).
+
+---
+
+## Publishing plan (one per day, AI label ON, Vigo)
+- **Dec 19 (tomorrow):** #6 errores (`meme-errores-original.jpg`) · LinkedIn: #8 adaptation.
+- **Dec 20:** #11 boda checklist (`post11-boda-checklist-original.jpeg`) · LinkedIn: #9.
+- **Dec 21:** #12 cierre (`post12-cierre-original.jpeg`) · LinkedIn: #10.
+- Mon Dec 21 10:00 the repo-only weekly prep run drafts the next block and checks sync.
 
 ---
 
