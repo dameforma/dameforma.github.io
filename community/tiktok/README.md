@@ -41,8 +41,11 @@ community/tiktok/
    `scene["bg_segments"] = [(start, end, color), ...]`.
 3. Every layer takes `start`/`end`/`fin` (fade-in) / `fout`. Omit `end` to stay
    on screen until the end.
-4. Render: `cd community/tiktok; python animate.py scenes/NN-slug.py samples/NN-slug.mp4`
-5. Verify frames: extract stills with ffmpeg (`imageio_ffmpeg.get_ffmpeg_exe()`)
+4. Scene-level options: `speed=1.15` (global tempo: animation + narration times
+   scale together), `voice_rate=2` (SAPI speed), `watermark=True` (default ON:
+   brand pill with mark + DAMEFORMA on every frame), `narration=[(start_s, text), ...]`.
+5. Render: `cd community/tiktok; python animate.py scenes/NN-slug.py samples/NN-slug.mp4`
+6. Verify frames: extract stills with ffmpeg (`imageio_ffmpeg.get_ffmpeg_exe()`)
    before publishing.
 
 ## Publishing rules (manual)

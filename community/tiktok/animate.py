@@ -707,14 +707,14 @@ def tts(text, out_wav, voice=DEFAULT_VOICE, rate=0):
     return out_wav
 
 
-def mix_narration(beats, out_wav, tmp_dir=None):
+def mix_narration(beats, out_wav, tmp_dir=None, rate=0):
     """beats = [(start_seconds, text), ...] -> one mixed WAV at out_wav."""
     out_wav = Path(out_wav).resolve()
     tmp_dir = Path(tmp_dir or out_wav.parent)
     ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
     clips = []
     for i, (start, text) in enumerate(beats):
-        wav = tts(text, tmp_dir / f"_tts_{i}.wav")
+        wav = tts(text, tmp_dir / f"_tts_{i}.wav", rate=rate)
         clips.append((start, wav))
     cmd = [ffmpeg, "-y", "-loglevel", "error"]
     for _, wav in clips:
@@ -732,6 +732,36 @@ def mix_narration(beats, out_wav, tmp_dir=None):
     return out_wav
 
 
+class Watermark(Layer):
+    """Brand pill (mark + name) drawn on every frame so clips can't be passed off."""
+
+    def __init__(self, mark="public/images/brand/dameforma-brand-mark-144.webp",
+                 text="DAMEFORMA", height=34, size=24, margin=26, pad=14,
+                 bg_alpha=175):
+        super().__init__(start=0, fin=0)
+        im = Image.open(ROOT / mark).convert("RGBA")
+        k = height / im.height
+        self.im = im.resize((int(im.width * k), height), Image.LANCZOS)
+        self.text, self.size, self.margin = text, size, margin
+        self.pad, self.bg_alpha = pad, bg_alpha
+
+    def draw(self, frame, t):
+        f = font("bold", self.size)
+        probe = ImageDraw.Draw(frame)
+        tw = probe.textlength(self.text, font=f)
+        h = self.im.height + self.pad
+        w = self.pad * 2 + self.im.width + 8 + tw
+        x0, y0 = W - self.margin - w, H - 30 - h - 26
+        ov = Image.new("RGBA", frame.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(ov)
+        d.rounded_rectangle([x0, y0, x0 + w, y0 + h], radius=h // 2,
+                            fill=INK + (self.bg_alpha,))
+        ov.paste(self.im, (int(x0 + self.pad), int(y0 + self.pad / 2)), self.im)
+        d.text((x0 + self.pad + self.im.width + 8, y0 + self.pad / 2 - 1), self.text,
+               font=f, fill=PAPER + (235,))
+        frame.paste(ov, (0, 0), ov)
+
+
 # ---- Renderer ----
 def bg_at(t, scene):
     segs = scene.get("bg_segments")
@@ -746,10 +776,13 @@ def bg_at(t, scene):
 
 
 def render(scene, out_path):
-    duration = scene["duration"]
+    speed = scene.get("speed", 1.0)
+    duration = scene["duration"] / speed
     layers = list(scene.get("layers", []))
     if scene.get("progress", True):
-        layers.append(Progress(duration))
+        layers.append(Progress(scene["duration"]))
+    if scene.get("watermark", True):
+        layers.append(Watermark())
     total = int(duration * FPS)
     ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
     out_path = Path(out_path)
@@ -765,7 +798,7 @@ def render(scene, out_path):
     ]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for f in range(total):
-        t = f / FPS
+        t = (f / FPS) * speed
         frame = Image.new("RGB", (W, H), bg_at(t, scene))
         for layer in layers:
             layer.draw(frame, t)
@@ -776,7 +809,8 @@ def render(scene, out_path):
     audio = scene.get("audio")
     if scene.get("narration"):
         audio = str(out_path.with_name(out_path.stem + ".narration.wav"))
-        mix_narration(scene["narration"], audio)
+        mix_narration([(s / speed, txt) for s, txt in scene["narration"]], audio,
+                      rate=scene.get("voice_rate", 0))
     if audio:
         subprocess.run(
             [ffmpeg, "-y", "-loglevel", "error", "-i", str(video_tmp), "-i", str(audio),

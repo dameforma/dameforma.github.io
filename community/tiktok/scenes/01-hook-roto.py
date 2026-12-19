@@ -9,6 +9,8 @@ from animate import (AMBER, INK, PAPER, SAGE, Bar, ImageLayer, Ring, Text)  # no
 
 scene = dict(
     duration=8.0,
+    speed=1.15,
+    voice_rate=2,
     bg=INK,
     narration=[
         (0.5, "¿Se te rompió?"),

@@ -10,6 +10,8 @@ from animate import (AMBER, INK, PAPER, SAGE, Bar, Character, Gear, Printer,
 
 scene = dict(
     duration=12.0,
+    speed=1.15,
+    voice_rate=2,
     bg=INK,
     bg_segments=[(0, 4.2, INK), (4.2, 8.4, PAPER), (8.4, 12.0, INK)],
     narration=[

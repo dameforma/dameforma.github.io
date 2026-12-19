@@ -69,6 +69,7 @@ for (sec, t) in zip(SECTIONS, STARTS):
 bg_segments.append((END_CARD, DURATION, INK))
 
 scene = dict(duration=DURATION, bg=INK, bg_segments=bg_segments, layers=layers,
+             speed=1.15, voice_rate=2,
              narration=[
                  (0.4, "¿Qué se puede fabricar con una impresora 3D?"),
                  (3.8, "Recambios y adaptadores."),
