@@ -73,6 +73,11 @@ def out_back(t, s=1.6):
     return 1 + (s + 1) * (t - 1) ** 3 + s * (t - 1) ** 2
 
 
+def ease_out_quint(t):
+    t = clamp01(t)
+    return 1 - (1 - t) ** 5
+
+
 def lerp(a, b, t):
     return a + (b - a) * t
 
@@ -162,9 +167,9 @@ class Text(Layer):
             im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.LANCZOS)
             dy = 0
         elif self.anim == "slide_up":
-            dy = int(lerp(70, 0, ease_out_cubic(pin)))
+            dy = int(lerp(70, 0, ease_out_quint(pin)))
         elif self.anim == "slide_down":
-            dy = int(lerp(-70, 0, ease_out_cubic(pin)))
+            dy = int(lerp(-70, 0, ease_out_quint(pin)))
         elif self.anim == "typewriter":
             frac = ease_in_out_cubic(pin)
             cutoff = int(im.width * frac)
@@ -362,7 +367,8 @@ class Emoji(Layer):
             im = im.copy()
             im.putalpha(im.getchannel("A").point(lambda v: int(v * alpha)))
         x = (W - im.width) // 2 if self.x is None else self.x
-        frame.paste(im, (x, self.y - im.height // 2), im)
+        float_y = math.sin((t - self.start) * 1.8) * 6
+        frame.paste(im, (x, int(self.y - im.height // 2 + float_y)), im)
 
 
 class Arrow(Layer):
@@ -480,9 +486,10 @@ class Character(Layer):
             return
         pin, alpha = vis
         s = self.size
-        bounce = abs(math.sin((t - self.start) * 3.4)) if self.anim == "bounce" else 0
+        ph = (t - self.start) * 3.4
+        bounce = math.sin(ph) ** 2 if self.anim == "bounce" else 0
         bob = -bounce * s * 0.10
-        squash = 1.0 + 0.06 * max(0.0, math.cos((t - self.start) * 3.4)) if self.anim == "bounce" else 1.0
+        squash = 1.0 + 0.07 * (math.cos(ph) ** 2) if self.anim == "bounce" else 1.0
         w = int(s * (2 - squash))
         h = int(s * 0.9 * squash)
         im = Image.new("RGBA", (w + 60, h + 90), (0, 0, 0, 0))
@@ -797,12 +804,16 @@ def render(scene, out_path):
         str(video_tmp),
     ]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    sub = max(1, int(scene.get("subframes", 3)))  # temporal supersampling = smoother motion
     for f in range(total):
-        t = (f / FPS) * speed
-        frame = Image.new("RGB", (W, H), bg_at(t, scene))
-        for layer in layers:
-            layer.draw(frame, t)
-        proc.stdin.write(frame.tobytes())
+        acc = None
+        for k in range(sub):
+            t = ((f + k / sub) / FPS) * speed
+            frame = Image.new("RGB", (W, H), bg_at(t, scene))
+            for layer in layers:
+                layer.draw(frame, t)
+            acc = frame if acc is None else Image.blend(acc, frame, 1.0 / (k + 1))
+        proc.stdin.write(acc.tobytes())
     proc.stdin.close()
     proc.wait()
 
