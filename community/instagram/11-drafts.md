@@ -21,7 +21,8 @@ recycle website concept images. Generate a fresh scene per post with
 
 ---
 
-## DRAFT 3 — #6 Errores que todos hacemos (publish next)
+## DRAFT 3 — #6 Errores que todos hacemos ✅ PUBLISHED 2026-12-20
+https://www.instagram.com/dameformasolutions/p/DhLH7K-plVG/
 
 - **Asset:** original image `assets/post6-errores-original.jpeg` (generated 2026-12-18,
   Nano Banana 3) → composed with text bars: `assets/meme-errores-original.jpg` (4:5)

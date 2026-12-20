@@ -1,5 +1,14 @@
 # Published posts log
 
+## 2026-12-20 — #6 Errores que todos hacemos (published)
+- URL: https://www.instagram.com/dameformasolutions/p/DhLH7K-plVG/
+- Asset `meme-errores-original.jpg` (original Nano Banana 3 image + bars), 4:5,
+  Vigo location, AI label ON, caption from `11-drafts.md` DRAFT 3.
+- ⚠️ Lesson: shares can be queued and processed late. Three redundant Compartir
+  attempts created 3 copies of the same post; two duplicates were deleted from
+  the post's "Más opciones → Eliminar". Rule: click Compartir ONCE, then verify
+  the grid count before retrying.
+
 ## 2026-12-18 (later) — #8, #9, #10 published to meet calendar
 User asked to publish several to catch up with the calendar. All in supervised
 interactive sessions, 4:5, Vigo location, AI label ON, one at a time:
