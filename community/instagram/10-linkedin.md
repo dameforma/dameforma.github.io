@@ -1,7 +1,9 @@
 # LinkedIn — DameForma presence (opened 2026-12-17, while IG in checkpoint cool-down)
 
 Connected account (DameForma Chrome profile `chrome-this-computer-2`):
-- **Personal:** "Dame Forma" — CEO en DameForma, Vigo — https://www.linkedin.com/in/dame-forma-77718b454
+- **Personal:** "Martín R." / Dame Forma — CEO en DameForma, Vigo —
+  https://www.linkedin.com/in/mart%C3%ADn-r-77718b454 (slug renamed 2026-12-21;
+  the old `/in/dame-forma-77718b454` now 404s)
 - **Company Page:** does NOT exist yet. Creation blocked: *"No tienes suficientes contactos
   para crear una página de LinkedIn"* (0 contacts). Revisit after building a real network.
 
@@ -39,9 +41,19 @@ No LinkedIn automation yet — weekly review (Mon) can include a LinkedIn metric
 notifications check once the user approves expanding its scope.
 No automation touches LinkedIn either (human-usage policy, 2026-12-17).
 
-## Cross-posts
-- **IG #7 negocio → LinkedIn: PUBLISHED 2026-12-18**:
-  https://www.linkedin.com/feed/update/urn:li:activity:7539702711685038081/
-  (clean counter-display concept image, alt-style caption, AI disclosure, quote link).
-- Queue (1 LinkedIn post/day max): #8 prototipo, #9 recambio, #10 bodas — adapt each to
-  B2B tone; drafts in `11-drafts.md` when prepared.
+## Sync policy (2026-12-21, user request)
+**Every Instagram post gets an equal LinkedIn post** (same theme, B2B tone, clean
+image without meme bars, alt-style caption, AI disclosure, quote link).
+LinkedIn pace: **max 1/day**. Backfill oldest-first until both feeds match, then
+1:1 going forward (same-day when possible).
+
+## Queue (IG → LinkedIn)
+| IG post | LinkedIn twin |
+|---|---|
+| #5 De una foto a la pieza | ✅ 2026-12-21 · activity 7540731835224350720 |
+| #7 Mostrador en orden | ✅ 2026-12-18 · activity 7539702711685038081 |
+| #8 Prototipo ≠ pieza final | ⏳ next |
+| #9 De foto borrosa a pieza | ⏳ |
+| #10 Bodas a juego | ⏳ |
+| #6 Errores que todos hacemos | ⏳ |
+| #11 Checklist boda | ⏳ |

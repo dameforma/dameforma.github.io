@@ -70,7 +70,8 @@ recycle website concept images. Generate a fresh scene per post with
 
 ## After publishing (tell me "published" + the post link)
 1. I log the URL in `06-published-log.md` and sync the website carousel.
-2. Engagement stays manual (15 min on mobile, Mon/Wed/Fri).
+2. I publish/queue the equal LinkedIn twin (see `10-linkedin.md` sync policy).
+3. Engagement stays manual (15 min on mobile, Mon/Wed/Fri).
 
 ---
 

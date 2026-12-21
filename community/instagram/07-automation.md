@@ -28,6 +28,7 @@ Instagram or LinkedIn, ever.**
 | Automation | ID | Status | Schedule (Europe/Madrid) | Job |
 |---|---|---|---|---|
 | DameForma weekly prep — repo only (Mon) | `aut_28895dabd0016SgOr2fbaY3QC4` | **active** | Cron `0 10 * * 1` (Mon 10:00) | Repo-only: read logs/calendar, draft captions into `11-drafts.md` + notify user, check website carousel sync + event deadlines, report. Never touches platforms. |
+| DameForma daily draft nudge (9:00) | `aut_29841be94001DbY0PRWyx2uhrS` | **active** | Cron `0 9 * * *` (daily 09:00) | Repo-only: next draft to publish + asset check + next LinkedIn twin. Never touches platforms. |
 | DameForma events opportunities scan (monthly) | `aut_27995d0b4001L21Om9CA1LmGyF` | **active** | Cron `0 11 1 * *` (1st, 11:00) | Re-verify event dates/deadlines in `09-events-opportunities.md` on official pages (web research only — no IG). Research only; never registers/contacts/pays. |
 | DameForma Instagram publisher (Mon/Wed/Fri) | `aut_279940741001ZJKZlFHPncAycE` | **paused — do not resume** | (was `30 18 * * 1,3,5`) | Kept as record. Automated publishing was the flagged behaviour. |
 | DameForma trend scout + engagement (Tue/Thu) | `aut_27993e8fb001Yv4hsGdIlX801V` | **paused — do not resume** | (was `0 12 * * 2,4`) | Kept as record. Automated comments/follows are bot-like. |
