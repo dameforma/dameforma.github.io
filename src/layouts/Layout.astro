@@ -8,14 +8,14 @@ import { seo } from '../data/seo';
 import { faq } from '../data/faq';
 import { getUi } from '../data/ui';
 
-const { lang, page = 'home' } = Astro.props as { lang: Lang; page?: PageKey };
+const { lang, page = 'home', canonicalPath } = Astro.props as { lang: Lang; page?: PageKey; canonicalPath?: string };
 const c = getContent(lang, page);
 const t = getUi(lang);
 const pageData = (c[page] as Record<string, unknown>) || {};
 const siteTitle = seo[lang][page].title;
 const siteDescription = seo[lang][page].description;
 const siteUrl = import.meta.env.PUBLIC_SITE_URL || 'https://dameforma.github.io';
-const canonical = new URL(path(lang, page), siteUrl);
+const canonical = new URL(canonicalPath ?? path(lang, page), siteUrl);
 const verification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
 const email = import.meta.env.PUBLIC_CONTACT_EMAIL || CONTACT_EMAIL;
 

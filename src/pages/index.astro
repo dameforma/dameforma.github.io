@@ -1,3 +1,6 @@
 ---
-return Astro.redirect('/es/');
+// Root URL: serve the Spanish homepage directly (no redirect) and let the
+// canonical + hreflang consolidate it into /es/ for search engines.
+import HomePage from '../components/HomePage.astro';
 ---
+<HomePage lang="es" canonicalPath="/es/" />
