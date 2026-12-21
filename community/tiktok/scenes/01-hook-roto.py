@@ -16,7 +16,7 @@ scene = dict(
         (0.5, "¿Se te rompió?"),
         (2.8, "No hace falta archivo 3D."),
         (4.0, "Una foto y cuatro medidas."),
-        (5.5, "DameForma, Vigo."),
+        (5.5, "¡Dame Forma tiene la solución!"),
     ],
     layers=[
         Ring(cx=540, cy=640, r=300, width=4, color=SAGE, start=0.1, spin=6.0, fin=1.4),

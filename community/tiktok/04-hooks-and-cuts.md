@@ -42,6 +42,10 @@ vídeo (no solo prometido).
 | Payoff | 2–3 s | pieza lista + destellos + mascota feliz |
 | CTA/loop | 1–2 s | pregunta + marca + URL |
 
+**Cierre de marca (user rule, 2026-12-21):** los vídeos NO terminan con
+"Dame Forma, Vigo". Cierran con **"¡Dame Forma tiene la solución!"** (voz y/o
+texto), y luego la pregunta + URL.
+
 ## Do / don't for our humour
 - ✅ autoburla del taller, frustraciones universales (cajón, espagueti, tornillo perdido)
 - ✅ emoji como reacción, 1 por tarjeta, wiggle ≤ 6°

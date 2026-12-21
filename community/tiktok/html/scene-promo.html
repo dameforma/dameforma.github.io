@@ -14,40 +14,39 @@
           letter-spacing:-.045em; line-height:1.04; }
   /* mascot: La Impresora (3D printer) */
   #mascot { position:absolute; left:50%; width:340px; height:320px; will-change:transform,opacity; }
-  #mascot .post { position:absolute; top:22px; bottom:34px; width:14px; border-radius:7px;
+  #mascot .post { position:absolute; top:20px; bottom:40px; width:13px; border-radius:7px;
                   background:var(--ink); }
-  #mascot #postL { left:8px; } #mascot #postR { right:8px; }
-  #mascot .topbar { position:absolute; left:0; right:0; top:16px; height:14px;
-                    border-radius:7px; background:var(--ink); }
-  #mascot .xbar { position:absolute; left:12px; right:12px; top:118px; height:12px;
-                  border-radius:6px; background:var(--ink); }
-  #mascot .base { position:absolute; left:0; right:0; bottom:0; height:28px;
-                  border-radius:14px; background:var(--ink); }
-  #mascot .bed { position:absolute; left:46px; right:46px; bottom:44px; height:18px;
-                 border-radius:9px; background:var(--amber); border:5px solid var(--ink); }
-  #mascot .obj { position:absolute; left:50%; bottom:62px; width:64px; margin-left:-32px;
-                 height:0; border-radius:6px 6px 0 0; background:var(--amber);
-                 border:5px solid var(--ink); border-bottom:0; }
-  #mascot .head { position:absolute; left:50%; top:74px; width:124px; height:92px;
-                  margin-left:-62px; border-radius:24px; background:var(--amber);
-                  border:6px solid var(--ink); }
-  #mascot .nozzle { position:absolute; left:50%; top:166px; width:0; height:0; margin-left:-11px;
-                    border-left:11px solid transparent; border-right:11px solid transparent;
-                    border-top:18px solid var(--ink); }
-  #mascot .spool { position:absolute; right:20px; top:30px; width:60px; height:60px;
-                   border-radius:50%; border:8px solid var(--ink); background:var(--amber); }
-  #mascot .spool:after { content:''; position:absolute; left:50%; top:6px; width:9px; height:9px;
-                         margin-left:-4.5px; border-radius:50%; background:var(--ink); }
-  #mascot .strand { position:absolute; left:50%; top:184px; width:5px; background:var(--amber);
-                    border-radius:3px; transform-origin:top center; }
-  #mascot .eye { position:absolute; top:26px; width:26px; height:34px; border-radius:50%;
+  #mascot #postL { left:24px; } #mascot #postR { right:24px; }
+  #mascot .topbar { position:absolute; left:16px; right:16px; top:14px; height:12px;
+                    border-radius:6px; background:var(--ink); }
+  #mascot .xbar { position:absolute; left:28px; right:28px; top:96px; height:10px;
+                  border-radius:5px; background:var(--ink); }
+  #mascot .carriage { position:absolute; left:118px; top:74px; width:56px; height:44px;
+                      border-radius:10px; background:var(--amber); border:5px solid var(--ink); }
+  #mascot .nozzle { position:absolute; left:140px; top:118px; width:0; height:0;
+                    border-left:9px solid transparent; border-right:9px solid transparent;
+                    border-top:14px solid var(--ink); }
+  #mascot .body { position:absolute; left:24px; right:24px; top:140px; bottom:96px;
+                  border-radius:26px; background:var(--paper); border:6px solid var(--ink); }
+  #mascot .eye { position:absolute; top:156px; width:30px; height:38px; border-radius:50%;
                  background:#fff; border:4px solid var(--ink); overflow:hidden; }
-  #mascot .eye i { position:absolute; left:6px; top:8px; width:9px; height:11px;
+  #mascot .eye i { position:absolute; left:6px; top:8px; width:11px; height:13px;
                    border-radius:50%; background:var(--ink); }
-  #mascot #eyeL { left:26px; } #mascot #eyeR { left:68px; }
-  #mascot .pmouth { position:absolute; left:50%; top:66px; width:36px; height:16px;
-                    margin-left:-18px; border:4px solid var(--ink); border-top:0;
-                    border-radius:0 0 20px 20px; }
+  #mascot #eyeL { left:98px; } #mascot #eyeR { left:172px; }
+  #mascot .pmouth { position:absolute; left:132px; top:200px; width:36px; height:16px;
+                    border:4px solid var(--ink); border-top:0; border-radius:0 0 20px 20px; }
+  #mascot .bed { position:absolute; left:52px; right:52px; bottom:50px; height:16px;
+                 border-radius:8px; background:var(--amber); border:5px solid var(--ink); }
+  #mascot .base { position:absolute; left:24px; right:24px; bottom:26px; height:18px;
+                  border-radius:12px; background:var(--ink); }
+  #mascot .obj { position:absolute; left:120px; bottom:66px; width:60px; border-radius:5px 5px 0 0;
+                 background:var(--amber); border:4px solid var(--ink); border-bottom:0; height:0; }
+  #mascot .spool { position:absolute; right:26px; top:24px; width:56px; height:56px;
+                   border-radius:50%; border:7px solid var(--ink); background:var(--amber); }
+  #mascot .spool:after { content:''; position:absolute; left:50%; top:5px; width:8px; height:8px;
+                         margin-left:-4px; border-radius:50%; background:var(--ink); }
+  #mascot .strand { position:absolute; left:146px; top:132px; width:5px; background:var(--amber);
+                    border-radius:3px; transform-origin:top center; }
   /* piece gag */
   #piece { position:absolute; font-size:120px; line-height:1; will-change:transform,opacity; }
   /* cards */
@@ -80,21 +79,20 @@
   <div class="line" id="hook2" style="top:600px; font-size:96px; color:var(--paper)"></div>
 
   <div id="mascot">
+    <div class="post" id="postL"></div><div class="post" id="postR"></div>
     <div class="topbar"></div>
-    <div class="post" id="postL"></div>
-    <div class="post" id="postR"></div>
     <div class="xbar"></div>
-    <div class="base"></div>
-    <div class="bed"></div>
-    <div class="obj" id="obj"></div>
-    <div class="spool"></div>
-    <div class="head" id="phead">
-      <div class="eye" id="eyeL"><i></i></div>
-      <div class="eye" id="eyeR"><i></i></div>
-      <div class="pmouth"></div>
-    </div>
+    <div class="carriage" id="carriage"></div>
     <div class="nozzle" id="nozzle"></div>
     <div class="strand" id="strand"></div>
+    <div class="body"></div>
+    <div class="eye" id="eyeL"><i></i></div>
+    <div class="eye" id="eyeR"><i></i></div>
+    <div class="pmouth"></div>
+    <div class="bed"></div>
+    <div class="base"></div>
+    <div class="obj" id="obj"></div>
+    <div class="spool"></div>
   </div>
   <div id="piece">
     <svg width="120" height="120" viewBox="0 0 100 100" aria-hidden="true">
@@ -205,27 +203,26 @@ window.seek = (t) => {
   m.style.opacity = String(clamp(t * 4));
   m.style.top = `${1420 + Math.sin(t * 2.2) * 12}px`;
   m.style.transform = `translateX(-50%) scale(${lerp(0.3, 1, k)})`;
-  const phead = $('phead');
   const dx = happy ? Math.sin(t * 7) * 30 : headX(t);
   const vx = happy ? Math.cos(t * 7) : headX(t + 0.04) - dx;
   const lean = Math.sign(vx || 0) * (happy ? 0 : 2);
-  const hop = happy ? 0 : -8 * Math.max(0, 1 - Math.abs(Math.abs(dx) - 50) / 14);
-  phead.style.transform = `translate(${dx}px, ${hop}px) rotate(${lean}deg)`;
-  $('nozzle').style.transform = `translate(${dx}px, ${hop}px)`;
+  const carriage = $('carriage');
+  carriage.style.transform = `translateX(${dx}px) rotate(${lean}deg)`;
+  $('nozzle').style.transform = `translateX(${dx}px)`;
   const objH = 6 * Math.floor(7.6 * clamp(t / 10.4));
   $('obj').style.height = `${objH}px`;
   const strand = $('strand');
   strand.style.transform = `translateX(${dx}px) rotate(${lean * 4}deg)`;
-  strand.style.height = `${Math.max(8, 74 - objH)}px`;
+  strand.style.height = `${Math.max(8, 122 - objH)}px`;
   const spoolAngle = happy ? 0 : t * 140;
   m.querySelector('.spool').style.transform = `rotate(${spoolAngle}deg)`;
   const shift = Math.sign(vx || 0) * 3;
   document.querySelectorAll('#mascot .eye i').forEach((p) => { p.style.left = `${6 + shift}px`; });
   const blinkBeats = [2.7, 5.5, 8.3, 10.6];
   const blink = blinkBeats.some((b) => Math.abs(t - b) < 0.09);
-  $('eyeL').style.height = blink ? '7px' : '34px';
-  $('eyeR').style.height = blink ? '7px' : '34px';
-  phead.style.background = happy ? '#dfe8de' : C.amber;
+  $('eyeL').style.height = blink ? '7px' : '38px';
+  $('eyeR').style.height = blink ? '7px' : '38px';
+  m.querySelector('.body').style.background = happy ? '#dfe8de' : C.paper;
 
   // ---------- section 1: foto + medidas (2.7-5.5) ----------
   const beats = [

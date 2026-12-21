@@ -78,5 +78,5 @@ scene = dict(duration=DURATION, bg=INK, bg_segments=bg_segments, layers=layers,
                  (14.75, "Prototipos antes de fabricar."),
                  (18.4, "Organización para el taller."),
                  (22.05, "¡Y lo que se te ocurra! Una foto y unas medidas."),
-                 (26.2, "DameForma, Vigo."),
+                 (26.2, "¡Dame Forma tiene la solución!"),
              ])

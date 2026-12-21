@@ -18,7 +18,7 @@ scene = dict(
         (0.5, "¿Se rompió otra vez?"),
         (2.2, "Tranqui, tiene arreglo."),
         (4.8, "La imprimimos."),
-        (9.0, "¡Lista! DameForma, Vigo."),
+        (9.0, "¡Lista! ¡Dame Forma tiene la solución!"),
     ],
     layers=[
         # -- 0-4.2s: la pieza se rompe --
