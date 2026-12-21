@@ -12,52 +12,10 @@ recycle website concept images. Generate a fresh scene per post with
 
 ---
 
-## PUBLISHED 2026-12-18
-- #7 Mostrador en orden → https://www.instagram.com/dameformasolutions/p/DhFmaIvp-pS/
-  (+ LinkedIn cross-post: activity 7539702711685038081)
-- #8 Prototipo ≠ pieza final (carousel) → https://www.instagram.com/dameformasolutions/p/DhFvvo3jQ0K/
-- #9 De foto borrosa a pieza que encaja → https://www.instagram.com/dameformasolutions/p/DhFwCdCJiex/
-- #10 Nombres, fecha… y todo a juego → https://www.instagram.com/dameformasolutions/p/DhFwSXapp07/
+## DRAFT 5 — #12 Cierre de 4 semanas (photo) · NEXT
 
----
-
-## DRAFT 3 — #6 Errores que todos hacemos ✅ PUBLISHED 2026-12-20
-https://www.instagram.com/dameformasolutions/p/DhLH7K-plVG/
-
-- **Asset:** original image `assets/post6-errores-original.jpeg` (generated 2026-12-18,
-  Nano Banana 3) → composed with text bars: `assets/meme-errores-original.jpg` (4:5)
-- **Format:** photo post
-- **Caption (ready to paste, ~420 chars):**
-
-> Errores que todos hacemos al empezar (también nosotros) 🍝
-> Esa impresión que acaba en espagueti no es un fracaso: es información. Nivelación, temperatura, soportes… cada desastre enseña algo.
-> Cuéntanos tu desastre maker 😅 el peor gana mención honorífica.
-> Imagen de concepto generada con IA.
-> #Impresion3D #FDM #MakerEspaña #Vigo #Galicia #FabricacionDigital
-
-- **Alt text (if asked):** "Imagen conceptual generada con IA: un fallo de impresión 3D en espagueti naranja sobre la cama, con una mano sosteniendo la pieza fallida."
-
-## DRAFT 4 — #11 Checklist mesa de boda ✅ PUBLISHED 2026-12-21
-https://www.instagram.com/dameformasolutions/p/DhNFtu9Ji5I/
-
-- **Assets:** original image `assets/post11-boda-checklist-original.jpeg` (generated
-  2026-12-18) → clean photo (no bars; caption carries the checklist).
-- **Format:** photo post
-- **Caption (ready to paste, ~430 chars):**
-
-> Checklist: tu mesa de boda a juego 💍
-> Topper · marcasitios · número de mesa · cartel de bienvenida · porta-anillos · detalle para invitados.
-> En la foto faltan algunas a propósito: ¿no necesitas las 6? Perfecto, hacemos solo las que te encajen, a medida.
-> Guarda esta checklist para vuestra planificación 📌
-> Imagen de concepto generada con IA.
-> #BodasGalicia #DetallesBoda #TopperTarta #Impresion3D #BodasVigo
-
-- **Alt text (if asked):** "Imagen conceptual generada con IA: mesa de boda en una casa de piedra gallega con tarta y topper, marcasitios, números de mesa, portallaves y detalles para invitados en tonos crema y terracota."
-
-## DRAFT 5 — #12 Cierre de 4 semanas (photo)
-
-- **Original concept image:** `assets/post12-cierre-original.jpeg` (generated 2026-12-18)
-  → clean photo, use if no real footage arrives (it can follow the Insights review).
+- **Asset (ready):** `assets/post12-cierre-original.jpeg` (original Nano Banana 3 image,
+  2026-12-18) → clean photo, no bars.
 - **Format:** photo post
 - **Caption (ready to paste, ~420 chars):**
 
@@ -68,17 +26,43 @@ https://www.instagram.com/dameformasolutions/p/DhNFtu9Ji5I/
 > #Impresion3D #Vigo #Galicia #DisenoDeProducto #Prototipado
 
 - **Alt text (if asked):** "Imagen conceptual generada con IA: estantería de taller con piezas impresas en 3D variadas y una mano colocando otra."
-- **Note:** draft at month end together with the Insights review (metrics first, then post).
+- **Steps:** Crear → Publicación → upload asset → 4:5 crop → Original filter → paste
+  caption → location Vigo → **AI label ON** → Compartir (once!) → verify grid count.
+
+## DRAFT 6 — #2 Carrusel "5 cosas que NO sabías que podíamos fabricar"
+
+- **Format:** carousel 5–7 slides
+- **Slides (text):**
+  1. Portada: "5 cosas que NO sabías que podíamos fabricar 🤫"
+  2. Soporte QR para el mostrador
+  3. Organizador modular del cajón
+  4. Carcasa para tu electrónica (ESP32, Arduino…)
+  5. Topper de boda (y mesa a juego)
+  6. Recambio imposible: la pieza que ya no venden
+  7. CTA: "¿Cuál es tu «pieza imposible»? Escríbenos 👇"
+- **Assets:** ⚠️ needs 5–7 **ORIGINAL** images (rule 2026-12-18): one fresh scene per
+  slide in the interactive session (Gemini DameForma profile), saved as
+  `assets/post2-slide<N>-*.jpeg`, then compose slide text with meme-bar style if
+  wanted. Do NOT reuse the old website concepts.
+- **Caption (ready to paste, ~430 chars):**
+
+> 5 cosas que NO sabías que podíamos fabricar 🤫
+> Soporte de QR para el mostrador, organizador modular del cajón, carcasa para tu electrónica, topper de boda y ese recambio imposible que ya no venden.
+> Y esto es solo el principio: si lo has imaginado, probablemente se pueda imprimir.
+> ¿Cuál es tu «pieza imposible»? Te leo 👇
+> Imagen de concepto generada con IA.
+> #Impresion3D #PiezasAMedida #Vigo #Galicia #DisenoDeProducto
+
+- **Alt text (if asked):** "Imagen conceptual generada con IA: collage de piezas impresas en 3D — soporte QR, organizador de cajón, carcasa electrónica, topper de boda y un recambio."
+- **Steps:** same flow, selecting multiple slides in the composer.
 
 ---
 
 ## Publishing plan (one per day, AI label ON, Vigo)
-- **Dec 19 (tomorrow):** #6 errores (`meme-errores-original.jpg`) · LinkedIn: #8 adaptation.
-- **Dec 20:** #11 boda checklist (`post11-boda-checklist-original.jpeg`) · LinkedIn: #9.
-- **Dec 21:** #12 cierre (`post12-cierre-original.jpeg`) · LinkedIn: #10.
-- Mon Dec 21 10:00 the repo-only weekly prep run drafts the next block and checks sync.
-
----
+- **Next:** #12 cierre (`post12-cierre-original.jpeg`).
+- Then: #2 carousel once its original slides exist.
+- After those two, the 30-day calendar block is complete → monthly review in Insights
+  and a new content block (drafted by the weekly prep run).
 
 ## LinkedIn queue (1/day max)
 - Next: adapt #8 (prototipo) for B2B tone, clean electronics-prototype image,
@@ -87,3 +71,14 @@ https://www.instagram.com/dameformasolutions/p/DhNFtu9Ji5I/
 ## After publishing (tell me "published" + the post link)
 1. I log the URL in `06-published-log.md` and sync the website carousel.
 2. Engagement stays manual (15 min on mobile, Mon/Wed/Fri).
+
+---
+
+## Archive (published)
+- #6 Errores que todos hacemos → https://www.instagram.com/dameformasolutions/p/DhLH7K-plVG/ (2026-12-20)
+- #11 Checklist mesa de boda → https://www.instagram.com/dameformasolutions/p/DhNFtu9Ji5I/ (2026-12-21)
+- #7 Mostrador en orden → https://www.instagram.com/dameformasolutions/p/DhFmaIvp-pS/ (2026-12-18) · LinkedIn activity 7539702711685038081
+- #8 Prototipo ≠ pieza final → https://www.instagram.com/dameformasolutions/p/DhFvvo3jQ0K/ (2026-12-18)
+- #9 De foto borrosa a pieza que encaja → https://www.instagram.com/dameformasolutions/p/DhFwCdCJiex/ (2026-12-18)
+- #10 Nombres, fecha… y todo a juego → https://www.instagram.com/dameformasolutions/p/DhFwSXapp07/ (2026-12-18)
+- #5 De una foto a la pieza → https://www.instagram.com/dameformasolutions/p/DhDZaMMplj2/ (2026-12-18)
