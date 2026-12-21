@@ -58,12 +58,12 @@ function words(el, text) {
   el.dataset.done = '1';
   return Array.from(el.querySelectorAll('.word'));
 }
-function stagger(spans, t, t0, step = 0.07, dur = 0.35) {
+function stagger(spans, t, t0, step = 0.07, dur = 0.35, dy = 60) {
   spans.forEach((s, i) => {
     const k = clamp((t - t0 - i * step) / dur);
     const e = outBack(k, 1.6);
     s.style.opacity = String(clamp(k * 4));
-    s.style.transform = `translateY(${lerp(60, 0, e)}px) scale(${lerp(0.6, 1, e)})`;
+    s.style.transform = `translateY(${lerp(dy, 0, e)}px) scale(${lerp(0.6, 1, e)})`;
   });
 }
 
@@ -72,17 +72,17 @@ window.seek = (t) => {
   const punch = 0.05 * Math.sin(Math.PI * clamp((t - 2.8) / 0.5));
   $('bg').style.transform = `scale(${1.0 + 0.14 * clamp(t / DURATION) + punch}) translateY(${-40 * clamp(t / DURATION)}px)`;
 
-  const tail = 1 - clamp((t - 6.4) / 0.35);
+  const tail = 1 - clamp((t - 6.15) / 0.3);
   $('l1').style.opacity = tail;
   $('l2').style.opacity = tail;
-  $('l3').style.opacity = String(1 - clamp((t - 4.3) / 0.25));
+  $('l3').style.opacity = String(1 - clamp((t - 4.3) / 0.15));
   $('l4').style.opacity = '1';
 
   stagger(words($('l1'), 'ESE ESPAGUETI'), t, 0.0, 0.05, 0.28);
-  stagger(words($('l2'), 'QUE TODOS\nHEMOS IMPRESO'), t, 0.38, 0.05, 0.32);
+  stagger(words($('l2'), 'QUE TODOS\nHEMOS IMPRESO'), t, 0.38, 0.05, 0.32, 28);
   const kb = clamp((t - 1.0) / 0.4);
   $('bar').style.transform = `scaleX(${outQuint(kb)})`;
-  $('bar').style.opacity = String(kb > 0 ? 1 : 0);
+  $('bar').style.opacity = String((kb > 0 ? 1 : 0) * tail);
   stagger(words($('l3'), 'el espagueti también enseña'), t, 1.5, 0.05, 0.3);
   stagger(words($('l4'), '¡Dame Forma\ntiene la solución!'), t, 4.6, 0.05, 0.32);
 
@@ -91,7 +91,7 @@ window.seek = (t) => {
   $('mark').style.opacity = String(clamp(km * 3));
   $('mark').style.top = '1440px';
   $('mark').style.transform = `scale(${lerp(0.3, 1, outBack(km)) * pulse}) rotate(${lerp(-30, 0, outBack(km))}deg)`;
-  $('wm').style.opacity = (t > 5.2 && t < 6.4) ? '0.3' : '1';
+  $('wm').style.opacity = t > 5.2 ? '0.3' : '1';
 
   $('progress').style.width = `${(t / DURATION) * 1080}px`;
 };
