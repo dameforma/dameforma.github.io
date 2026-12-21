@@ -37,7 +37,8 @@ https://www.instagram.com/dameformasolutions/p/DhLH7K-plVG/
 
 - **Alt text (if asked):** "Imagen conceptual generada con IA: un fallo de impresión 3D en espagueti naranja sobre la cama, con una mano sosteniendo la pieza fallida."
 
-## DRAFT 4 — #11 Checklist mesa de boda (photo)
+## DRAFT 4 — #11 Checklist mesa de boda ✅ PUBLISHED 2026-12-21
+https://www.instagram.com/dameformasolutions/p/DhNFtu9Ji5I/
 
 - **Assets:** original image `assets/post11-boda-checklist-original.jpeg` (generated
   2026-12-18) → clean photo (no bars; caption carries the checklist).

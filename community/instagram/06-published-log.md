@@ -1,5 +1,11 @@
 # Published posts log
 
+## 2026-12-21 — #11 Checklist mesa de boda (published)
+- URL: https://www.instagram.com/dameformasolutions/p/DhNFtu9Ji5I/
+- Asset `post11-boda-checklist-original.jpeg` (original Nano Banana 3 image), 4:5,
+  Vigo location, AI label ON, caption from `11-drafts.md` DRAFT 4.
+- Share clicked ONCE this time; verified count 10 → 11 with no duplicates.
+
 ## 2026-12-20 — #6 Errores que todos hacemos (published)
 - URL: https://www.instagram.com/dameformasolutions/p/DhLH7K-plVG/
 - Asset `meme-errores-original.jpg` (original Nano Banana 3 image + bars), 4:5,
