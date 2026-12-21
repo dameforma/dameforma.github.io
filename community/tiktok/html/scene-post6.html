@@ -11,19 +11,20 @@
            font-family:'Segoe UI', system-ui, sans-serif; background:var(--ink); }
   #bg { position:absolute; inset:-60px; width:calc(100% + 120px); height:calc(100% + 120px);
         object-fit:cover; will-change:transform; }
-  #dim { position:absolute; inset:0; background:linear-gradient(180deg,rgba(24,44,54,.82),rgba(24,44,54,.55) 45%,rgba(24,44,54,.9)); }
+  #dim { position:absolute; inset:0; background:linear-gradient(180deg,rgba(24,44,54,.82),rgba(24,44,54,.70) 45%,rgba(24,44,54,.9)); }
   .word { display:inline-block; will-change:transform,opacity; }
   .line { position:absolute; left:0; right:0; text-align:center; font-weight:900;
-          letter-spacing:-.045em; line-height:1.02; }
-  #bar { position:absolute; left:50%; width:420px; margin-left:-210px; height:16px; border-radius:8px;
+          letter-spacing:-.045em; line-height:1.08;
+          text-shadow:0 4px 24px rgba(24,44,54,.55); }
+  #bar { position:absolute; left:50%; width:520px; margin-left:-260px; height:16px; border-radius:8px;
          background:var(--amber); transform-origin:center; }
   #mark { position:absolute; left:50%; width:110px; height:110px; margin-left:-55px; will-change:transform,opacity; }
-  #wm { position:absolute; right:32px; bottom:44px; display:flex; align-items:center; gap:10px;
+  #wm { position:absolute; right:36px; top:56px; display:flex; align-items:center; gap:10px;
         padding:12px 20px; border-radius:30px; background:rgba(24,44,54,.75);
         color:var(--paper); font-weight:700; font-size:24px; }
   #wm img { width:30px; height:30px; }
-  #progressTrack { position:absolute; left:0; bottom:0; height:10px; width:100%; background:rgba(243,240,233,.18); }
-  #progress { position:absolute; left:0; bottom:0; height:10px; background:var(--amber); }
+  #progressTrack { position:absolute; left:0; bottom:200px; height:6px; width:100%; background:rgba(243,240,233,.18); }
+  #progress { position:absolute; left:0; bottom:0; height:6px; background:var(--amber); }
 </style>
 </head>
 <body>
@@ -31,11 +32,11 @@
   <img id="bg" src="assets-img/post6.jpg" alt="">
   <div id="dim"></div>
 
-  <div class="line" id="l1" style="top:560px; font-size:120px; color:var(--paper)"></div>
-  <div class="line" id="l2" style="top:740px; font-size:110px; color:var(--amber)"></div>
-  <div id="bar" style="top:900px"></div>
-  <div class="line" id="l3" style="top:1010px; font-size:96px; color:var(--paper)"></div>
-  <div class="line" id="l4" style="top:1260px; font-size:104px; color:var(--amber)"></div>
+  <div class="line" id="l1" style="top:430px; font-size:110px; color:var(--paper)"></div>
+  <div class="line" id="l2" style="top:590px; font-size:92px; color:var(--paper)"></div>
+  <div id="bar" style="top:840px"></div>
+  <div class="line" id="l3" style="top:960px; font-size:72px; color:var(--paper)"></div>
+  <div class="line" id="l4" style="top:1160px; font-size:96px; color:var(--amber)"></div>
   <img id="mark" src="assets-brand/dameforma-brand-mark.webp" alt="">
 
   <div id="progressTrack"><div id="progress"></div></div>
@@ -51,7 +52,9 @@ const $ = (id) => document.getElementById(id);
 
 function words(el, text) {
   if (el.dataset.done) return Array.from(el.querySelectorAll('.word'));
-  el.innerHTML = text.split(' ').map((w) => `<span class="word">${w}&nbsp;</span>`).join('');
+  el.innerHTML = text.split('\n').map((line) =>
+    line.split(' ').map((w) => `<span class="word">${w}&nbsp;</span>`).join('')
+  ).join('<br>');
   el.dataset.done = '1';
   return Array.from(el.querySelectorAll('.word'));
 }
@@ -66,20 +69,28 @@ function stagger(spans, t, t0, step = 0.07, dur = 0.35) {
 
 window.seek = (t) => {
   // slow zoom on the photo (Ken Burns)
-  $('bg').style.transform = `scale(${1.0 + 0.08 * clamp(t / DURATION)}) translateY(${-30 * clamp(t / DURATION)}px)`;
+  $('bg').style.transform = `scale(${1.0 + 0.14 * clamp(t / DURATION)}) translateY(${-40 * clamp(t / DURATION)}px)`;
 
-  stagger(words($('l1'), 'ERRORES QUE'), t, 0.15);
-  stagger(words($('l2'), 'TODOS HACEMOS'), t, 0.5);
-  const kb = clamp((t - 1.1) / 0.4);
+  const tail = 1 - clamp((t - 6.4) / 0.35);
+  $('l1').style.opacity = tail;
+  $('l2').style.opacity = tail;
+  $('l3').style.opacity = String(tail * (1 - clamp((t - 4.9) / 0.3)));
+  $('l4').style.opacity = tail;
+
+  stagger(words($('l1'), 'ESE ESPAGUETI'), t, 0.0, 0.05, 0.28);
+  stagger(words($('l2'), 'QUE TODOS HEMOS IMPRESO'), t, 0.38, 0.05, 0.32);
+  const kb = clamp((t - 1.0) / 0.4);
   $('bar').style.transform = `scaleX(${outQuint(kb)})`;
   $('bar').style.opacity = String(kb > 0 ? 1 : 0);
-  stagger(words($('l3'), 'también nosotros'), t, 1.5);
-  stagger(words($('l4'), '¡Dame Forma tiene la solución!'), t, 3.0, 0.06);
+  stagger(words($('l3'), 'el espagueti también enseña'), t, 1.5, 0.05, 0.3);
+  stagger(words($('l4'), '¡Dame Forma\ntiene la solución!'), t, 4.6, 0.05, 0.32);
 
-  const km = clamp((t - 4.6) / 0.5);
-  $('mark').style.opacity = String(clamp(km * 3));
-  $('mark').style.top = '1560px';
-  $('mark').style.transform = `scale(${lerp(0.3, 1, outBack(km))}) rotate(${lerp(-30, 0, outBack(km))}deg)`;
+  const km = clamp((t - 5.6) / 0.45);
+  const pulse = 1 + 0.08 * Math.sin(Math.PI * clamp((t - 5.9) / 0.4));
+  $('mark').style.opacity = String(clamp(km * 3) * tail);
+  $('mark').style.top = '1440px';
+  $('mark').style.transform = `scale(${lerp(0.3, 1, outBack(km)) * pulse}) rotate(${lerp(-30, 0, outBack(km))}deg)`;
+  $('wm').style.opacity = (t > 5.2 && t < 6.4) ? '0.3' : '1';
 
   $('progress').style.width = `${(t / DURATION) * 1080}px`;
 };
