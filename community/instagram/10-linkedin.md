@@ -55,8 +55,12 @@ LinkedIn pace: **max 1/day**. Backfill oldest-first until both feeds match, then
 |---|---|
 | #5 De una foto a la pieza | ✅ 2026-12-21 · activity 7540731835224350720 |
 | #7 Mostrador en orden | ✅ 2026-12-18 · activity 7539702711685038081 |
-| #8 Prototipo ≠ pieza final | ⏳ next |
-| #9 De foto borrosa a pieza | ⏳ |
+| #8 Prototipo ≠ pieza final | ✅ 2026-12-21 · activity 7540771927968153600 |
+| #9 De foto borrosa a pieza | ⏳ 12-h catch-up automation |
 | #10 Bodas a juego | ⏳ |
 | #6 Errores que todos hacemos | ⏳ |
 | #11 Checklist boda | ⏳ |
+
+12-h catch-up (user request 2026-12-21, one post per run until the queue is empty):
+automation `aut_298d24784001blxoVEZk7Vw2uT` ("LinkedIn sync catch-up", 10:00 & 22:00).
+When the queue is empty it pauses itself and only the daily post remains.
