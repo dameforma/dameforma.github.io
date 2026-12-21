@@ -4,6 +4,9 @@ Connected account (DameForma Chrome profile `chrome-this-computer-2`):
 - **Personal:** "Martín R." / Dame Forma — CEO en DameForma, Vigo —
   https://www.linkedin.com/in/mart%C3%ADn-r-77718b454 (slug renamed 2026-12-21;
   the old `/in/dame-forma-77718b454` now 404s)
+- **Branding note (user, 2026-12-21):** the account holder is Martín R., but every
+  post is published under the **Dame Forma** brand and voice. Never address the
+  audience as Martín personally; write as DameForma.
 - **Company Page:** does NOT exist yet. Creation blocked: *"No tienes suficientes contactos
   para crear una página de LinkedIn"* (0 contacts). Revisit after building a real network.
 
