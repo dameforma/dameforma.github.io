@@ -56,7 +56,7 @@ LinkedIn pace: **max 1/day**. Backfill oldest-first until both feeds match, then
 | #5 De una foto a la pieza | ✅ 2026-12-21 · activity 7540731835224350720 |
 | #7 Mostrador en orden | ✅ 2026-12-18 · activity 7539702711685038081 |
 | #8 Prototipo ≠ pieza final | ✅ 2026-12-21 · activity 7540771927968153600 |
-| #9 De foto borrosa a pieza | ⏳ 12-h catch-up automation |
+| #9 De foto borrosa a pieza | ✅ 2026-12-21 · activity 7540884456858071041 |
 | #10 Bodas a juego | ⏳ |
 | #6 Errores que todos hacemos | ⏳ |
 | #11 Checklist boda | ⏳ |
