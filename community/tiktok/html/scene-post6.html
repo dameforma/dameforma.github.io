@@ -18,13 +18,13 @@
           text-shadow:0 4px 24px rgba(24,44,54,.55); }
   #bar { position:absolute; left:50%; width:520px; margin-left:-260px; height:16px; border-radius:8px;
          background:var(--amber); transform-origin:center; }
-  #mark { position:absolute; left:50%; width:110px; height:110px; margin-left:-55px; will-change:transform,opacity; }
-  #wm { position:absolute; right:36px; top:56px; display:flex; align-items:center; gap:10px;
+  #mark { position:absolute; left:50%; width:110px; height:110px; margin-left:-55px;
+          will-change:transform,opacity; background:var(--ink); border-radius:26px; padding:16px; }
+  #wm { position:absolute; left:36px; top:56px; display:flex; align-items:center; gap:10px;
         padding:12px 20px; border-radius:30px; background:rgba(24,44,54,.75);
         color:var(--paper); font-weight:700; font-size:24px; }
   #wm img { width:30px; height:30px; }
-  #progressTrack { position:absolute; left:0; bottom:200px; height:6px; width:100%; background:rgba(243,240,233,.18); }
-  #progress { position:absolute; left:0; bottom:0; height:6px; background:var(--amber); }
+  #progressTrack { display:none; }
 </style>
 </head>
 <body>
@@ -34,8 +34,8 @@
 
   <div class="line" id="l1" style="top:430px; font-size:110px; color:var(--paper)"></div>
   <div class="line" id="l2" style="top:590px; font-size:92px; color:var(--paper)"></div>
-  <div id="bar" style="top:840px"></div>
-  <div class="line" id="l3" style="top:960px; font-size:72px; color:var(--paper)"></div>
+  <div id="bar" style="top:800px"></div>
+  <div class="line" id="l3" style="top:960px; font-size:66px; color:var(--paper); padding:0 48px"></div>
   <div class="line" id="l4" style="top:1160px; font-size:96px; color:var(--amber)"></div>
   <img id="mark" src="assets-brand/dameforma-brand-mark.webp" alt="">
 
@@ -68,17 +68,18 @@ function stagger(spans, t, t0, step = 0.07, dur = 0.35) {
 }
 
 window.seek = (t) => {
-  // slow zoom on the photo (Ken Burns)
-  $('bg').style.transform = `scale(${1.0 + 0.14 * clamp(t / DURATION)}) translateY(${-40 * clamp(t / DURATION)}px)`;
+  // slow zoom on the photo (Ken Burns) + punch-in at 2.8s to break the hold
+  const punch = 0.05 * Math.sin(Math.PI * clamp((t - 2.8) / 0.5));
+  $('bg').style.transform = `scale(${1.0 + 0.14 * clamp(t / DURATION) + punch}) translateY(${-40 * clamp(t / DURATION)}px)`;
 
   const tail = 1 - clamp((t - 6.4) / 0.35);
   $('l1').style.opacity = tail;
   $('l2').style.opacity = tail;
-  $('l3').style.opacity = String(tail * (1 - clamp((t - 4.9) / 0.3)));
-  $('l4').style.opacity = tail;
+  $('l3').style.opacity = String(1 - clamp((t - 4.3) / 0.25));
+  $('l4').style.opacity = '1';
 
   stagger(words($('l1'), 'ESE ESPAGUETI'), t, 0.0, 0.05, 0.28);
-  stagger(words($('l2'), 'QUE TODOS HEMOS IMPRESO'), t, 0.38, 0.05, 0.32);
+  stagger(words($('l2'), 'QUE TODOS\nHEMOS IMPRESO'), t, 0.38, 0.05, 0.32);
   const kb = clamp((t - 1.0) / 0.4);
   $('bar').style.transform = `scaleX(${outQuint(kb)})`;
   $('bar').style.opacity = String(kb > 0 ? 1 : 0);
@@ -87,7 +88,7 @@ window.seek = (t) => {
 
   const km = clamp((t - 5.6) / 0.45);
   const pulse = 1 + 0.08 * Math.sin(Math.PI * clamp((t - 5.9) / 0.4));
-  $('mark').style.opacity = String(clamp(km * 3) * tail);
+  $('mark').style.opacity = String(clamp(km * 3));
   $('mark').style.top = '1440px';
   $('mark').style.transform = `scale(${lerp(0.3, 1, outBack(km)) * pulse}) rotate(${lerp(-30, 0, outBack(km))}deg)`;
   $('wm').style.opacity = (t > 5.2 && t < 6.4) ? '0.3' : '1';
