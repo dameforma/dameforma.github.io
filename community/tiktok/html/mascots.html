@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>DameForma mascot candidates</title>
+<style>
+  :root { --ink:#182c36; --paper:#f3f0e9; --amber:#e7b76b; --sage:#52645b; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--ink);
+               font-family:'Segoe UI', system-ui, sans-serif; }
+  .wrap { display:grid; gap:70px; padding:80px 90px; }
+  .cand { display:grid; grid-template-columns:340px 1fr; gap:44px; align-items:center;
+          background:rgba(243,240,233,.06); border-radius:48px; padding:40px 48px; }
+  .cand svg { width:300px; height:300px; }
+  .cand h2 { color:var(--paper); font-size:64px; font-weight:900; letter-spacing:-.03em; }
+  .cand p { margin-top:14px; color:rgba(243,240,233,.72); font-size:32px; line-height:1.3; }
+  .tag { display:inline-block; margin-bottom:16px; padding:8px 18px; border-radius:22px;
+         background:var(--amber); color:var(--ink); font-weight:800; font-size:26px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="cand">
+    <svg viewBox="0 0 200 200">
+      <polygon points="100,14 172,55 172,141 100,182 28,141 28,55" fill="#e7b76b" stroke="#182c36" stroke-width="8" stroke-linejoin="round"/>
+      <polygon points="100,44 148,72 148,126 100,154 52,126 52,72" fill="#fffdf8" stroke="#182c36" stroke-width="6" stroke-linejoin="round"/>
+      <circle cx="80" cy="102" r="12" fill="#fff" stroke="#182c36" stroke-width="5"/>
+      <circle cx="120" cy="102" r="12" fill="#fff" stroke="#182c36" stroke-width="5"/>
+      <circle cx="82" cy="104" r="5" fill="#182c36"/>
+      <circle cx="122" cy="104" r="5" fill="#182c36"/>
+      <path d="M86 122 Q100 136 114 122" fill="none" stroke="#182c36" stroke-width="6" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <span class="tag">A</span>
+      <h2>El Cubo</h2>
+      <p>El propio símbolo de la marca con cara: reconocible al instante y consistente con el logo.</p>
+    </div>
+  </div>
+
+  <div class="cand">
+    <svg viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="84" fill="#e7b76b" stroke="#182c36" stroke-width="8"/>
+      <circle cx="100" cy="100" r="54" fill="#fffdf8" stroke="#182c36" stroke-width="6"/>
+      <circle cx="100" cy="100" r="16" fill="#182c36"/>
+      <circle cx="76" cy="86" r="11" fill="#fff" stroke="#182c36" stroke-width="5"/>
+      <circle cx="124" cy="86" r="11" fill="#fff" stroke="#182c36" stroke-width="5"/>
+      <circle cx="78" cy="88" r="4.5" fill="#182c36"/>
+      <circle cx="126" cy="88" r="4.5" fill="#182c36"/>
+      <path d="M84 74 Q76 62 88 56" fill="none" stroke="#182c36" stroke-width="5" stroke-linecap="round"/>
+      <path d="M116 74 Q124 62 112 56" fill="none" stroke="#182c36" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <span class="tag">B</span>
+      <h2>La Bobina</h2>
+      <p>Bobina de filamento con cara: el material como personaje, muy «maker» y fácil de animar girando.</p>
+    </div>
+  </div>
+
+  <div class="cand">
+    <svg viewBox="0 0 200 200">
+      <rect x="30" y="40" width="140" height="130" rx="22" fill="#fffdf8" stroke="#182c36" stroke-width="8"/>
+      <rect x="44" y="140" width="112" height="16" rx="8" fill="#e7b76b" stroke="#182c36" stroke-width="5"/>
+      <rect x="70" y="80" width="60" height="40" rx="10" fill="#e7b76b" stroke="#182c36" stroke-width="6"/>
+      <circle cx="88" cy="100" r="9" fill="#fff" stroke="#182c36" stroke-width="4"/>
+      <circle cx="112" cy="100" r="9" fill="#fff" stroke="#182c36" stroke-width="4"/>
+      <circle cx="89" cy="101" r="3.5" fill="#182c36"/>
+      <circle cx="113" cy="101" r="3.5" fill="#182c36"/>
+      <path d="M94 112 Q100 118 106 112" fill="none" stroke="#182c36" stroke-width="4" stroke-linecap="round"/>
+      <path d="M100 40 L100 20 Q100 12 108 12" fill="none" stroke="#e7b76b" stroke-width="6" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <span class="tag">C</span>
+      <h2>La Impresora</h2>
+      <p>Mini impresora 3D con cara: la más temática; el cabezal puede ser la «nariz» que se mueve.</p>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
