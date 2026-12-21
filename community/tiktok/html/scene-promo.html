@@ -12,25 +12,29 @@
   .word { display:inline-block; will-change:transform,opacity; }
   .line { position:absolute; left:0; right:0; text-align:center; font-weight:900;
           letter-spacing:-.045em; line-height:1.04; }
-  /* mascot */
-  #mascot { position:absolute; left:50%; width:280px; height:262px; will-change:transform,opacity; }
-  #mascot .body { position:absolute; inset:0; border-radius:84px 74px 90px 68px;
-                  background:var(--amber); border:6px solid var(--ink); }
-  #mascot .eye { position:absolute; top:88px; width:32px; height:42px; border-radius:50%;
-                 background:#fff; border:5px solid var(--ink); overflow:hidden; }
-  #mascot .eye i { position:absolute; left:8px; top:10px; width:12px; height:14px;
+  /* mascot: La Impresora */
+  #mascot { position:absolute; left:50%; width:300px; height:286px; will-change:transform,opacity; }
+  #mascot .pbody { position:absolute; left:0; right:0; top:28px; bottom:0; border-radius:46px;
+                   background:var(--paper); border:7px solid var(--ink); }
+  #mascot .pbed { position:absolute; left:32px; right:32px; bottom:24px; height:20px;
+                  border-radius:10px; background:var(--amber); border:5px solid var(--ink); }
+  #mascot .phead { position:absolute; left:50%; top:108px; width:112px; height:84px;
+                   margin-left:-56px; border-radius:20px; background:var(--amber);
+                   border:6px solid var(--ink); }
+  #mascot .eye { position:absolute; top:24px; width:24px; height:30px; border-radius:50%;
+                 background:#fff; border:4px solid var(--ink); overflow:hidden; }
+  #mascot .eye i { position:absolute; left:5px; top:7px; width:9px; height:11px;
                    border-radius:50%; background:var(--ink); }
-  #mascot #eyeL { left:76px; } #mascot #eyeR { left:158px; }
-  #mascot .mouth { position:absolute; left:50%; top:164px; width:64px; height:30px;
-                   margin-left:-32px; border:6px solid var(--ink);
-                   border-top:0; border-radius:0 0 36px 36px; }
-  #mascot .arm { position:absolute; top:140px; width:70px; height:24px; border-radius:14px;
-                 background:var(--amber); border:6px solid var(--ink); transform-origin:8px 12px; }
-  #mascot #armL { left:-36px; }
-  #mascot #armR { right:-36px; transform-origin:62px 12px; }
-  #mascot .blush { position:absolute; top:142px; width:34px; height:18px; border-radius:50%;
-                   background:rgba(255,120,90,.35); }
-  #mascot #blushL { left:44px; } #mascot #blushR { right:44px; }
+  #mascot #eyeL { left:22px; } #mascot #eyeR { left:62px; }
+  #mascot .pmouth { position:absolute; left:50%; top:60px; width:34px; height:16px;
+                    margin-left:-17px; border:4px solid var(--ink); border-top:0;
+                    border-radius:0 0 20px 20px; }
+  #mascot #antenna { position:absolute; left:50%; top:-40px; width:6px; height:42px;
+                     margin-left:-3px; background:var(--amber); border:3px solid var(--ink);
+                     border-radius:5px; transform-origin:bottom center; }
+  #mascot #antenna:after { content:''; position:absolute; left:50%; top:-15px; width:16px;
+                           height:16px; margin-left:-8px; border-radius:50%;
+                           background:var(--amber); border:4px solid var(--ink); }
   /* piece gag */
   #piece { position:absolute; font-size:120px; line-height:1; will-change:transform,opacity; }
   /* cards */
@@ -62,14 +66,14 @@
   <div class="line" id="hook2" style="top:600px; font-size:96px; color:var(--paper)"></div>
 
   <div id="mascot">
-    <div class="body"></div>
-    <div class="eye" id="eyeL"><i></i></div>
-    <div class="eye" id="eyeR"><i></i></div>
-    <div class="mouth"></div>
-    <div class="arm" id="armL"></div>
-    <div class="arm" id="armR"></div>
-    <div class="blush" id="blushL"></div>
-    <div class="blush" id="blushR"></div>
+    <div class="pbody"></div>
+    <div class="pbed"></div>
+    <div class="phead">
+      <div id="antenna"></div>
+      <div class="eye" id="eyeL"><i></i></div>
+      <div class="eye" id="eyeR"><i></i></div>
+      <div class="pmouth"></div>
+    </div>
   </div>
   <div id="piece">🧩</div>
 
@@ -166,13 +170,13 @@ window.seek = (t) => {
   m.style.opacity = String(clamp(t * 4));
   m.style.top = `${1420 + Math.sin(t * 2.2) * 12}px`;
   m.style.transform = `translateX(-50%) scale(${lerp(0.3, 1, k)})`;
-  const wave = Math.sin(t * 8) * 22;
-  $('armL').style.transform = `rotate(${happy ? 46 + wave : 20}deg)`;
-  $('armR').style.transform = `rotate(${happy ? -46 - wave : -20}deg)`;
+  const phead = m.querySelector('.phead');
+  phead.style.transform = `translateX(${Math.sin(t * (happy ? 7 : 2)) * (happy ? 26 : 42)}px) rotate(${Math.sin(t * 2) * 4}deg)`;
+  $('antenna').style.transform = `rotate(${Math.sin(t * 6) * 14}deg)`;
   const blink = (t % 2.9) < 0.11;
-  $('eyeL').style.height = blink ? '8px' : '42px';
-  $('eyeR').style.height = blink ? '8px' : '42px';
-  m.querySelector('.body').style.background = happy ? C.sage : C.amber;
+  $('eyeL').style.height = blink ? '7px' : '30px';
+  $('eyeR').style.height = blink ? '7px' : '30px';
+  m.querySelector('.pbody').style.background = happy ? '#dfe8de' : C.paper;
 
   // ---------- section 1: foto + medidas (2.7-5.5) ----------
   const beats = [

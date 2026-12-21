@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>DameForma printer mascot test</title>
+<style>
+  :root { --ink:#182c36; --paper:#f3f0e9; --amber:#e7b76b; --sage:#52645b; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--ink); }
+  #stage { position:relative; width:1080px; height:1920px; overflow:hidden;
+           font-family:'Segoe UI', system-ui, sans-serif; }
+  #printer { position:absolute; left:50%; top:900px; width:420px; height:400px; }
+  .body { position:absolute; left:0; right:0; top:40px; bottom:0; border-radius:64px;
+          background:var(--paper); border:8px solid var(--ink); }
+  .bed { position:absolute; left:44px; right:44px; bottom:34px; height:26px;
+         border-radius:13px; background:var(--amber); border:6px solid var(--ink); }
+  .head { position:absolute; left:50%; top:150px; width:150px; height:110px; margin-left:-75px;
+          border-radius:26px; background:var(--amber); border:7px solid var(--ink); }
+  .eye { position:absolute; top:32px; width:30px; height:38px; border-radius:50%;
+         background:#fff; border:5px solid var(--ink); overflow:hidden; }
+  .eye i { position:absolute; left:7px; top:9px; width:11px; height:13px; border-radius:50%; background:var(--ink); }
+  #eyeL { left:28px; } #eyeR { left:86px; }
+  .mouth { position:absolute; left:50%; top:84px; width:46px; height:22px; margin-left:-23px;
+           border:5px solid var(--ink); border-top:0; border-radius:0 0 28px 28px; }
+  .antenna { position:absolute; left:50%; top:-46px; width:8px; height:50px; margin-left:-4px;
+             background:var(--amber); border:4px solid var(--ink); border-radius:6px;
+             transform-origin:bottom center; }
+  .antenna:after { content:''; position:absolute; left:50%; top:-18px; width:22px; height:22px;
+                   margin-left:-11px; border-radius:50%; background:var(--amber);
+                   border:5px solid var(--ink); }
+  #hook { position:absolute; left:0; right:0; top:520px; text-align:center;
+          font-size:120px; font-weight:900; color:var(--paper); letter-spacing:-.04em; }
+  #wm { position:absolute; right:32px; bottom:44px; display:flex; align-items:center; gap:10px;
+        padding:12px 20px; border-radius:30px; background:rgba(24,44,54,.75);
+        color:var(--paper); font-weight:700; font-size:24px; }
+  #wm img { width:30px; height:30px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="hook">Hola, soy tu impresora</div>
+  <div id="printer">
+    <div class="body"></div>
+    <div class="bed"></div>
+    <div class="head">
+      <div class="antenna" id="antenna"></div>
+      <div class="eye" id="eyeL"><i></i></div>
+      <div class="eye" id="eyeR"><i></i></div>
+      <div class="mouth"></div>
+    </div>
+  </div>
+  <div id="wm"><img src="assets-brand/dameforma-brand-mark.webp" alt="">DAMEFORMA</div>
+</div>
+<script>
+const clamp = (v) => Math.max(0, Math.min(1, v));
+const outBack = (k, s = 2.0) => 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2);
+const lerp = (a, b, k) => a + (b - a) * k;
+const $ = (id) => document.getElementById(id);
+
+window.seek = (t) => {
+  const pr = $('printer');
+  const k = outBack(clamp(t / 0.55));
+  pr.style.opacity = String(clamp(t * 4));
+  pr.style.transform = `translateX(-50%) scale(${lerp(0.3, 1, k)})`;
+  pr.style.top = `${900 + Math.sin(t * 2.4) * 14}px`;
+  // head acts as the face: slides side to side
+  const head = pr.querySelector('.head');
+  head.style.transform = `translateX(${Math.sin(t * 2.0) * 46}px) rotate(${Math.sin(t * 2.0) * 4}deg)`;
+  // antenna wiggle
+  $('antenna').style.transform = `rotate(${Math.sin(t * 6) * 14}deg)`;
+  // blink
+  const blink = (t % 2.6) < 0.10;
+  $('eyeL').style.height = blink ? '8px' : '38px';
+  $('eyeR').style.height = blink ? '8px' : '38px';
+};
+window.seek(0);
+</script>
+</body>
+</html>
