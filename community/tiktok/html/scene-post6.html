@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>DameForma post 6 short</title>
+<style>
+  :root { --ink:#182c36; --paper:#f3f0e9; --amber:#e7b76b; --sage:#52645b; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--ink); }
+  #stage { position:relative; width:1080px; height:1920px; overflow:hidden;
+           font-family:'Segoe UI', system-ui, sans-serif; background:var(--ink); }
+  #bg { position:absolute; inset:-60px; width:calc(100% + 120px); height:calc(100% + 120px);
+        object-fit:cover; will-change:transform; }
+  #dim { position:absolute; inset:0; background:linear-gradient(180deg,rgba(24,44,54,.82),rgba(24,44,54,.55) 45%,rgba(24,44,54,.9)); }
+  .word { display:inline-block; will-change:transform,opacity; }
+  .line { position:absolute; left:0; right:0; text-align:center; font-weight:900;
+          letter-spacing:-.045em; line-height:1.02; }
+  #bar { position:absolute; left:50%; width:420px; margin-left:-210px; height:16px; border-radius:8px;
+         background:var(--amber); transform-origin:center; }
+  #mark { position:absolute; left:50%; width:110px; height:110px; margin-left:-55px; will-change:transform,opacity; }
+  #wm { position:absolute; right:32px; bottom:44px; display:flex; align-items:center; gap:10px;
+        padding:12px 20px; border-radius:30px; background:rgba(24,44,54,.75);
+        color:var(--paper); font-weight:700; font-size:24px; }
+  #wm img { width:30px; height:30px; }
+  #progressTrack { position:absolute; left:0; bottom:0; height:10px; width:100%; background:rgba(243,240,233,.18); }
+  #progress { position:absolute; left:0; bottom:0; height:10px; background:var(--amber); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <img id="bg" src="assets-img/post6.jpg" alt="">
+  <div id="dim"></div>
+
+  <div class="line" id="l1" style="top:560px; font-size:120px; color:var(--paper)"></div>
+  <div class="line" id="l2" style="top:740px; font-size:110px; color:var(--amber)"></div>
+  <div id="bar" style="top:900px"></div>
+  <div class="line" id="l3" style="top:1010px; font-size:96px; color:var(--paper)"></div>
+  <div class="line" id="l4" style="top:1260px; font-size:104px; color:var(--amber)"></div>
+  <img id="mark" src="assets-brand/dameforma-brand-mark.webp" alt="">
+
+  <div id="progressTrack"><div id="progress"></div></div>
+  <div id="wm"><img src="assets-brand/dameforma-brand-mark.webp" alt="">DAMEFORMA</div>
+</div>
+<script>
+const DURATION = 7.0;
+const clamp = (v) => Math.max(0, Math.min(1, v));
+const outQuint = (k) => 1 - Math.pow(1 - k, 5);
+const outBack = (k, s = 1.8) => 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2);
+const lerp = (a, b, k) => a + (b - a) * k;
+const $ = (id) => document.getElementById(id);
+
+function words(el, text) {
+  if (el.dataset.done) return Array.from(el.querySelectorAll('.word'));
+  el.innerHTML = text.split(' ').map((w) => `<span class="word">${w}&nbsp;</span>`).join('');
+  el.dataset.done = '1';
+  return Array.from(el.querySelectorAll('.word'));
+}
+function stagger(spans, t, t0, step = 0.07, dur = 0.35) {
+  spans.forEach((s, i) => {
+    const k = clamp((t - t0 - i * step) / dur);
+    const e = outBack(k, 1.6);
+    s.style.opacity = String(clamp(k * 4));
+    s.style.transform = `translateY(${lerp(60, 0, e)}px) scale(${lerp(0.6, 1, e)})`;
+  });
+}
+
+window.seek = (t) => {
+  // slow zoom on the photo (Ken Burns)
+  $('bg').style.transform = `scale(${1.0 + 0.08 * clamp(t / DURATION)}) translateY(${-30 * clamp(t / DURATION)}px)`;
+
+  stagger(words($('l1'), 'ERRORES QUE'), t, 0.15);
+  stagger(words($('l2'), 'TODOS HACEMOS'), t, 0.5);
+  const kb = clamp((t - 1.1) / 0.4);
+  $('bar').style.transform = `scaleX(${outQuint(kb)})`;
+  $('bar').style.opacity = String(kb > 0 ? 1 : 0);
+  stagger(words($('l3'), 'también nosotros'), t, 1.5);
+  stagger(words($('l4'), '¡Dame Forma tiene la solución!'), t, 3.0, 0.06);
+
+  const km = clamp((t - 4.6) / 0.5);
+  $('mark').style.opacity = String(clamp(km * 3));
+  $('mark').style.top = '1560px';
+  $('mark').style.transform = `scale(${lerp(0.3, 1, outBack(km))}) rotate(${lerp(-30, 0, outBack(km))}deg)`;
+
+  $('progress').style.width = `${(t / DURATION) * 1080}px`;
+};
+window.seek(0);
+</script>
+</body>
+</html>
