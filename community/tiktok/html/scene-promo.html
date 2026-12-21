@@ -12,29 +12,42 @@
   .word { display:inline-block; will-change:transform,opacity; }
   .line { position:absolute; left:0; right:0; text-align:center; font-weight:900;
           letter-spacing:-.045em; line-height:1.04; }
-  /* mascot: La Impresora */
-  #mascot { position:absolute; left:50%; width:300px; height:286px; will-change:transform,opacity; }
-  #mascot .pbody { position:absolute; left:0; right:0; top:28px; bottom:0; border-radius:46px;
-                   background:var(--paper); border:7px solid var(--ink); }
-  #mascot .pbed { position:absolute; left:32px; right:32px; bottom:24px; height:20px;
-                  border-radius:10px; background:var(--amber); border:5px solid var(--ink); }
-  #mascot .phead { position:absolute; left:50%; top:108px; width:112px; height:84px;
-                   margin-left:-56px; border-radius:20px; background:var(--amber);
-                   border:6px solid var(--ink); }
-  #mascot .eye { position:absolute; top:24px; width:24px; height:30px; border-radius:50%;
+  /* mascot: La Impresora (3D printer) */
+  #mascot { position:absolute; left:50%; width:340px; height:320px; will-change:transform,opacity; }
+  #mascot .post { position:absolute; top:22px; bottom:34px; width:14px; border-radius:7px;
+                  background:var(--ink); }
+  #mascot #postL { left:8px; } #mascot #postR { right:8px; }
+  #mascot .topbar { position:absolute; left:0; right:0; top:16px; height:14px;
+                    border-radius:7px; background:var(--ink); }
+  #mascot .xbar { position:absolute; left:12px; right:12px; top:118px; height:12px;
+                  border-radius:6px; background:var(--ink); }
+  #mascot .base { position:absolute; left:0; right:0; bottom:0; height:28px;
+                  border-radius:14px; background:var(--ink); }
+  #mascot .bed { position:absolute; left:46px; right:46px; bottom:44px; height:18px;
+                 border-radius:9px; background:var(--amber); border:5px solid var(--ink); }
+  #mascot .obj { position:absolute; left:50%; bottom:62px; width:64px; margin-left:-32px;
+                 height:0; border-radius:6px 6px 0 0; background:var(--amber);
+                 border:5px solid var(--ink); border-bottom:0; }
+  #mascot .head { position:absolute; left:50%; top:74px; width:124px; height:92px;
+                  margin-left:-62px; border-radius:24px; background:var(--amber);
+                  border:6px solid var(--ink); }
+  #mascot .nozzle { position:absolute; left:50%; top:166px; width:0; height:0; margin-left:-11px;
+                    border-left:11px solid transparent; border-right:11px solid transparent;
+                    border-top:18px solid var(--ink); }
+  #mascot .spool { position:absolute; right:20px; top:30px; width:60px; height:60px;
+                   border-radius:50%; border:8px solid var(--ink); background:var(--amber); }
+  #mascot .spool:after { content:''; position:absolute; left:50%; top:6px; width:9px; height:9px;
+                         margin-left:-4.5px; border-radius:50%; background:var(--ink); }
+  #mascot .strand { position:absolute; left:50%; top:184px; width:5px; background:var(--amber);
+                    border-radius:3px; transform-origin:top center; }
+  #mascot .eye { position:absolute; top:26px; width:26px; height:34px; border-radius:50%;
                  background:#fff; border:4px solid var(--ink); overflow:hidden; }
-  #mascot .eye i { position:absolute; left:5px; top:7px; width:9px; height:11px;
+  #mascot .eye i { position:absolute; left:6px; top:8px; width:9px; height:11px;
                    border-radius:50%; background:var(--ink); }
-  #mascot #eyeL { left:22px; } #mascot #eyeR { left:62px; }
-  #mascot .pmouth { position:absolute; left:50%; top:60px; width:34px; height:16px;
-                    margin-left:-17px; border:4px solid var(--ink); border-top:0;
+  #mascot #eyeL { left:26px; } #mascot #eyeR { left:68px; }
+  #mascot .pmouth { position:absolute; left:50%; top:66px; width:36px; height:16px;
+                    margin-left:-18px; border:4px solid var(--ink); border-top:0;
                     border-radius:0 0 20px 20px; }
-  #mascot #antenna { position:absolute; left:50%; top:-40px; width:6px; height:42px;
-                     margin-left:-3px; background:var(--amber); border:3px solid var(--ink);
-                     border-radius:5px; transform-origin:bottom center; }
-  #mascot #antenna:after { content:''; position:absolute; left:50%; top:-15px; width:16px;
-                           height:16px; margin-left:-8px; border-radius:50%;
-                           background:var(--amber); border:4px solid var(--ink); }
   /* piece gag */
   #piece { position:absolute; font-size:120px; line-height:1; will-change:transform,opacity; }
   /* cards */
@@ -57,6 +70,7 @@
         padding:12px 20px; border-radius:30px; background:rgba(24,44,54,.75);
         color:var(--paper); font-weight:700; font-size:24px; }
   #wm img { width:30px; height:30px; }
+  #progressTrack { position:absolute; left:0; bottom:0; height:10px; width:100%; }
   #progress { position:absolute; left:0; bottom:0; height:10px; background:var(--amber); }
 </style>
 </head>
@@ -66,22 +80,34 @@
   <div class="line" id="hook2" style="top:600px; font-size:96px; color:var(--paper)"></div>
 
   <div id="mascot">
-    <div class="pbody"></div>
-    <div class="pbed"></div>
-    <div class="phead">
-      <div id="antenna"></div>
+    <div class="topbar"></div>
+    <div class="post" id="postL"></div>
+    <div class="post" id="postR"></div>
+    <div class="xbar"></div>
+    <div class="base"></div>
+    <div class="bed"></div>
+    <div class="obj" id="obj"></div>
+    <div class="spool"></div>
+    <div class="head" id="phead">
       <div class="eye" id="eyeL"><i></i></div>
       <div class="eye" id="eyeR"><i></i></div>
       <div class="pmouth"></div>
     </div>
+    <div class="nozzle" id="nozzle"></div>
+    <div class="strand" id="strand"></div>
   </div>
-  <div id="piece">🧩</div>
+  <div id="piece">
+    <svg width="120" height="120" viewBox="0 0 100 100" aria-hidden="true">
+      <polygon points="98,50 85.1,64.5 83.9,83.9 64.5,85.1 50,98 35.5,85.1 16.1,83.9 14.9,64.5 2,50 14.9,35.5 16.1,16.1 35.5,14.9 50,2 64.5,14.9 83.9,16.1 85.1,35.5" fill="#e7b76b" stroke="#182c36" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="50" cy="50" r="13" fill="#182c36"/>
+    </svg>
+  </div>
 
   <div class="card" id="card1"></div>
   <div class="num" id="num1">01</div>
   <div class="mask" id="m1a" style="top:720px"><div class="inner" style="font-size:96px"></div></div>
   <div class="mask" id="m1b" style="top:840px"><div class="inner" style="font-size:96px"></div></div>
-  <div class="marker" id="marker1" style="left:250px; top:1000px; width:580px; background:var(--amber)"></div>
+  <div class="marker" id="marker1" style="left:290px; top:972px; width:500px; background:var(--amber)"></div>
   <div class="mask" id="m1c" style="top:1030px"><div class="inner" style="font-size:44px; font-weight:600"></div></div>
 
   <div class="card" id="card2"></div>
@@ -97,25 +123,34 @@
   <div class="mask" id="m3c" style="top:1010px"><div class="inner" style="font-size:44px; font-weight:600"></div></div>
 
   <div id="end">
-    <div style="padding-top:680px">
+    <div style="padding-top:740px">
       <img src="assets-brand/dameforma-brand-mark.webp" alt="">
       <div class="name">DAMEFORMA</div>
-      <div class="sub">Diseño e impresión 3D a medida · Vigo</div>
+      <div class="sub">Mándanos la foto y te contestamos · Vigo</div>
       <div class="chip">dameforma.github.io</div>
     </div>
   </div>
 
-  <div id="progress"></div>
+  <div id="progressTrack"><div id="progress"></div></div>
   <div id="wm"><img src="assets-brand/dameforma-brand-mark.webp" alt="">DAMEFORMA</div>
 </div>
 <script>
-const DURATION = 12.4;
+const DURATION = 13.2;
 const clamp = (v) => Math.max(0, Math.min(1, v));
 const outQuint = (k) => 1 - Math.pow(1 - k, 5);
 const outBack = (k, s = 2.0) => 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2);
 const lerp = (a, b, k) => a + (b - a) * k;
 const C = { ink:'#182c36', paper:'#f3f0e9', amber:'#e7b76b', sage:'#52645b' };
 const $ = (id) => document.getElementById(id);
+
+// print-pass motion: two passes per cycle with settle, instead of a bobble
+function headX(t) {
+  const cyc = 1.15, ph = (t % cyc) / cyc, A = 50;
+  if (ph < 0.42) return lerp(-A, A, outQuint(ph / 0.42));
+  if (ph < 0.52) return A;
+  if (ph < 0.94) return lerp(A, -A, outQuint((ph - 0.52) / 0.42));
+  return -A;
+}
 
 // word stagger helper: fills a .line/.inner with spans once
 function words(el, text) {
@@ -139,7 +174,7 @@ window.seek = (t) => {
   $('hook1').style.display = hookOn ? 'block' : 'none';
   $('hook2').style.display = hookOn ? 'block' : 'none';
   const h1 = words($('hook1'), '¿Se te rompió?');
-  const h2 = words($('hook2'), 'No lo tires.');
+  const h2 = words($('hook2'), 'Se vuelve a imprimir.');
   stagger(h1, t, 0.1);
   stagger(h2, t, 0.8);
 
@@ -157,7 +192,7 @@ window.seek = (t) => {
     pc.style.display = 'block';
     pc.style.opacity = String(clamp(endK * 4));
     pc.style.left = '470px';
-    pc.style.top = '900px';
+    pc.style.top = '520px';
     pc.style.transform = `rotate(0deg) scale(${lerp(0.4, 1, outBack(endK))})`;
   } else {
     pc.style.display = 'none';
@@ -170,22 +205,36 @@ window.seek = (t) => {
   m.style.opacity = String(clamp(t * 4));
   m.style.top = `${1420 + Math.sin(t * 2.2) * 12}px`;
   m.style.transform = `translateX(-50%) scale(${lerp(0.3, 1, k)})`;
-  const phead = m.querySelector('.phead');
-  phead.style.transform = `translateX(${Math.sin(t * (happy ? 7 : 2)) * (happy ? 26 : 42)}px) rotate(${Math.sin(t * 2) * 4}deg)`;
-  $('antenna').style.transform = `rotate(${Math.sin(t * 6) * 14}deg)`;
-  const blink = (t % 2.9) < 0.11;
-  $('eyeL').style.height = blink ? '7px' : '30px';
-  $('eyeR').style.height = blink ? '7px' : '30px';
-  m.querySelector('.pbody').style.background = happy ? '#dfe8de' : C.paper;
+  const phead = $('phead');
+  const dx = happy ? Math.sin(t * 7) * 30 : headX(t);
+  const vx = happy ? Math.cos(t * 7) : headX(t + 0.04) - dx;
+  const lean = Math.sign(vx || 0) * (happy ? 0 : 2);
+  const hop = happy ? 0 : -8 * Math.max(0, 1 - Math.abs(Math.abs(dx) - 50) / 14);
+  phead.style.transform = `translate(${dx}px, ${hop}px) rotate(${lean}deg)`;
+  $('nozzle').style.transform = `translate(${dx}px, ${hop}px)`;
+  const objH = 6 * Math.floor(7.6 * clamp(t / 10.4));
+  $('obj').style.height = `${objH}px`;
+  const strand = $('strand');
+  strand.style.transform = `translateX(${dx}px) rotate(${lean * 4}deg)`;
+  strand.style.height = `${Math.max(8, 74 - objH)}px`;
+  const spoolAngle = happy ? 0 : t * 140;
+  m.querySelector('.spool').style.transform = `rotate(${spoolAngle}deg)`;
+  const shift = Math.sign(vx || 0) * 3;
+  document.querySelectorAll('#mascot .eye i').forEach((p) => { p.style.left = `${6 + shift}px`; });
+  const blinkBeats = [2.7, 5.5, 8.3, 10.6];
+  const blink = blinkBeats.some((b) => Math.abs(t - b) < 0.09);
+  $('eyeL').style.height = blink ? '7px' : '34px';
+  $('eyeR').style.height = blink ? '7px' : '34px';
+  phead.style.background = happy ? '#dfe8de' : C.amber;
 
   // ---------- section 1: foto + medidas (2.7-5.5) ----------
   const beats = [
     { t0: 2.7, t1: 5.5, card: $('card1'), num: $('num1'), bg: C.paper, fill: C.ink, txt: C.paper,
-      a: 'Una foto', b: 'y 4 medidas', c: 'la regla de la cocina sirve', accent: C.amber, marker: true },
+      a: 'Una foto', b: 'y 4 medidas', c: 'vale, la regla de la cocina cuenta', accent: C.ink, marker: true },
     { t0: 5.5, t1: 8.3, card: $('card2'), num: $('num2'), bg: C.amber, fill: C.ink, txt: C.paper,
-      a: 'Lo diseñamos', b: 'y lo imprimimos', c: 'sin archivo 3D, sin drama', accent: C.paper },
+      a: 'Lo diseñamos', b: 'y lo imprimimos', c: 'sin archivo 3D, sin drama', accent: C.ink },
     { t0: 8.3, t1: 10.6, card: $('card3'), num: $('num3'), bg: C.sage, fill: C.paper, txt: C.ink,
-      a: '¿Y el CAD?', b: 'Para nosotros', c: 'tú solo mandas la foto', accent: C.amber },
+      a: '¿Y el CAD?', b: 'Eso es cosa nuestra', c: 'tú solo mandas la foto', accent: C.amber },
   ];
   let prevBg = C.ink;
   beats.forEach((b, i) => {
@@ -219,7 +268,7 @@ window.seek = (t) => {
     const cardGroup = [b.card, b.num, $(`m${i+1}a`), $(`m${i+1}b`), $(`m${i+1}c`)];
     cardGroup.forEach((el) => { el.style.transform = (el.style.transform || '') + ` translateY(${-70 * ex}px)`; el.style.opacity = String(1 - ex); });
   });
-  if (t < 2.7) $('stage').style.background = C.ink;
+  if (t < 2.7 || t >= 10.6) $('stage').style.background = C.ink;
 
   // ---------- end (10.6+) ----------
   const ke = clamp((t - 10.6) / 0.55);
@@ -228,6 +277,9 @@ window.seek = (t) => {
   end.style.transform = `translateY(${lerp(50, 0, outQuint(ke))}px)`;
 
   $('progress').style.width = `${(t / DURATION) * 1080}px`;
+  const lightBg = t >= 2.7 && t < 10.6;
+  $('progress').style.background = lightBg ? C.ink : C.amber;
+  $('progressTrack').style.background = lightBg ? 'rgba(24,44,54,.16)' : 'rgba(243,240,233,.18)';
 };
 
 function hexToRgb(h) { return [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); }
