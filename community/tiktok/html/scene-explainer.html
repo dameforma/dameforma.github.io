@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>DameForma explainer</title>
+<style>
+  :root { --ink:#182c36; --paper:#f3f0e9; --amber:#e7b76b; --sage:#52645b; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:1080px; height:1920px; overflow:hidden; }
+  #stage { position:relative; width:1080px; height:1920px; overflow:hidden;
+           font-family:'Segoe UI', system-ui, sans-serif; background:var(--ink); }
+  .abs { position:absolute; }
+  /* ---------- hook ---------- */
+  #hook { position:absolute; inset:0; }
+  .slam { position:absolute; left:0; right:0; text-align:center; font-weight:900;
+          color:var(--paper); letter-spacing:-.05em; line-height:.95; will-change:transform,opacity,filter; }
+  #h1 { top:470px; font-size:140px; }
+  #h2 { top:720px; font-size:78px; color:var(--amber); }
+  /* ---------- mascot ---------- */
+  #mascot { position:absolute; left:50%; width:300px; height:280px; will-change:transform,opacity; }
+  #mascot .body { position:absolute; inset:0; border-radius:90px; background:var(--amber);
+                  border:6px solid var(--ink); }
+  #mascot .eye { position:absolute; top:96px; width:34px; height:44px; border-radius:50%;
+                 background:#fff; border:5px solid var(--ink); }
+  #mascot .eye i { position:absolute; left:9px; top:12px; width:12px; height:14px;
+                   border-radius:50%; background:var(--ink); }
+  #mascot #eyeL { left:84px; }
+  #mascot #eyeR { left:170px; }
+  #mascot .mouth { position:absolute; left:50%; top:176px; width:70px; height:34px;
+                   margin-left:-35px; border:6px solid var(--ink);
+                   border-top:0; border-radius:0 0 40px 40px; }
+  #mascot .arm { position:absolute; top:150px; width:74px; height:26px; border-radius:16px;
+                 background:var(--amber); border:6px solid var(--ink); transform-origin:8px 13px; }
+  #mascot #armL { left:-38px; transform:rotate(18deg); }
+  #mascot #armR { right:-38px; transform-origin:66px 13px; transform:rotate(-18deg); }
+  #mascot .blush { position:absolute; top:150px; width:38px; height:20px; border-radius:50%;
+                   background:rgba(255,120,90,.35); }
+  #mascot #blushL { left:48px; } #mascot #blushR { right:48px; }
+  /* ---------- sections ---------- */
+  .section { position:absolute; inset:0; display:none; }
+  .card { position:absolute; left:90px; right:90px; top:520px; height:640px; border-radius:56px;
+          box-shadow:0 24px 50px rgba(8,16,20,.28); will-change:transform,opacity; }
+  .num { position:absolute; left:0; right:0; top:360px; text-align:center; font-size:52px;
+         font-weight:800; letter-spacing:.14em; will-change:transform,opacity; }
+  .mask { position:absolute; left:0; right:0; overflow:hidden; }
+  .mask > span { display:block; text-align:center; font-weight:900; letter-spacing:-.04em;
+                 line-height:1.02; will-change:transform; }
+  .emoji { position:absolute; left:0; right:0; text-align:center; font-size:150px; line-height:1;
+           will-change:transform,opacity; }
+  /* ---------- end card ---------- */
+  #end { position:absolute; inset:0; opacity:0; }
+  #end img { display:block; margin:0 auto 30px; width:150px; height:150px; }
+  #end .name { text-align:center; color:var(--paper); font-size:92px; font-weight:900; letter-spacing:.08em; }
+  #end .sub { margin-top:16px; text-align:center; color:rgba(243,240,233,.8); font-size:34px; }
+  #end .chip { margin:40px auto 0; width:620px; text-align:center; background:var(--amber);
+               color:var(--ink); font-weight:800; font-size:42px; padding:24px 0; border-radius:60px; }
+  /* ---------- chrome ---------- */
+  #progress { position:absolute; left:0; bottom:0; height:10px; background:var(--amber); }
+  #wm { position:absolute; right:32px; bottom:44px; display:flex; align-items:center; gap:10px;
+        padding:12px 20px; border-radius:30px; background:rgba(24,44,54,.75);
+        color:var(--paper); font-weight:700; font-size:24px; }
+  #wm img { width:30px; height:30px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- hook -->
+  <div id="hook">
+    <div class="slam" id="h1">¿Se te rompió?</div>
+    <div class="slam" id="h2">y ya no existe el recambio.</div>
+  </div>
+
+  <!-- mascot -->
+  <div id="mascot">
+    <div class="body"></div>
+    <div class="eye" id="eyeL"><i></i></div>
+    <div class="eye" id="eyeR"><i></i></div>
+    <div class="mouth"></div>
+    <div class="arm" id="armL"></div>
+    <div class="arm" id="armR"></div>
+    <div class="blush" id="blushL"></div>
+    <div class="blush" id="blushR"></div>
+  </div>
+
+  <!-- sections -->
+  <div class="section" id="s1">
+    <div class="num">01</div>
+    <div class="card"></div>
+    <div class="emoji">🔧</div>
+    <div class="mask" style="top:800px"><span>Recambios y</span></div>
+    <div class="mask" style="top:910px"><span>adaptadores</span></div>
+    <div class="mask" style="top:1060px"><span>la pieza que ya no se vende</span></div>
+  </div>
+  <div class="section" id="s2">
+    <div class="num">02</div>
+    <div class="card"></div>
+    <div class="emoji">📋</div>
+    <div class="mask" style="top:800px"><span>Soportes y</span></div>
+    <div class="mask" style="top:910px"><span>señalética</span></div>
+    <div class="mask" style="top:1060px"><span>QR, carta, expositores</span></div>
+  </div>
+  <div class="section" id="s3">
+    <div class="num">03</div>
+    <div class="card"></div>
+    <div class="emoji">💍</div>
+    <div class="mask" style="top:800px"><span>Bodas y</span></div>
+    <div class="mask" style="top:910px"><span>eventos</span></div>
+    <div class="mask" style="top:1060px"><span>toppers, marcasitios, mesa a juego</span></div>
+  </div>
+  <div class="section" id="s4">
+    <div class="num">04</div>
+    <div class="card"></div>
+    <div class="emoji">🧪</div>
+    <div class="mask" style="top:800px"><span>Prototipos</span></div>
+    <div class="mask" style="top:910px"><span>funcionales</span></div>
+    <div class="mask" style="top:1060px"><span>prueba antes de fabricar</span></div>
+  </div>
+  <div class="section" id="s5">
+    <div class="num">05</div>
+    <div class="card"></div>
+    <div class="emoji">🗂️</div>
+    <div class="mask" style="top:800px"><span>Organización</span></div>
+    <div class="mask" style="top:910px"><span>a medida</span></div>
+    <div class="mask" style="top:1060px"><span>taller, escritorio, cajones</span></div>
+  </div>
+  <div class="section" id="s6">
+    <div class="num">06</div>
+    <div class="card"></div>
+    <div class="emoji">💡</div>
+    <div class="mask" style="top:800px"><span>¡Y lo que se</span></div>
+    <div class="mask" style="top:910px"><span>te ocurra!</span></div>
+    <div class="mask" style="top:1060px"><span>una foto o unas medidas</span></div>
+  </div>
+
+  <!-- end -->
+  <div id="end">
+    <div style="padding-top:640px">
+      <img src="assets-brand/dameforma-brand-mark.webp" alt="">
+      <div class="name">DAMEFORMA</div>
+      <div class="sub">Diseño e impresión 3D a medida · Vigo</div>
+      <div class="chip">dameforma.github.io</div>
+    </div>
+  </div>
+
+  <div id="progress"></div>
+  <div id="wm"><img src="assets-brand/dameforma-brand-mark.webp" alt="">DAMEFORMA</div>
+</div>
+<script>
+const DURATION = 30;
+const clamp = (v) => Math.max(0, Math.min(1, v));
+const outQuint = (k) => 1 - Math.pow(1 - k, 5);
+const outBack = (k, s = 1.8) => 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2);
+const lerp = (a, b, k) => a + (b - a) * k;
+const C = { ink: '#182c36', paper: '#f3f0e9', amber: '#e7b76b', sage: '#52645b' };
+
+// bg, card, text, num, emoji, t0
+const SECTIONS = [
+  { bg: C.paper, card: C.ink,   txt: C.paper, accent: C.amber, t0: 3.4 },
+  { bg: C.amber, card: C.ink,   txt: C.paper, accent: C.paper, t0: 7.2 },
+  { bg: C.ink,   card: C.amber, txt: C.ink,   accent: C.paper, t0: 11.0 },
+  { bg: C.sage,  card: C.paper, txt: C.ink,   accent: C.amber, t0: 14.8 },
+  { bg: C.paper, card: C.ink,   txt: C.paper, accent: C.amber, t0: 18.6 },
+  { bg: C.amber, card: C.ink,   txt: C.paper, accent: C.paper, t0: 22.4 },
+];
+const SEC_DUR = 3.8;
+const END_T = 26.2;
+
+function bgAt(t) {
+  if (t < SECTIONS[0].t0) return C.ink;
+  for (let i = 0; i < SECTIONS.length; i++) {
+    const s = SECTIONS[i];
+    if (t >= s.t0 && t < s.t0 + SEC_DUR) {
+      const prev = i === 0 ? C.ink : SECTIONS[i - 1].bg;
+      return lerpColor(prev, s.bg, clamp((t - s.t0) / 0.22));
+    }
+  }
+  const last = SECTIONS[SECTIONS.length - 1];
+  return t >= END_T ? lerpColor(last.bg, C.ink, clamp((t - END_T) / 0.3)) : last.bg;
+}
+function hexToRgb(h) { return [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); }
+function lerpColor(a, b, k) {
+  const A = hexToRgb(a), B = hexToRgb(b);
+  return 'rgb(' + A.map((v, i) => Math.round(lerp(v, B[i], k))).join(',') + ')';
+}
+
+const $ = (id) => document.getElementById(id);
+
+window.seek = (t) => {
+  $('stage').style.background = bgAt(t);
+
+  // ---- hook ----
+  const hookOn = t < 3.6;
+  $('hook').style.display = hookOn ? 'block' : 'none';
+  if (hookOn) {
+    const k1 = clamp((t - 0.1) / 0.45), k2 = clamp((t - 0.75) / 0.45);
+    const e1 = outBack(k1), e2 = outBack(k2);
+    const h1 = $('h1'), h2 = $('h2');
+    h1.style.opacity = String(clamp(k1 * 4));
+    h1.style.transform = `scale(${lerp(1.6, 1, e1)})`;
+    h1.style.filter = `blur(${lerp(14, 0, outQuint(k1))}px)`;
+    h2.style.opacity = String(clamp(k2 * 4));
+    h2.style.transform = `translateY(${lerp(60, 0, outQuint(k2))}px)`;
+    h2.style.filter = `blur(${lerp(10, 0, outQuint(k2))}px)`;
+    // slam flash
+    const flash = t > 1.35 && t < 1.55 ? 0.12 : 0;
+    h1.style.textShadow = `0 0 ${flash * 200}px rgba(231,183,107,.9)`;
+  }
+
+  // ---- mascot (hook + end) ----
+  const m = $('mascot');
+  if (t < 3.8 || t > END_T) {
+    m.style.display = 'block';
+    const local = t < 3.8 ? t : t - END_T;
+    const k = outBack(clamp(local / 0.6));
+    const happy = t > END_T;
+    m.style.opacity = String(clamp(local * 4));
+    m.style.top = `${1320 + Math.sin(t * 2.2) * 14}px`;
+    m.style.transform = `translateX(-50%) scale(${lerp(0.3, 1, k)})`;
+    $('armL').style.transform = `rotate(${happy ? 40 + Math.sin(t * 8) * 25 : 18}deg)`;
+    $('armR').style.transform = `rotate(${happy ? -40 - Math.sin(t * 8) * 25 : -18}deg)`;
+    const blink = (t % 3.1) < 0.12;
+    $('eyeL').style.height = blink ? '8px' : '44px';
+    $('eyeR').style.height = blink ? '8px' : '44px';
+    $('mascot').querySelector('.body').style.background = happy ? C.sage : C.amber;
+  } else {
+    m.style.display = 'none';
+  }
+
+  // ---- sections ----
+  SECTIONS.forEach((s, i) => {
+    const el = $('s' + (i + 1));
+    const lt = t - s.t0;
+    const on = lt >= 0 && lt < SEC_DUR;
+    el.style.display = on ? 'block' : 'none';
+    if (!on) return;
+    const card = el.querySelector('.card');
+    const kc = clamp(lt / 0.45);
+    card.style.background = s.card;
+    card.style.opacity = String(clamp(kc * 3));
+    card.style.transform = `translateY(${lerp(120, 0, outQuint(kc))}px) scale(${lerp(0.86, 1, outBack(kc))})`;
+    const num = el.querySelector('.num');
+    num.style.color = s.accent;
+    num.style.opacity = String(clamp(lt * 3));
+    num.style.transform = `translateY(${lerp(40, 0, outQuint(clamp(lt / 0.4)))}px)`;
+    const em = el.querySelector('.emoji');
+    const ke = clamp((lt - 0.25) / 0.5);
+    em.style.top = `${640 + Math.sin(lt * 3) * 8}px`;
+    em.style.opacity = String(clamp(ke * 3));
+    em.style.transform = `rotate(${lerp(-30, 0, outBack(ke))}deg) scale(${lerp(0.2, 1, outBack(ke))})`;
+    const masks = el.querySelectorAll('.mask');
+    masks.forEach((mask, j) => {
+      const km = clamp((lt - 0.45 - j * 0.18) / 0.4);
+      const span = mask.querySelector('span');
+      span.style.transform = `translateY(${lerp(110, 0, outQuint(km))}%)`;
+      span.style.color = s.txt;
+      if (j === 2) span.style.fontSize = '40px', span.style.fontWeight = '600';
+      else span.style.fontSize = '86px';
+    });
+    // exit push (last 0.3 s)
+    const ex = clamp((lt - (SEC_DUR - 0.25)) / 0.25);
+    if (ex > 0) {
+      el.style.transform = `translateY(${-60 * ex}px)`;
+      el.style.opacity = String(1 - ex);
+    } else {
+      el.style.transform = 'none';
+      el.style.opacity = '1';
+    }
+  });
+
+  // ---- end card ----
+  const end = $('end');
+  const ke = clamp((t - END_T) / 0.6);
+  end.style.opacity = String(clamp(ke * 3));
+  end.style.transform = `translateY(${lerp(50, 0, outQuint(ke))}px)`;
+
+  // ---- chrome ----
+  $('progress').style.width = `${(t / DURATION) * 1080}px`;
+};
+window.seek(0);
+</script>
+</body>
+</html>
