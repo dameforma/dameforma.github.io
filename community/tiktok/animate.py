@@ -694,24 +694,39 @@ class Sparkles(Layer):
 
 # ---- TTS + audio ----
 DEFAULT_VOICE = "Microsoft Helena Desktop"
+EDGE_VOICE = "es-ES-AlvaroNeural"  # natural neural Spanish voice (edge-tts)
 
 
-def tts(text, out_wav, voice=DEFAULT_VOICE, rate=0):
-    """Synthesize Spanish speech to a WAV file using Windows SAPI voices."""
-    out_wav = Path(out_wav).resolve()
-    out_wav.parent.mkdir(parents=True, exist_ok=True)
-    txt = out_wav.with_suffix(".txt")
+def tts(text, out_wav, voice=None, rate=0):
+    """Synthesize speech: prefers edge-tts neural voices, falls back to Windows SAPI."""
+    out = Path(out_wav).resolve()
+    out.parent.mkdir(parents=True, exist_ok=True)
+    mp3 = out.with_suffix(".mp3")
+    edge_rate = f"{'+' if rate >= 0 else ''}{rate * 10}%"
+    try:
+        subprocess.run(
+            [sys.executable, "-m", "edge_tts", "--voice", EDGE_VOICE,
+             f"--rate={edge_rate}", "--text", text, "--write-media", str(mp3)],
+            check=True, capture_output=True, timeout=120)
+        subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error",
+                        "-i", str(mp3), str(out)], check=True)
+        mp3.unlink(missing_ok=True)
+        return out
+    except Exception:
+        mp3.unlink(missing_ok=True)
+    voice = voice or DEFAULT_VOICE
+    txt = out.with_suffix(".txt")
     txt.write_text(text, encoding="utf-8")
     ps = (
         "Add-Type -AssemblyName System.Speech; "
         "$s = New-Object System.Speech.Synthesis.SpeechSynthesizer; "
         f"$s.SelectVoice('{voice}'); $s.Rate = {rate}; "
-        f"$s.SetOutputToWaveFile('{out_wav}'); "
+        f"$s.SetOutputToWaveFile('{out}'); "
         f"$s.Speak((Get-Content -Raw -Encoding UTF8 '{txt}')); $s.Dispose()"
     )
     subprocess.run(["powershell", "-NoProfile", "-Command", ps], check=True)
     txt.unlink(missing_ok=True)
-    return out_wav
+    return out
 
 
 def mix_narration(beats, out_wav, tmp_dir=None, rate=0):

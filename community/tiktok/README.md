@@ -21,9 +21,15 @@ Fonts: Segoe UI Bold / Regular / Light (system stack, same look as the web).
 community/tiktok/
 ├── animate.py        # engine: scenes -> MP4 via Pillow + bundled ffmpeg
 ├── scenes/           # one .py per animation (scene DSL, see docstring)
-│   └── 01-hook-roto.py
+│   ├── 01-hook-roto.py
+│   ├── 02-que-podemos-fabricar.py
+│   └── 03-fun-demo.py
+├── html/             # high-quality HTML/CSS/JS scenes (captured frame-by-frame)
+│   └── scene-hook.html
 ├── samples/          # rendered MP4s for review
 ├── 02-trends.md      # trend notes from the trend brief runs
+├── 03-viral-prompt.md       # reusable viral guidelines prompt
+├── 04-hooks-and-cuts.md    # hook formulas + cut techniques playbook
 └── README.md
 ```
 
@@ -52,9 +58,10 @@ community/tiktok/
 
 ## Publishing rules (manual)
 - Vertical 1080x1920, 6–10 s hooks; text big enough to read in 3 seconds.
-- **Voice: Windows TTS in Spanish** (Microsoft Helena Desktop, es-ES) via
-  `scene["narration"] = [(start_s, text), ...]` in animate.py. The user approved the
-  default voice (2026-12-18). Keep lines short so they fit between beats.
+- **Voice: neural Spanish TTS** via edge-tts (es-ES-AlvaroNeural, natural) with
+  Windows SAPI (Microsoft Helena) as offline fallback, driven by
+  `scene["narration"] = [(start_s, text), ...]` in animate.py. Keep lines short so
+  they fit between beats.
 - The user still adds the trending sound **inside the TikTok app** if wanted
   (never embed audio here beyond the TTS voiceover).
 - Caption: hook sentence + 1 question + 3–5 hashtags; AI assets get the caption

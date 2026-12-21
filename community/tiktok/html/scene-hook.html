@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>DameForma hook</title>
+<style>
+  :root { --ink:#182c36; --paper:#f3f0e9; --amber:#e7b76b; --sage:#52645b; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--ink); }
+  #stage { position:relative; width:1080px; height:1920px; overflow:hidden;
+           font-family:'Segoe UI', system-ui, sans-serif; }
+  .line { position:absolute; left:0; right:0; text-align:center; font-weight:800;
+          color:var(--paper); letter-spacing:-.04em; line-height:0.98;
+          will-change:transform,opacity; }
+  #w1 { top:520px; font-size:150px; }
+  #w2 { top:760px; font-size:104px; }
+  #w3 { top:900px; font-size:104px; color:var(--amber); }
+  #swipe { position:absolute; left:290px; top:1060px; width:500px; height:20px;
+           background:var(--amber); border-radius:10px; transform-origin:left center; }
+  #emoji { position:absolute; left:460px; top:1180px; font-size:170px; line-height:1;
+           will-change:transform; }
+  #logo { position:absolute; left:0; right:0; top:1500px; text-align:center;
+          color:var(--paper); will-change:transform,opacity; }
+  #logo img { width:120px; height:120px; object-fit:contain; display:block; margin:0 auto 24px; }
+  #logo .name { font-weight:800; font-size:84px; letter-spacing:.06em; }
+  #logo .sub { margin-top:12px; font-size:34px; color:rgba(243,240,233,.75); letter-spacing:.02em; }
+  #progress { position:absolute; left:0; bottom:0; height:10px; background:var(--amber); width:0; }
+  #wm { position:absolute; right:32px; bottom:44px; display:flex; align-items:center; gap:10px;
+        padding:12px 20px; border-radius:30px; background:rgba(24,44,54,.75);
+        color:var(--paper); font-weight:700; font-size:24px; }
+  #wm img { width:30px; height:30px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="line" id="w1">¿Se te rompió?</div>
+  <div class="line" id="w2">No hace falta</div>
+  <div class="line" id="w3">archivo 3D.</div>
+  <div id="swipe"></div>
+  <div id="emoji">🔧</div>
+  <div id="logo">
+    <img src="assets-brand/dameforma-brand-mark.webp" alt="">
+    <div class="name">DAMEFORMA</div>
+    <div class="sub">Impresión 3D a medida · Vigo</div>
+  </div>
+  <div id="progress"></div>
+  <div id="wm"><img src="assets-brand/dameforma-brand-mark.webp" alt="">DAMEFORMA</div>
+</div>
+<script>
+const DURATION = 6.0;
+const clamp = (v) => Math.max(0, Math.min(1, v));
+const outBack = (k, s = 1.7) => 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2);
+const outQuint = (k) => 1 - Math.pow(1 - k, 5);
+const lerp = (a, b, k) => a + (b - a) * k;
+
+function punch(el, t, start, dur, { from = 0.6, dy = 80, ease = outBack } = {}) {
+  const k = clamp((t - start) / dur);
+  const e = ease(k);
+  el.style.opacity = String(clamp(k * 4));
+  el.style.transform = `translateY(${lerp(dy, 0, e)}px) scale(${lerp(from, 1, e)})`;
+}
+
+window.seek = (t) => {
+  punch(document.getElementById('w1'), t, 0.15, 0.55, { from: 0.5, dy: 60 });
+  punch(document.getElementById('w2'), t, 1.35, 0.5, { from: 0.7, dy: 50, ease: outQuint });
+  punch(document.getElementById('w3'), t, 1.75, 0.5, { from: 0.7, dy: 50 });
+
+  const sw = document.getElementById('swipe');
+  const ks = clamp((t - 1.05) / 0.45);
+  sw.style.transform = `scaleX(${outQuint(ks)})`;
+  sw.style.opacity = String(ks > 0 ? 1 : 0);
+
+  const em = document.getElementById('emoji');
+  const ke = clamp((t - 2.35) / 0.6);
+  em.style.opacity = String(clamp(ke * 4));
+  em.style.transform = `rotate(${lerp(-40, 0, outBack(ke))}deg) scale(${lerp(0.2, 1, outBack(ke))})`;
+  em.style.top = `${1180 + Math.sin(t * 2.6) * 12}px`;
+
+  const lg = document.getElementById('logo');
+  const kl = clamp((t - 3.7) / 0.6);
+  lg.style.opacity = String(clamp(kl * 3));
+  lg.style.transform = `translateY(${lerp(60, 0, outQuint(kl))}px)`;
+
+  document.getElementById('progress').style.width = `${(t / DURATION) * 1080}px`;
+};
+window.seek(0);
+</script>
+</body>
+</html>
