@@ -20,6 +20,38 @@ export const INSTAGRAM_PROFILE_URL = 'https://www.instagram.com/dameformasolutio
 
 export const instagramPosts: InstagramPost[] = [
   {
+    url: 'https://www.instagram.com/dameformasolutions/p/DhNFtu9Ji5I/',
+    image: '/images/instagram/boda-checklist.webp',
+    width: 895,
+    height: 1120,
+    title: {
+      es: 'Checklist: tu mesa de boda a juego',
+      gl: 'Checklist: a túa mesa de voda a xogo',
+      en: 'Checklist: your matching wedding table',
+    },
+    alt: {
+      es: 'Imagen conceptual generada con IA: mesa de boda en una casa de piedra gallega con tarta y topper, marcasitios, número de mesa, porta-anillos y detalles para invitados en tonos crema y terracota.',
+      gl: 'Imaxe conceptual xerada con IA: mesa de voda nunha casa de pedra galega con torta e topper, marcaprazas, número de mesa, portaaneis e detalles para invitados en tons crema e terracota.',
+      en: 'AI-generated concept image: wedding table in a stone Galician house with cake and topper, place cards, table number, ring dish and guest favours in cream and terracotta tones.',
+    },
+  },
+  {
+    url: 'https://www.instagram.com/dameformasolutions/p/DhLH7K-plVG/',
+    image: '/images/instagram/errores-todos-hacemos.webp',
+    width: 900,
+    height: 1125,
+    title: {
+      es: 'Errores que todos hacemos',
+      gl: 'Erros que todos facemos',
+      en: 'Mistakes we all make',
+    },
+    alt: {
+      es: 'Imagen conceptual generada con IA: un fallo de impresión 3D en espagueti naranja sobre la cama, con una mano sosteniendo la pieza fallida, y las frases «Errores que todos hacemos» y «también nosotros · el espagueti enseña».',
+      gl: 'Imaxe conceptual xerada con IA: un fallo de impresión 3D en espagueti laranxa sobre a cama, cunha man sostendo a peza fallida, e as frases «Erros que todos facemos» e «tamén nós · o espagueti ensina».',
+      en: 'AI-generated concept image: a failed 3D print as orange spaghetti on the bed, a hand holding the failed part, with the lines “Mistakes we all make” and “us too · spaghetti teaches”.',
+    },
+  },
+  {
     url: 'https://www.instagram.com/dameformasolutions/p/DhFwSXapp07/',
     image: '/images/instagram/boda-todo-a-juego.webp',
     width: 900,
@@ -81,54 +113,6 @@ export const instagramPosts: InstagramPost[] = [
       es: 'Imagen conceptual generada con IA: mostrador de cafetería con soportes impresos en 3D para el código QR, la carta y una tablet, con el texto «El mostrador, en orden».',
       gl: 'Imaxe conceptual xerada con IA: mostrador de cafetería con soportes impresos en 3D para o código QR, a carta e unha tablet, co texto «O mostrador, en orde».',
       en: 'AI-generated concept image: café counter with 3D-printed stands for the QR code, menu and a tablet, with the text “Your counter, in order”.',
-    },
-  },
-  {
-    url: 'https://www.instagram.com/dameformasolutions/p/DhDZaMMplj2/',
-    image: '/images/instagram/de-una-foto-a-la-pieza.webp',
-    width: 895,
-    height: 1120,
-    title: {
-      es: 'De una foto a la pieza',
-      gl: 'Dunha foto á peza',
-      en: 'From a photo to the part',
-    },
-    alt: {
-      es: 'Imagen conceptual generada con IA: una mano fotografía con el móvil una pieza rota blanca junto a una regla metálica, con una impresora 3D trabajando al fondo.',
-      gl: 'Imaxe conceptual xerada con IA: unha man fotografía co móbil unha peza rota branca xunto a unha regra metálica, cunha impresora 3D traballando ao fondo.',
-      en: 'AI-generated concept image: a hand photographs a broken white part with a phone next to a metal ruler, with a 3D printer working in the background.',
-    },
-  },
-  {
-    url: 'https://www.instagram.com/dameformasolutions/p/DhAOgYUpLRH/',
-    image: '/images/instagram/materiales-pla-petg.webp',
-    width: 900,
-    height: 672,
-    title: {
-      es: '¿PLA o PETG? Materiales sin humo',
-      gl: '¿PLA ou PETG? Materiais sen fume',
-      en: 'PLA or PETG? Materials without the waffle',
-    },
-    alt: {
-      es: 'Imagen conceptual generada con IA: una carcasa electrónica impresa en 3D sobre una mesa de taller, junto a un calibre y bocetos técnicos.',
-      gl: 'Imaxe conceptual xerada con IA: unha carcasa electrónica impresa en 3D sobre unha mesa de obradoiro, xunto a un calibre e bocetos técnicos.',
-      en: 'AI-generated concept image: a 3D-printed electronics enclosure on a workshop bench, next to a caliper and technical sketches.',
-    },
-  },
-  {
-    url: 'https://www.instagram.com/dameformasolutions/p/DhAOWfMDZS8/',
-    image: '/images/instagram/cajon-de-los-cables.webp',
-    width: 900,
-    height: 1125,
-    title: {
-      es: 'El cajón de los cables',
-      gl: 'O caixón dos cables',
-      en: 'The cable drawer',
-    },
-    alt: {
-      es: 'Imagen conceptual generada con IA: un cajón desordenado lleno de cables y cargadores, con el texto «El cajón de los cables».',
-      gl: 'Imaxe conceptual xerada con IA: un caixón desordenado cheo de cables e cargadores, co texto «O caixón dos cables».',
-      en: 'AI-generated concept image: a messy drawer full of cables and chargers, with the text “The cable drawer”.',
     },
   },
 ];
