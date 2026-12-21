@@ -26,11 +26,13 @@ community/tiktok/
 │   └── 03-fun-demo.py
 ├── html/             # high-quality HTML/CSS/JS scenes (captured frame-by-frame)
 │   ├── scene-hook.html
-│   └── scene-explainer.html
+│   ├── scene-explainer.html
+│   └── scene-promo.html
 ├── samples/          # rendered MP4s for review
 ├── 02-trends.md      # trend notes from the trend brief runs
 ├── 03-viral-prompt.md       # reusable viral guidelines prompt
 ├── 04-hooks-and-cuts.md    # hook formulas + cut techniques playbook
+├── 05-claude-style-research.md  # why Claude-made videos feel funny + gap list
 └── README.md
 ```
 

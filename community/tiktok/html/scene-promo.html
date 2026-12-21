@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>DameForma promo</title>
+<style>
+  :root { --ink:#182c36; --paper:#f3f0e9; --amber:#e7b76b; --sage:#52645b; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:1080px; height:1920px; overflow:hidden; }
+  #stage { position:relative; width:1080px; height:1920px; overflow:hidden;
+           font-family:'Segoe UI', system-ui, sans-serif; background:var(--ink); }
+  .word { display:inline-block; will-change:transform,opacity; }
+  .line { position:absolute; left:0; right:0; text-align:center; font-weight:900;
+          letter-spacing:-.045em; line-height:1.04; }
+  /* mascot */
+  #mascot { position:absolute; left:50%; width:280px; height:262px; will-change:transform,opacity; }
+  #mascot .body { position:absolute; inset:0; border-radius:84px 74px 90px 68px;
+                  background:var(--amber); border:6px solid var(--ink); }
+  #mascot .eye { position:absolute; top:88px; width:32px; height:42px; border-radius:50%;
+                 background:#fff; border:5px solid var(--ink); overflow:hidden; }
+  #mascot .eye i { position:absolute; left:8px; top:10px; width:12px; height:14px;
+                   border-radius:50%; background:var(--ink); }
+  #mascot #eyeL { left:76px; } #mascot #eyeR { left:158px; }
+  #mascot .mouth { position:absolute; left:50%; top:164px; width:64px; height:30px;
+                   margin-left:-32px; border:6px solid var(--ink);
+                   border-top:0; border-radius:0 0 36px 36px; }
+  #mascot .arm { position:absolute; top:140px; width:70px; height:24px; border-radius:14px;
+                 background:var(--amber); border:6px solid var(--ink); transform-origin:8px 12px; }
+  #mascot #armL { left:-36px; }
+  #mascot #armR { right:-36px; transform-origin:62px 12px; }
+  #mascot .blush { position:absolute; top:142px; width:34px; height:18px; border-radius:50%;
+                   background:rgba(255,120,90,.35); }
+  #mascot #blushL { left:44px; } #mascot #blushR { right:44px; }
+  /* piece gag */
+  #piece { position:absolute; font-size:120px; line-height:1; will-change:transform,opacity; }
+  /* cards */
+  .card { position:absolute; left:100px; right:100px; top:600px; height:560px;
+          border-radius:64px 44px 70px 48px; box-shadow:0 22px 46px rgba(8,16,20,.28);
+          will-change:transform,opacity; }
+  .num { position:absolute; left:0; right:0; top:470px; text-align:center; font-size:48px;
+         font-weight:800; letter-spacing:.16em; }
+  .mask { position:absolute; left:0; right:0; overflow:hidden; padding:6px 0; }
+  .mask > .inner { text-align:center; font-weight:900; letter-spacing:-.04em; }
+  .marker { position:absolute; height:34px; border-radius:12px; transform-origin:left center; }
+  .arrow { position:absolute; }
+  #end { position:absolute; inset:0; opacity:0; }
+  #end img { display:block; margin:0 auto 26px; width:140px; height:140px; }
+  #end .name { text-align:center; color:var(--paper); font-size:88px; font-weight:900; letter-spacing:.08em; }
+  #end .sub { margin-top:14px; text-align:center; color:rgba(243,240,233,.8); font-size:32px; }
+  #end .chip { margin:36px auto 0; width:600px; text-align:center; background:var(--amber);
+               color:var(--ink); font-weight:800; font-size:40px; padding:22px 0; border-radius:56px; }
+  #wm { position:absolute; right:32px; bottom:44px; display:flex; align-items:center; gap:10px;
+        padding:12px 20px; border-radius:30px; background:rgba(24,44,54,.75);
+        color:var(--paper); font-weight:700; font-size:24px; }
+  #wm img { width:30px; height:30px; }
+  #progress { position:absolute; left:0; bottom:0; height:10px; background:var(--amber); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="line" id="hook1" style="top:430px; font-size:130px; color:var(--amber)"></div>
+  <div class="line" id="hook2" style="top:600px; font-size:96px; color:var(--paper)"></div>
+
+  <div id="mascot">
+    <div class="body"></div>
+    <div class="eye" id="eyeL"><i></i></div>
+    <div class="eye" id="eyeR"><i></i></div>
+    <div class="mouth"></div>
+    <div class="arm" id="armL"></div>
+    <div class="arm" id="armR"></div>
+    <div class="blush" id="blushL"></div>
+    <div class="blush" id="blushR"></div>
+  </div>
+  <div id="piece">🧩</div>
+
+  <div class="card" id="card1"></div>
+  <div class="num" id="num1">01</div>
+  <div class="mask" id="m1a" style="top:720px"><div class="inner" style="font-size:96px"></div></div>
+  <div class="mask" id="m1b" style="top:840px"><div class="inner" style="font-size:96px"></div></div>
+  <div class="marker" id="marker1" style="left:250px; top:1000px; width:580px; background:var(--amber)"></div>
+  <div class="mask" id="m1c" style="top:1030px"><div class="inner" style="font-size:44px; font-weight:600"></div></div>
+
+  <div class="card" id="card2"></div>
+  <div class="num" id="num2">02</div>
+  <div class="mask" id="m2a" style="top:720px"><div class="inner" style="font-size:96px"></div></div>
+  <div class="mask" id="m2b" style="top:840px"><div class="inner" style="font-size:96px"></div></div>
+  <div class="mask" id="m2c" style="top:1010px"><div class="inner" style="font-size:44px; font-weight:600"></div></div>
+
+  <div class="card" id="card3"></div>
+  <div class="num" id="num3">03</div>
+  <div class="mask" id="m3a" style="top:720px"><div class="inner" style="font-size:96px"></div></div>
+  <div class="mask" id="m3b" style="top:840px"><div class="inner" style="font-size:96px"></div></div>
+  <div class="mask" id="m3c" style="top:1010px"><div class="inner" style="font-size:44px; font-weight:600"></div></div>
+
+  <div id="end">
+    <div style="padding-top:680px">
+      <img src="assets-brand/dameforma-brand-mark.webp" alt="">
+      <div class="name">DAMEFORMA</div>
+      <div class="sub">Diseño e impresión 3D a medida · Vigo</div>
+      <div class="chip">dameforma.github.io</div>
+    </div>
+  </div>
+
+  <div id="progress"></div>
+  <div id="wm"><img src="assets-brand/dameforma-brand-mark.webp" alt="">DAMEFORMA</div>
+</div>
+<script>
+const DURATION = 12.4;
+const clamp = (v) => Math.max(0, Math.min(1, v));
+const outQuint = (k) => 1 - Math.pow(1 - k, 5);
+const outBack = (k, s = 2.0) => 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2);
+const lerp = (a, b, k) => a + (b - a) * k;
+const C = { ink:'#182c36', paper:'#f3f0e9', amber:'#e7b76b', sage:'#52645b' };
+const $ = (id) => document.getElementById(id);
+
+// word stagger helper: fills a .line/.inner with spans once
+function words(el, text) {
+  if (el.dataset.done) return Array.from(el.querySelectorAll('.word'));
+  el.innerHTML = text.split(' ').map((w) => `<span class="word">${w}&nbsp;</span>`).join('');
+  el.dataset.done = '1';
+  return Array.from(el.querySelectorAll('.word'));
+}
+function stagger(spans, t, t0, step = 0.07, dur = 0.35) {
+  spans.forEach((s, i) => {
+    const k = clamp((t - t0 - i * step) / dur);
+    const e = outBack(k, 1.6);
+    s.style.opacity = String(clamp(k * 4));
+    s.style.transform = `translateY(${lerp(46, 0, e)}px) scale(${lerp(0.7, 1, e)})`;
+  });
+}
+
+window.seek = (t) => {
+  // ---------- hook (0-2.7) ----------
+  const hookOn = t < 2.75;
+  $('hook1').style.display = hookOn ? 'block' : 'none';
+  $('hook2').style.display = hookOn ? 'block' : 'none';
+  const h1 = words($('hook1'), '¿Se te rompió?');
+  const h2 = words($('hook2'), 'No lo tires.');
+  stagger(h1, t, 0.1);
+  stagger(h2, t, 0.8);
+
+  // piece gag: falls at 1.6s, reappears fixed at the end
+  const pc = $('piece');
+  const fallK = clamp((t - 1.5) / 0.5);
+  const endK = clamp((t - 10.4) / 0.5);
+  if (t < 2.7) {
+    pc.style.display = 'block';
+    pc.style.opacity = String(clamp(fallK * 4));
+    pc.style.left = '470px';
+    pc.style.top = `${900 + 400 * fallK * fallK}px`;
+    pc.style.transform = `rotate(${-40 * fallK}deg)`;
+  } else if (t > 10.4) {
+    pc.style.display = 'block';
+    pc.style.opacity = String(clamp(endK * 4));
+    pc.style.left = '470px';
+    pc.style.top = '900px';
+    pc.style.transform = `rotate(0deg) scale(${lerp(0.4, 1, outBack(endK))})`;
+  } else {
+    pc.style.display = 'none';
+  }
+
+  // ---------- mascot ----------
+  const m = $('mascot');
+  const happy = t > 10.4;
+  const k = outBack(clamp(t / 0.6));
+  m.style.opacity = String(clamp(t * 4));
+  m.style.top = `${1420 + Math.sin(t * 2.2) * 12}px`;
+  m.style.transform = `translateX(-50%) scale(${lerp(0.3, 1, k)})`;
+  const wave = Math.sin(t * 8) * 22;
+  $('armL').style.transform = `rotate(${happy ? 46 + wave : 20}deg)`;
+  $('armR').style.transform = `rotate(${happy ? -46 - wave : -20}deg)`;
+  const blink = (t % 2.9) < 0.11;
+  $('eyeL').style.height = blink ? '8px' : '42px';
+  $('eyeR').style.height = blink ? '8px' : '42px';
+  m.querySelector('.body').style.background = happy ? C.sage : C.amber;
+
+  // ---------- section 1: foto + medidas (2.7-5.5) ----------
+  const beats = [
+    { t0: 2.7, t1: 5.5, card: $('card1'), num: $('num1'), bg: C.paper, fill: C.ink, txt: C.paper,
+      a: 'Una foto', b: 'y 4 medidas', c: 'la regla de la cocina sirve', accent: C.amber, marker: true },
+    { t0: 5.5, t1: 8.3, card: $('card2'), num: $('num2'), bg: C.amber, fill: C.ink, txt: C.paper,
+      a: 'Lo diseñamos', b: 'y lo imprimimos', c: 'sin archivo 3D, sin drama', accent: C.paper },
+    { t0: 8.3, t1: 10.6, card: $('card3'), num: $('num3'), bg: C.sage, fill: C.paper, txt: C.ink,
+      a: '¿Y el CAD?', b: 'Para nosotros', c: 'tú solo mandas la foto', accent: C.amber },
+  ];
+  let prevBg = C.ink;
+  beats.forEach((b, i) => {
+    const on = t >= b.t0 && t < b.t1;
+    const lt = t - b.t0;
+    const els = [b.card, b.num, $(`m${i + 1}a`), $(`m${i + 1}b`), $(`m${i + 1}c`)];
+    els.forEach((el) => { el.style.display = on ? 'block' : 'none'; });
+    if (i === 0 && b.marker) $('marker1').style.display = on ? 'block' : 'none';
+    if (!on) return;
+    $('stage').style.background = i === 0 ? lerpColor(prevBg, b.bg, clamp(lt / 0.2)) : b.bg;
+    prevBg = b.bg;
+    b.card.style.background = b.fill;
+    const kc = clamp(lt / 0.4);
+    b.card.style.opacity = String(clamp(kc * 3));
+    b.card.style.transform = `translateY(${lerp(110, 0, outQuint(kc))}px) scale(${lerp(0.88, 1, outBack(kc))})`;
+    b.num.style.color = b.accent;
+    b.num.style.opacity = String(clamp(lt * 3));
+    b.num.style.transform = `translateY(${lerp(30, 0, outQuint(clamp(lt / 0.35)))}px)`;
+    const wa = words($(`m${i + 1}a`).querySelector('.inner'), b.a);
+    const wb = words($(`m${i + 1}b`).querySelector('.inner'), b.b);
+    const wc = words($(`m${i + 1}c`).querySelector('.inner'), b.c);
+    wa.forEach((s) => s.style.color = b.txt);
+    wb.forEach((s) => s.style.color = b.txt);
+    wc.forEach((s) => s.style.color = b.txt);
+    stagger(wa, lt, 0.35, 0.06, 0.3);
+    stagger(wb, lt, 0.6, 0.06, 0.3);
+    stagger(wc, lt, 0.95, 0.05, 0.3);
+    if (i === 0) $('marker1').style.transform = `scaleX(${outQuint(clamp((lt - 0.9) / 0.35))}) rotate(-1.5deg)`;
+    // exit push
+    const ex = clamp((lt - ((b.t1 - b.t0) - 0.22)) / 0.22);
+    const cardGroup = [b.card, b.num, $(`m${i+1}a`), $(`m${i+1}b`), $(`m${i+1}c`)];
+    cardGroup.forEach((el) => { el.style.transform = (el.style.transform || '') + ` translateY(${-70 * ex}px)`; el.style.opacity = String(1 - ex); });
+  });
+  if (t < 2.7) $('stage').style.background = C.ink;
+
+  // ---------- end (10.6+) ----------
+  const ke = clamp((t - 10.6) / 0.55);
+  const end = $('end');
+  end.style.opacity = String(clamp(ke * 3));
+  end.style.transform = `translateY(${lerp(50, 0, outQuint(ke))}px)`;
+
+  $('progress').style.width = `${(t / DURATION) * 1080}px`;
+};
+
+function hexToRgb(h) { return [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); }
+function lerpColor(a, b, k) {
+  const A = hexToRgb(a), B = hexToRgb(b);
+  return 'rgb(' + A.map((v, i) => Math.round(lerp(v, B[i], k))).join(',') + ')';
+}
+window.seek(0);
+</script>
+</body>
+</html>
