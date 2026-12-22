@@ -27,3 +27,7 @@ no copy-paste, no pitching DameForma, no prices. If in doubt, don't comment.
 
 ## Runs
 <!-- trend-scout appends dated sections below -->
+
+## 2026-12-22 18:00 — engagement run BLOCKED
+DameForma browser not connected (browse status: connected=false, no browsers).
+No likes, comments or replies were made. Nothing else done.
