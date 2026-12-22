@@ -12,11 +12,8 @@ recycle website concept images. Generate a fresh scene per post with
 
 ---
 
-## DRAFT 5 — #12 Cierre de 4 semanas (photo) · NEXT
-
-- **Asset (ready):** `assets/post12-cierre-original.jpeg` (original Nano Banana 3 image,
-  2026-12-18) → clean photo, no bars.
-- ⚠️ 2026-12-22: publish attempted in-session -> **BLOCKED** (DameForma browser unresponsive, 3 timeouts). Retry when the browser answers.
+## DRAFT 5 — #12 Cierre de 4 semanas (photo) ✅ PUBLISHED 2026-12-22
+https://www.instagram.com/dameformasolutions/p/DhQmgd2Jrgj/
 - **Format:** photo post
 - **Caption (ready to paste, ~420 chars):**
 

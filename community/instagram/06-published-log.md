@@ -1,5 +1,12 @@
 # Published posts log
 
+## 2026-12-22 — #12 Cierre de 4 semanas (published, automatic)
+- URL: https://www.instagram.com/dameformasolutions/p/DhQmgd2Jrgj/
+- Asset `post12-cierre-original.jpeg` (original Nano Banana 3 image), 4:5,
+  Vigo location, AI label ON, caption from `11-drafts.md` DRAFT 5.
+- Share clicked ONCE; verified grid count 11 → 12 after ~30 s, no duplicates.
+  (Earlier in-session attempts were BLOCKED by an unresponsive browser.)
+
 ## 2026-12-21 — #11 Checklist mesa de boda (published)
 - URL: https://www.instagram.com/dameformasolutions/p/DhNFtu9Ji5I/
 - Asset `post11-boda-checklist-original.jpeg` (original Nano Banana 3 image), 4:5,
