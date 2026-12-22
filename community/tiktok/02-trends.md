@@ -15,3 +15,7 @@ ideas for brand animations, and sources.
 
 ## Runs
 <!-- append dated sections below -->
+
+## 2026-12-22 12:00 — BLOCKED
+Web search unavailable (HTTP 402, provider quota). No trends researched, no hooks
+generated, no sources cited (only real URLs you saw may be cited). Retry next run.
