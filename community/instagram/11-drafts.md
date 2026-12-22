@@ -16,6 +16,7 @@ recycle website concept images. Generate a fresh scene per post with
 
 - **Asset (ready):** `assets/post12-cierre-original.jpeg` (original Nano Banana 3 image,
   2026-12-18) → clean photo, no bars.
+- ⚠️ 2026-12-22: publish attempted in-session -> **BLOCKED** (DameForma browser unresponsive, 3 timeouts). Retry when the browser answers.
 - **Format:** photo post
 - **Caption (ready to paste, ~420 chars):**
 
