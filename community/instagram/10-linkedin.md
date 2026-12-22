@@ -58,7 +58,7 @@ LinkedIn pace: **max 1/day**. Backfill oldest-first until both feeds match, then
 | #8 Prototipo ≠ pieza final | ✅ 2026-12-21 · activity 7540771927968153600 |
 | #9 De foto borrosa a pieza | ✅ 2026-12-21 · activity 7540884456858071041 |
 | #10 Bodas a juego | ✅ 2026-12-22 · activity 7541066092215988224 |
-| #6 Errores que todos hacemos | ⏳ |
+| #6 Errores que todos hacemos | ✅ 2026-12-22 · activity 7541246886498783233 |
 | #11 Checklist boda | ⏳ |
 | #12 Cierre de 4 semanas | ⏳ (IG 2026-12-22: DhQmgd2Jrgj) |
 
