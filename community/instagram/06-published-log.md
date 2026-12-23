@@ -1,5 +1,10 @@
 # Published posts log
 
+## 2026-12-23 — #2 Carrusel "5 cosas" (published, automatic)
+- URL: https://www.instagram.com/dameformasolutions/p/DhTQdHBCMCA/
+- 7 slides (Gemini originals + Pillow portada/CTA), 4:5, Vigo location, AI label ON.
+- Share clicked ONCE; verified count 12 → 13. LinkedIn twin: activity 7541570832716963840.
+
 ## 2026-12-22 — #12 Cierre de 4 semanas (published, automatic)
 - URL: https://www.instagram.com/dameformasolutions/p/DhQmgd2Jrgj/
 - Asset `post12-cierre-original.jpeg` (original Nano Banana 3 image), 4:5,

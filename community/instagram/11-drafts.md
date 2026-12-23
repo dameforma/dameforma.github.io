@@ -27,7 +27,8 @@ https://www.instagram.com/dameformasolutions/p/DhQmgd2Jrgj/
 - **Steps:** Crear → Publicación → upload asset → 4:5 crop → Original filter → paste
   caption → location Vigo → **AI label ON** → Compartir (once!) → verify grid count.
 
-## DRAFT 6 — #2 Carrusel "5 cosas que NO sabías que podíamos fabricar" · READY
+## DRAFT 6 — #2 Carrusel "5 cosas que NO sabías que podíamos fabricar" ✅ PUBLISHED 2026-12-23
+https://www.instagram.com/dameformasolutions/p/DhTQdHBCMCA/
 
 - **Format:** carousel 7 slides
 - **Slides (files):** `assets/post2-slide1-portada.jpg` · `post2-slide2-final.jpg` (QR) ·
