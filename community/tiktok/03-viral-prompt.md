@@ -64,6 +64,10 @@ Maximise *retention and shares*, not vanity likes. A video wins when:
 ## VISUAL IDENTITY (from src/styles/global.css)
 - Palette: ink `#182c36`, paper `#f3f0e9`, amber `#e7b76b`, sage `#52645b`.
   Max 2 brand colours + neutral per scene.
+- Vary the imagery (user rule 2026-12-24): don't always use the same workshop scene.
+  Alternate workshop scenes with product-only shots on neutral backgrounds, macro
+  details and flat/editorial compositions — AI images betray themselves when every
+  frame shares the same setting.
 - Fonts: Segoe UI Bold (titles), Regular (supports).
 - Motion language (`animate.py` layers): `Text` pop/slide/typewriter,
   `Card` (wiggle ≤ 2°), `Emoji` (max 1 per card, wiggle ≤ 6°), `Character`

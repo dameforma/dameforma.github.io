@@ -12,6 +12,15 @@ concept images in `public/images/`. Re-run after editing text there.
 
 All are **concept** images — captions must keep that label until real, permitted work exists.
 
+## Variedad visual (regla 2026-12-24, usuario)
+No repetir siempre el mismo escenario de taller: al generar imágenes nuevas, alternar
+- escena de taller (manos, herramientas, impresora),
+- **producto solo sobre fondo neutro** (pieza centrada, luz suave),
+- detalle macro (acabado, capas, textura),
+- composición plana/editorial (objeto + sombra).
+Las imágenes IA se notan más cuando todas comparten encuadre y ambiente; variar fondo y
+plano disimula el patrón y da más ritmo al feed.
+
 ## Original per-post images (2026-12-18, Gemini Nano Banana 3 in DameForma profile)
 Rule: every new post gets an ORIGINAL image, no recycling of the website library.
 | File | For | Notes |
