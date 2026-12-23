@@ -11,10 +11,11 @@ Likes: seguros. Comentarios y respuestas: el foco del cuidado.
 4. Cuenta "tibia y vigilada" tras el checkpoint del 16-dic: escalada lenta; señal = parar.
 5. Nunca la misma frase dos veces seguidas: cada comentario/respuesta se redacta al momento
    (mínimo 2 variantes por tipo, ver §4).
-6. **Los comentarios a otras cuentas los envía una persona** tras un borrador del agente;
-   el agente solo redacta. Sin API oficial de la plataforma, las **respuestas a comentarios
-   también las envía una persona**; con API oficial, se puede automatizar dentro de topes.
-   Los likes pueden ir dentro de topes sin esa restricción.
+6. **Comentarios y respuestas (enmienda del usuario, 2026-12-23):** el agente PUEDE
+   enviarlos dentro de los topes de §2 (máx. 1 comentario saliente a otras cuentas/día y
+   máx. 3 respuestas a comentarios positivos de nuestros posts), con redacción siempre
+   variada y todos los guardrails de §4. Si no hay API oficial, se asume el riesgo que
+   el usuario ha aceptado explícitamente. Los likes van dentro de topes sin restricción.
 
 ## 1. Segmentos prioritarios
 1. **Negocios locales / hostelería** (cafeterías, panaderías, floristerías, tiendas de barrio en Vigo, Pontevedra, Baiona, Santiago): cerca y clientes potenciales.
