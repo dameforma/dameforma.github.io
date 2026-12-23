@@ -26,10 +26,11 @@ The user has since re-authorized automation step by step:
 - On any checkpoint/captcha: STOP, log BLOCKED, never retry.
 
 ## Horarios
-Los cron usan minutos no redondos y desincronizados (17:43, 18:37, 09:12…) para no
-parecer un robot a horas exactas. El cron no permite aleatoriedad por ejecución:
-si se quiere random real en cada run hace falta un planificador que cree ejecuciones
-`at` a horas aleatorias cada día. Los minutos se pueden rotar cuando se quiera.
+Horas base fijas y redondas (18:00 engagement, 19:15 publisher), pero **el envío de
+mensajes e interacciones espera un timer aleatorio de 1–9 min** (`Get-Random` +
+`Start-Sleep`, regla del usuario 2026-12-23): la automatización prepara primero y solo
+después envía, con retraso variable. Los task prompts viven en `tasks/engagement.md`
+y `tasks/publisher.md`.
 
 ## Automations status (2026-12-17)
 
@@ -37,8 +38,8 @@ si se quiere random real en cada run hace falta un planificador que cree ejecuci
 |---|---|---|---|---|
 | DameForma weekly prep — repo only (Mon) | `aut_28895dabd0016SgOr2fbaY3QC4` | **active** | Cron `0 10 * * 1` (Mon 10:00) | Repo-only: read logs/calendar, draft captions into `11-drafts.md` + notify user, check website carousel sync + event deadlines, report. Never touches platforms. |
 | DameForma daily draft nudge (9:00) | `aut_29841be94001DbY0PRWyx2uhrS` | **active** | Cron `0 9 * * *` (daily 09:00) | Repo-only: next draft to publish + asset check + next LinkedIn twin. Never touches platforms. |
-| DameForma daily engagement (likes + comments + replies) | `aut_2a3bfc95a001175bEfLq69ks4e` | **active** | Cron `43 17 * * *` (daily 17:43) | User-authorized 2026-12-23: max 5 likes/day (IG+LinkedIn, brand-relevant), max 1 outgoing comment (≤12 words) and max 3 replies to positive comments on our posts (≤10 words), always varied wording, no pitch/links/prices, silence for non-positive, sensitive → `13-escalations.md`, 2–4 min pacing, verify each action, log in `08-trends-log.md`. Stops on checkpoint. |
-| DameForma autopublisher IG + LinkedIn | `aut_2a3c022a0001Cxvk5qPNAwjd1H` | **active** | Cron `37 18 * * *` (daily 18:37, 24 h guard) | Consolidated 2026-12-23: generates the missing asset if needed (generate_image or Gemini, max 7/run), publishes the IG draft (4:5, Vigo, AI label, Compartir ONCE, verify count) and then the LinkedIn twin (clean image, B2B caption, Publicar ONCE, verify activity). Logs both, updates the draft + queue. Skips if last IG post <24 h. Stops on checkpoint. |
+| DameForma daily engagement (18:00, random send timer) | `aut_2a3d0f9ea0015UzI1q5gWaWHzy` | **active** | Cron `0 18 * * *` (daily 18:00) | Runs `tasks/engagement.md`: prepares silently, then sleeps a random 1–9 min before sending (user rule 2026-12-23). Max 5 likes, 1 outgoing comment, 3 replies; varied wording, silence for non-positive, sensitive → escalations, checkpoint → stop. |
+| DameForma autopublisher IG + LinkedIn (19:15) | `aut_2a3d0f9ee001OhZg0soEN6GPLy` | **active** | Cron `15 19 * * *` (daily 19:15, 24 h guard) | Runs `tasks/publisher.md`: generates a missing asset (generate_image or Gemini, max 7), publishes the IG draft (verify count), sleeps a random 1–9 min, then the LinkedIn twin (verify activity). Logs both. Skips if last IG post <24 h. Stops on checkpoint. |
 | social-dashboard data refresh (every 12 h) | `aut_2a37fc32c001wYjk2xGQvx0HkB` | **active** | Cron `0 0,12 * * *` (00:00 & 12:00) | Regenerates data.json/data.js of the private dashboard (github.com/dameforma/social-dashboard) from these logs and pushes if changed. Repo-only; never touches social accounts. Stops on the first error. |
 | DameForma events opportunities scan (monthly) | `aut_27995d0b4001L21Om9CA1LmGyF` | **active** | Cron `0 11 1 * *` (1st, 11:00) | Re-verify event dates/deadlines in `09-events-opportunities.md` on official pages (web research only — no IG). Research only; never registers/contacts/pays. |
 | DameForma trend scout + engagement (Tue/Thu) | `aut_27993e8fb001Yv4hsGdIlX801V` | **paused — do not resume** | (was `0 12 * * 2,4`) | Kept as record. Automated comments/follows are bot-like. |

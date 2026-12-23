@@ -31,3 +31,9 @@ no copy-paste, no pitching DameForma, no prices. If in doubt, don't comment.
 ## 2026-12-22 18:00 — engagement run BLOCKED
 DameForma browser not connected (browse status: connected=false, no browsers).
 No likes, comments or replies were made. Nothing else done.
+
+## 2026-12-23 17:43 — engagement run (partial)
+- Notificaciones: 1 seguidor nuevo (munhozthiago); sin comentarios en nuestros posts → nada que responder.
+- Likes: 3 de 5 (conservador): 1 en post de 3dimech.ar desde #impresion3d, 2 en el feed de cuentas 3D seguidas. Todos verificados (botón → "Ya no me gusta"). URL no capturada en los del feed.
+- Comentarios: 0 (ninguno merecía la pena). Respuestas: 0 (sin comentarios).
+- Escalaciones: ninguna.
