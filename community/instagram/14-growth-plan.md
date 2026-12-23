@@ -118,3 +118,4 @@ Minimización y borrado a los 90 días (§5).
 - [ ] Confirmar topes de la semana 1 (5 likes + 1 comentario).
 - [ ] Bio + 3 posts fijados + highlights.
 - [ ] Decidir si se sube el tope en semana 2 (con línea base).
+- [ ] Seguir el runbook de verificación de riesgos: `15-safety-runbook.md`.
