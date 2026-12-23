@@ -19,8 +19,9 @@ The user has since re-authorized automation step by step:
 - **Engagement automation** (2026-12-22): `aut_29d0a1f3a001hSJWos7HpEiHn6` — max 5
   likes + max 1 short comment/day, brand-relevant topics only, replies only to
   clearly positive comments, sensitive items → `13-escalations.md`.
-- **LinkedIn sync**: `aut_298d24784001blxoVEZk7Vw2uT` posts the next IG→LinkedIn twin
-  every 12 h until the feeds match, then 1/day.
+- **LinkedIn sync**: handled by the same consolidated autopublisher below
+  (IG post + LinkedIn twin in one run, since 2026-12-23). Feeds are in sync as of
+  2026-12-23.
 - Still forbidden: follows, DMs, stories, metrics scraping, second posts in a day.
 - On any checkpoint/captcha: STOP, log BLOCKED, never retry.
 

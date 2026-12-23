@@ -60,7 +60,10 @@ LinkedIn pace: **max 1/day**. Backfill oldest-first until both feeds match, then
 | #10 Bodas a juego | ✅ 2026-12-22 · activity 7541066092215988224 |
 | #6 Errores que todos hacemos | ✅ 2026-12-22 · activity 7541246886498783233 |
 | #11 Checklist boda | ✅ 2026-12-23 · activity 7541427940572700672 |
-| #12 Cierre de 4 semanas | ⏳ (IG 2026-12-22: DhQmgd2Jrgj) |
+| #12 Cierre de 4 semanas | ✅ 2026-12-23 · activity 7541509199999070209 |
+
+**SINCRONIZADO 2026-12-23** — todos los posts de IG tienen gemelo en LinkedIn.
+A partir de ahora lo gestiona la automatización única del publisher (IG + LinkedIn en la misma pasada).
 
 12-h catch-up (user request 2026-12-21, one post per run until the queue is empty):
 automation `aut_298d24784001blxoVEZk7Vw2uT` ("LinkedIn sync catch-up", 10:00 & 22:00).
