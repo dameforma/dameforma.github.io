@@ -27,9 +27,15 @@ https://www.instagram.com/dameformasolutions/p/DhQmgd2Jrgj/
 - **Steps:** Crear → Publicación → upload asset → 4:5 crop → Original filter → paste
   caption → location Vigo → **AI label ON** → Compartir (once!) → verify grid count.
 
-## DRAFT 6 — #2 Carrusel "5 cosas que NO sabías que podíamos fabricar"
+## DRAFT 6 — #2 Carrusel "5 cosas que NO sabías que podíamos fabricar" · READY
 
-- **Format:** carousel 5–7 slides
+- **Format:** carousel 7 slides
+- **Slides (files):** `assets/post2-slide1-portada.jpg` · `post2-slide2-final.jpg` (QR) ·
+  `post2-slide3-final.jpg` (organizador) · `post2-slide4-final.jpg` (carcasa) ·
+  `post2-slide5-final.jpg` (boda) · `post2-slide6-final.jpg` (recambio) ·
+  `post2-slide7-cta.jpg`
+- **Originals (Gemini, DameForma profile, 2026-12-23):** `post2-slide2-qr.jpeg`
+  … `post2-slide6-recambio.jpeg`; portada y CTA compuestas con Pillow.
 - **Slides (text):**
   1. Portada: "5 cosas que NO sabías que podíamos fabricar 🤫"
   2. Soporte QR para el mostrador
@@ -38,10 +44,7 @@ https://www.instagram.com/dameformasolutions/p/DhQmgd2Jrgj/
   5. Topper de boda (y mesa a juego)
   6. Recambio imposible: la pieza que ya no venden
   7. CTA: "¿Cuál es tu «pieza imposible»? Escríbenos 👇"
-- **Assets:** ⚠️ needs 5–7 **ORIGINAL** images (rule 2026-12-18): one fresh scene per
-  slide in the interactive session (Gemini DameForma profile), saved as
-  `assets/post2-slide<N>-*.jpeg`, then compose slide text with meme-bar style if
-  wanted. Do NOT reuse the old website concepts.
+- **Assets:** ✅ DONE 2026-12-23 (Gemini originals + Pillow composition, see above).
 - **Caption (ready to paste, ~430 chars):**
 
 > 5 cosas que NO sabías que podíamos fabricar 🤫
