@@ -4,6 +4,10 @@
 - URL: https://www.instagram.com/dameformasolutions/p/DhTQdHBCMCA/
 - 7 slides (Gemini originals + Pillow portada/CTA), 4:5, Vigo location, AI label ON.
 - Share clicked ONCE; verified count 12 → 13. LinkedIn twin: activity 7541570832716963840.
+- ⚠️ 2026-12-24 correction: that LinkedIn twin was a single image (Foto upload) —
+  LinkedIn has no IG-style photo carousel. Deleted it (user-approved) and republished
+  as a Document post (PDF, 7 pages, swipeable): activity 7541788112234913809.
+  Asset: `assets/post2-carrusel-linkedin.pdf`. Rule added to `tasks/publisher.md`.
 
 ## 2026-12-22 — #12 Cierre de 4 semanas (published, automatic)
 - URL: https://www.instagram.com/dameformasolutions/p/DhQmgd2Jrgj/

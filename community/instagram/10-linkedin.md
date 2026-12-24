@@ -61,7 +61,7 @@ LinkedIn pace: **max 1/day**. Backfill oldest-first until both feeds match, then
 | #6 Errores que todos hacemos | ✅ 2026-12-22 · activity 7541246886498783233 |
 | #11 Checklist boda | ✅ 2026-12-23 · activity 7541427940572700672 |
 | #12 Cierre de 4 semanas | ✅ 2026-12-23 · activity 7541509199999070209 |
-| #2 Carrusel 5 cosas | ✅ 2026-12-23 · activity 7541570832716963840 |
+| #2 Carrusel 5 cosas | ✅ 2026-12-24 · activity 7541788112234913809 (document carousel, 7 pages; replaced single-image twin 7541570832716963840, deleted) |
 
 **SINCRONIZADO** — todos los posts de IG tienen gemelo en LinkedIn. A partir de
 ahora lo gestiona el autopublisher único (IG + LinkedIn en la misma pasada, con
