@@ -12,6 +12,21 @@ recycle website concept images. Generate a fresh scene per post with
 
 ---
 
+## DRAFT 7 — Especial Navidad (photo) · PENDING — for 2026-12-24 autopublisher (19:15, 24h guard)
+- **Format:** photo post, single image, product-only on neutral background (visual-variety rule)
+- **Asset:** `assets/post-navidad-original.jpeg` (Gemini, DameForma profile, 2026-12-24; 895×1120)
+- **Caption IG (ready to paste):**
+
+> Desde Vigo, Feliz Navidad a quien nos sigue con una taza en la mano y otra idea a medio imprimir.
+> Este año el taller ha cobrado forma en organizadores, soportes, carcasas y recambios que ya no se encontraban. Lo demás es vuestro.
+> Que descanséis, que os regalen tiempo y que ninguna pieza se rompa en Nochebuena.
+> Imagen de concepto generada con IA.
+> #Impresion3D #Vigo #Galicia #Navidad
+
+- **Caption LinkedIn twin (sober, no emoji):** "Feliz Navidad desde DameForma, en Vigo. Gracias a quienes habéis seguido cómo un taller cobra forma pieza a pieza: organizadores, soportes, carcasas y recambios a medida. Felices fiestas. Imagen de concepto generada con IA. Web: dameforma.github.io/es/quote/ #Vigo #Galicia #Impresion3D #Navidad"
+- **Alt text:** "Imagen conceptual generada con IA: estrella decorativa navideña reticulada impresa en 3D, color crema, sobre fondo neutro cálido."
+- **Steps:** same flow single image → 4:5 → Original → caption → Vigo → **AI label ON** → Compartir ONCE → verify grid count. LinkedIn twin after random timer (Foto, same image).
+
 ## DRAFT 5 — #12 Cierre de 4 semanas (photo) ✅ PUBLISHED 2026-12-22
 https://www.instagram.com/dameformasolutions/p/DhQmgd2Jrgj/
 - **Format:** photo post
