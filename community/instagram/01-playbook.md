@@ -61,6 +61,23 @@ The humour targets **universal frustrations**, never people:
 
 Voice: warm, Galician-direct, competent. Short sentences. One light joke maximum per caption, then the useful part.
 
+### Anti-pattern rule — corporate, but not templated (user, 2026-12-24)
+A very marked, repeated message pattern reads as ideal corporate copy, but it is also a
+bot fingerprint (identical openings, structures, closers, emoji and hashtag habits are
+easy to detect). Consistency must live in the **values, facts and disclosures**, not in
+identical syntax. Before drafting/sending any text, check the last ~5 published/sent
+texts (06-published-log.md, 08-trends-log.md, 16-interaction-drafts.md) and vary:
+- opening type (statement, detail, question, scene, impersonal) and sentence count/length;
+- structure: do NOT use problem → solution → question in every IG/LinkedIn caption;
+- closers/CTAs: avoid recurring formulas ("Te leo 👇", "¿Cuál es tu …?") more than once in a row;
+- emoji: sometimes none, sometimes mid-text; never the same emoji sequence;
+- hashtags: count (IG 2–5, LinkedIn 3–5), order and wording rotated, not a fixed block;
+- line breaks, Galician touches and first-person/plural vs impersonal voice.
+The AI disclosure line itself stays exact ("Imagen de concepto generada con IA.") —
+its placement may vary. Variation stays inside brand voice; never vary facts, claims,
+prices, deadlines or the no-mocking rule. If two texts in a row feel interchangeable,
+rewrite the new one before sending.
+
 ## 4. Audiences (in priority order)
 
 1. **Local businesses** (Vigo/Galicia hospitality, retail, workshops, studios): stands, signage, adapters, small series.

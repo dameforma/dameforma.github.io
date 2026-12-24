@@ -15,6 +15,7 @@ enviadas por humano. Nada de comentarios salientes automáticos.
 | 5 | Automatizar comentarios "porque podemos" | Comentarios y respuestas los envía humano (salvo API oficial) | Columna "quién" del registro: 100 % humano en comentarios | Un comentario enviado por agente → parar la automation de engagement |
 | 6 | Métricas huecas | Medir embudo y conversaciones cualificadas, no likes | Revisión semanal de las 5 métricas con línea base | 2 semanas sin conversaciones → cambiar ángulo o canal |
 | 7 | Reputación de Martín (LinkedIn) | Tono sobrio, sin emoji, 1 comentario LinkedIn/semana, revisión humana | Revisión semanal de los posts publicados en LinkedIn | Cualquier comentario en LinkedIn → revisarlo antes de enviar |
+| 8 | Huella de bot por patrón de mensaje | Consistencia en valores/hechos, no en sintaxis: variar apertura, estructura, longitud, cierre/CTA, emoji y hashtags; chequeo de similitud contra los últimos ~5 textos antes de enviar/publicar | Semanal: releer los últimos 10 textos salientes y comparar aperturas/cierres/longitudes/emoji/hashtags | Misma apertura o cierre repetido ≥3 veces, o dos textos intercambiables seguidos → reescribir el nuevo y bajar cadencia de interacciones hasta normalizar |
 
 ## Kill switch (cómo se para TODO)
 1. `automation.pause` de: `aut_2a34b6750001uZOk0f5EnWAZc0` (publisher IG+LI) y

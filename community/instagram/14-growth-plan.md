@@ -11,6 +11,12 @@ Likes: seguros. Comentarios y respuestas: el foco del cuidado.
 4. Cuenta "tibia y vigilada" tras el checkpoint del 16-dic: escalada lenta; señal = parar.
 5. Nunca la misma frase dos veces seguidas: cada comentario/respuesta se redacta al momento
    (mínimo 2 variantes por tipo, ver §4).
+   **Anti-patrón (usuario, 2026-12-24):** un patrón de mensaje muy marcado es ideal para una
+   marca corporativa, pero también es una huella de bot y aumenta el riesgo de detección.
+   La consistencia debe vivir en valores/hechos/disclaimers, no en sintaxis idéntica:
+   variar apertura, longitud, estructura, cierre/CTA, emoji (a veces ninguno), hashtags
+   (cantidad y orden) y ritmo entre textos — y comprobarlo contra los últimos textos
+   enviados antes de enviar. Sin variar nunca datos, promesas ni límites.
 6. **Comentarios y respuestas (enmienda del usuario, 2026-12-23):** el agente PUEDE
    enviarlos dentro de los topes de §2 (máx. 1 comentario saliente a otras cuentas/día y
    máx. 3 respuestas a comentarios positivos de nuestros posts), con redacción siempre
@@ -40,6 +46,10 @@ Sesiones: 2–3/día, 15–20 min, ≥45 min entre ellas, en horarios humanos (1
 - La ráfaga es lo que dispara checkpoints (ya pasó una vez).
 
 ## 3. Fórmula de comentario (máx. 12 palabras)
+**Andamiaje inicial, NO plantilla a rellenar literalmente** (anti-patrón 2026-12-24):
+rotar estructuras — a veces solo el detalle concreto; a veces pregunta primero; a veces
+reacción breve sin guiño — para que dos comentarios seguidos no se parezcan en apertura,
+longitud, puntuación ni cierre.
 **[detalle concreto que viste] + [reacción corta] + (guiño o pregunta)**
 
 - "El soporte del filamento: ojalá tenerlo yo. Buen detalle."
