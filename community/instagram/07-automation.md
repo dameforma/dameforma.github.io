@@ -32,16 +32,23 @@ mensajes e interacciones espera un timer aleatorio de 1–9 min** (`Get-Random` 
 después envía, con retraso variable. Los task prompts viven en `tasks/engagement.md`
 y `tasks/publisher.md`.
 
-## Automations status (2026-12-17)
+## Automations status (updated 2026-12-24 — paths moved)
+
+Repo moved `C:\Users\HOMELAB\Code\3d-printer` → `C:\Users\HOMELAB\Projects\devices\3d-printer`
+(dashboard: `…\Code\social-dashboard` → `…\Projects\business\social-dashboard`).
+The automation directory is fixed at creation and cannot be edited, so the 7 active
+automations were recreated with the new paths and the old IDs deleted (2026-12-24).
+Legacy paused rows below keep their old IDs as record only.
 
 | Automation | ID | Status | Schedule (Europe/Madrid) | Job |
 |---|---|---|---|---|
-| DameForma weekly prep — repo only (Mon) | `aut_28895dabd0016SgOr2fbaY3QC4` | **active** | Cron `0 10 * * 1` (Mon 10:00) | Repo-only: read logs/calendar, draft captions into `11-drafts.md` + notify user, check website carousel sync + event deadlines, report. Never touches platforms. |
-| DameForma daily draft nudge (9:00) | `aut_29841be94001DbY0PRWyx2uhrS` | **active** | Cron `0 9 * * *` (daily 09:00) | Repo-only: next draft to publish + asset check + next LinkedIn twin. Never touches platforms. |
-| DameForma daily engagement (18:00, random send timer) | `aut_2a3d0f9ea0015UzI1q5gWaWHzy` | **active** | Cron `0 18 * * *` (daily 18:00) | Runs `tasks/engagement.md`: discovery by rotating terms (#impresion3d, #diseno3d, #prototipado, #bodasvigo, #hosteleria vigo…), prepares silently, then sleeps a random 1–9 min before sending (user rule 2026-12-23). Max 5 likes, 1 outgoing comment, 3 replies; varied wording, silence for non-positive, sensitive → escalations, checkpoint → stop. |
-| DameForma autopublisher IG + LinkedIn (19:15) | `aut_2a3d0f9ee001OhZg0soEN6GPLy` | **active** | Cron `15 19 * * *` (daily 19:15, 24 h guard) | Runs `tasks/publisher.md`: generates a missing asset (generate_image or Gemini, max 7), publishes the IG draft (verify count), sleeps a random 1–9 min, then the LinkedIn twin (verify activity). Logs both. Skips if last IG post <24 h. Stops on checkpoint. |
-| social-dashboard data refresh (every 12 h) | `aut_2a37fc32c001wYjk2xGQvx0HkB` | **active** | Cron `0 0,12 * * *` (00:00 & 12:00) | Regenerates data.json/data.js of the private dashboard (github.com/dameforma/social-dashboard) from these logs and pushes if changed. Repo-only; never touches social accounts. Stops on the first error. |
-| DameForma events opportunities scan (monthly) | `aut_27995d0b4001L21Om9CA1LmGyF` | **active** | Cron `0 11 1 * *` (1st, 11:00) | Re-verify event dates/deadlines in `09-events-opportunities.md` on official pages (web research only — no IG). Research only; never registers/contacts/pays. |
+| DameForma weekly prep — repo only (Mon) | `aut_2a8ff36e6001TCIwUAXQrzLjJt` | **active** | Cron `0 10 * * 1` (Mon 10:00) | Repo-only: read logs/calendar, draft captions into `11-drafts.md` + notify user, check website carousel sync + event deadlines, report. Never touches platforms. |
+| DameForma daily draft nudge (9:00) | `aut_2a8ff36d40015mMxPqOBPwHBCd` | **active** | Cron `0 9 * * *` (daily 09:00) | Repo-only: next draft to publish + asset check + next LinkedIn twin. Never touches platforms. |
+| DameForma TikTok trend brief (Tue/Thu) | `aut_2a8ff36d7001YM5IV63dEoDiAs` | **active** | Cron `0 12 * * 2,4` (Tue/Thu 12:00) | Repo-only web research into `community/tiktok/02-trends.md`. Never touches TikTok/accounts. |
+| DameForma daily engagement (18:00, random send timer) | `aut_2a8ff36dc001v0B3dt67B31tIy` | **active** | Cron `0 18 * * *` (daily 18:00) | Runs `tasks/engagement.md`: discovery by rotating terms (#impresion3d, #diseno3d, #prototipado, #bodasvigo, #hosteleria vigo…), prepares silently, then sleeps a random 1–9 min before sending (user rule 2026-12-23). Max 5 likes, 1 outgoing comment, 3 replies; varied wording, silence for non-positive, sensitive → escalations, checkpoint → stop. |
+| DameForma autopublisher IG + LinkedIn (19:15) | `aut_2a8ff36df001if64l0DqFUsI8H` | **active** | Cron `15 19 * * *` (daily 19:15, 24 h guard) | Runs `tasks/publisher.md`: generates a missing asset (generate_image or Gemini, max 7), publishes the IG draft (verify count), sleeps a random 1–9 min, then the LinkedIn twin (verify activity). Logs both. Skips if last IG post <24 h. Stops on checkpoint. |
+| social-dashboard data refresh (every 12 h) | `aut_2a8ff36d9001n747iceBrsh4Ua` | **active** | Cron `0 0,12 * * *` (00:00 & 12:00) | Regenerates data.json/data.js of the private dashboard (`Projects\business\social-dashboard`) from this repo (`Projects\devices\3d-printer`) and pushes if changed. Repo-only; never touches social accounts. Stops on the first error. |
+| DameForma events opportunities scan (monthly) | `aut_27995d0b4001L21Om9CA1LmGyF` → `aut_2a8ff36e30019HqvrkSCQswc8O` | **active** | Cron `0 11 1 * *` (1st, 11:00) | Re-verify event dates/deadlines in `09-events-opportunities.md` on official pages (web research only — no IG). Research only; never registers/contacts/pays. |
 | DameForma trend scout + engagement (Tue/Thu) | `aut_27993e8fb001Yv4hsGdIlX801V` | **paused — do not resume** | (was `0 12 * * 2,4`) | Kept as record. Automated comments/follows are bot-like. |
 | DameForma Instagram weekly review (Mon) | `aut_279864f15001uJJXeBYoPH7X3J` | **paused — do not resume** | (was `0 10 * * 1`) | Kept as record; replaced by the repo-only weekly prep above. |
 
