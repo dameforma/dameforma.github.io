@@ -44,3 +44,6 @@ Instagram (home / #diseno3d) timed out or dropped the tab ("extension is not
 connected" / tab gone). Stopped without retries/loops. No likes, comments or replies
 were made; nothing was sent (preparation phase only, random timer not reached).
 Nothing else done.
+- 18:06 retry at user request ("browser is open on the PC"): status reports the
+  DameForma profile connected, but every tab operation still fails ("browse
+  extension is not connected" / stale tab gone). Still BLOCKED, nothing sent.
