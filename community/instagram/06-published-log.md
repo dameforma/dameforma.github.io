@@ -1,5 +1,11 @@
 # Published posts log
 
+## 2026-12-24 — Especial Navidad (published, automatic)
+- URL: https://www.instagram.com/dameformasolutions/p/DhV04GSJECq/
+- Single product-only asset `post-navidad-original.jpeg` (Gemini, 4:5), Vigo location, AI label ON.
+- Share clicked ONCE; verified count 13 → 14. Random timer 404 s, then LinkedIn twin:
+  activity 7542024579301396480.
+
 ## 2026-12-23 — #2 Carrusel "5 cosas" (published, automatic)
 - URL: https://www.instagram.com/dameformasolutions/p/DhTQdHBCMCA/
 - 7 slides (Gemini originals + Pillow portada/CTA), 4:5, Vigo location, AI label ON.

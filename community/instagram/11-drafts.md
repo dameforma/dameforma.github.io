@@ -12,7 +12,8 @@ recycle website concept images. Generate a fresh scene per post with
 
 ---
 
-## DRAFT 7 — Especial Navidad (photo) · PENDING — for 2026-12-24 autopublisher (19:15, 24h guard)
+## DRAFT 7 — Especial Navidad (photo) ✅ PUBLISHED 2026-12-24
+https://www.instagram.com/dameformasolutions/p/DhV04GSJECq/ · LinkedIn twin activity 7542024579301396480
 - **Format:** photo post, single image, product-only on neutral background (visual-variety rule)
 - **Asset:** `assets/post-navidad-original.jpeg` (Gemini, DameForma profile, 2026-12-24; 895×1120)
 - **Caption IG (ready to paste):**
