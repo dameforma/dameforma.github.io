@@ -37,3 +37,10 @@ No likes, comments or replies were made. Nothing else done.
 - Likes: 3 de 5 (conservador): 1 en post de 3dimech.ar desde #impresion3d, 2 en el feed de cuentas 3D seguidas. Todos verificados (botón → "Ya no me gusta"). URL no capturada en los del feed.
 - Comentarios: 0 (ninguno merecía la pena). Respuestas: 0 (sin comentarios).
 - Escalaciones: ninguna.
+
+## 2026-12-25 18:00 — engagement run BLOCKED
+DameForma browser unstable: browse connected at start, but 3 navigate attempts to
+Instagram (home / #diseno3d) timed out or dropped the tab ("extension is not
+connected" / tab gone). Stopped without retries/loops. No likes, comments or replies
+were made; nothing was sent (preparation phase only, random timer not reached).
+Nothing else done.
