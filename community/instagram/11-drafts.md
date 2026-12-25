@@ -12,6 +12,24 @@ recycle website concept images. Generate a fresh scene per post with
 
 ---
 
+## DRAFT 8 — Capas a 0,2 mm (photo, macro detail) · PENDING — asset missing
+- **Format:** photo post, macro detail shot (visual-variety rule: product-only Dec 24 → macro today)
+- **Asset:** ⛔ PENDING `assets/post8-capas-original.*` — generate in Gemini (DameForma profile)
+  when the browse extension responds: extreme macro of a 3D-printed object showing visible
+  horizontal layer lines, matte cream or sage filament, soft warm light, shallow depth of
+  field, no hands, no text, 4:5.
+- **Caption IG (ready to paste):**
+
+> 0,2 mm de altura de capa. De cerca se ven las líneas y no, no es un defecto.
+> Cada pieza nace capa a capa: esa altura decide acabado, resistencia y tiempo de impresión, y elegirla es parte del diseño.
+> Por eso lo primero que preguntamos es para qué necesitas la pieza.
+> Imagen de concepto generada con IA.
+> #Impresion3D #Capas #DisenoDeProducto #Vigo
+
+- **Caption LinkedIn twin (sober, no emoji):** "De cerca, toda pieza impresa muestra sus capas. La altura de capa define acabado, resistencia y tiempo de fabricación; elegirla bien es parte del diseño, no un ajuste de última hora. Por eso en DameForma cada conversación empieza preguntando para qué se necesita la pieza. Imagen de concepto generada con IA. Web: dameforma.github.io/es/quote/ #Impresion3D #Prototipado #Vigo"
+- **Alt text:** "Imagen conceptual generada con IA: macro de una pieza impresa en 3D con líneas de capa visibles."
+- **Steps:** single image → 4:5 → Original → caption → Vigo → **AI label ON** → Compartir ONCE → verify grid 14 → 15. LinkedIn twin after random timer (Foto, same image).
+
 ## DRAFT 7 — Especial Navidad (photo) ✅ PUBLISHED 2026-12-24
 https://www.instagram.com/dameformasolutions/p/DhV04GSJECq/ · LinkedIn twin activity 7542024579301396480
 - **Format:** photo post, single image, product-only on neutral background (visual-variety rule)

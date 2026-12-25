@@ -38,6 +38,14 @@ No likes, comments or replies were made. Nothing else done.
 - Comentarios: 0 (ninguno merecía la pena). Respuestas: 0 (sin comentarios).
 - Escalaciones: ninguna.
 
+## 2026-12-25 20:27 — autopublisher run BLOCKED
+DameForma browse extension target unresponsive again (navigate opens tab but eval
+fails "browser disconnected"; second navigate → "browse extension is not connected").
+Two failed attempts → stopped, no loops. Nothing was published or sent on IG/LinkedIn.
+24h guard OK (last post Dec 24); no pending draft existed either — Draft 8 prepared
+repo-only for the next successful run. Asset generation still blocked (empty balance +
+Gemini needs the browser).
+
 ## 2026-12-25 18:00 — engagement run BLOCKED
 DameForma browser unstable: browse connected at start, but 3 navigate attempts to
 Instagram (home / #diseno3d) timed out or dropped the tab ("extension is not
