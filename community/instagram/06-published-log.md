@@ -1,5 +1,12 @@
 # Published posts log
 
+## 2026-12-26 — Caption correction (user request)
+- Removed the line "Imagen de concepto generada con IA." from the captions of the
+  last two posts on both networks: Especial Navidad (IG DhV04GSJECq · LinkedIn
+  7542024579301396480) and #8 Capas (IG DhZC-2BpNL_ · LinkedIn 7542495370820497408).
+- Verified on each live post after reload. Instagram's "Contenido de IA" platform
+  label remains ON; only the caption text line was removed, at the user's request.
+
 ## 2026-12-26 — #8 Capas a 0,2 mm (published, automatic after Dec-25 BLOCKED)
 - URL: https://www.instagram.com/dameformasolutions/p/DhZC-2BpNL_/
 - Macro asset `post8-capas-original.jpeg` (Gemini, 4:5), Vigo location, AI label ON.
