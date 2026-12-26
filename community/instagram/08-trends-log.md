@@ -55,3 +55,16 @@ Nothing else done.
 - 18:06 retry at user request ("browser is open on the PC"): status reports the
   DameForma profile connected, but every tab operation still fails ("browse
   extension is not connected" / stale tab gone). Still BLOCKED, nothing sent.
+
+## 2026-12-26 18:00 — engagement run
+- Random timer before sending: 296 s. Pauses between actions: 227 s, 133 s.
+- Notifications: no new comments on our posts (only the Dec-17 follower already
+  logged) → 0 replies.
+- Discovery: #fabricaciondigital + #maker on IG; LinkedIn same-term search found no
+  fresh local post worth a like within caps.
+- Likes (2 of 5, both verified "Ya no me gusta"):
+  - tangencial — https://www.instagram.com/p/DhZ0yOtiIN7/ (count 11 → 12)
+  - digital3d_arg — https://www.instagram.com/p/DhZ-CIUMtV0/ (verified)
+- Outgoing comment (1 of 1, visible in thread) on tangencial post:
+  "En casa y con peques manda la seguridad, no el tamaño."
+- Replies: 0. Escalations: none. No checkpoint/captcha seen.
