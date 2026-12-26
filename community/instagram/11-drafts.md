@@ -12,12 +12,10 @@ recycle website concept images. Generate a fresh scene per post with
 
 ---
 
-## DRAFT 8 — Capas a 0,2 mm (photo, macro detail) · PENDING — asset missing
+## DRAFT 8 — Capas a 0,2 mm (photo, macro detail) ✅ PUBLISHED 2026-12-26
+https://www.instagram.com/dameformasolutions/p/DhZC-2BpNL_/ · LinkedIn twin activity 7542495370820497408
 - **Format:** photo post, macro detail shot (visual-variety rule: product-only Dec 24 → macro today)
-- **Asset:** ⛔ PENDING `assets/post8-capas-original.*` — generate in Gemini (DameForma profile)
-  when the browse extension responds: extreme macro of a 3D-printed object showing visible
-  horizontal layer lines, matte cream or sage filament, soft warm light, shallow depth of
-  field, no hands, no text, 4:5.
+- **Asset:** `assets/post8-capas-original.jpeg` (Gemini, DameForma profile, 2026-12-26; 895×1120)
 - **Caption IG (ready to paste):**
 
 > 0,2 mm de altura de capa. De cerca se ven las líneas y no, no es un defecto.

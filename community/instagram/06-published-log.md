@@ -1,5 +1,12 @@
 # Published posts log
 
+## 2026-12-26 — #8 Capas a 0,2 mm (published, automatic after Dec-25 BLOCKED)
+- URL: https://www.instagram.com/dameformasolutions/p/DhZC-2BpNL_/
+- Macro asset `post8-capas-original.jpeg` (Gemini, 4:5), Vigo location, AI label ON.
+- Share clicked ONCE; verified count 14 → 15. Random timer 75 s, then LinkedIn twin:
+  activity 7542495370820497408 (first twin attempt lost its tab before publishing;
+  verified absent on profile, then republished once).
+
 ## 2026-12-24 — Especial Navidad (published, automatic)
 - URL: https://www.instagram.com/dameformasolutions/p/DhV04GSJECq/
 - Single product-only asset `post-navidad-original.jpeg` (Gemini, 4:5), Vigo location, AI label ON.

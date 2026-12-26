@@ -63,6 +63,7 @@ LinkedIn pace: **max 1/day**. Backfill oldest-first until both feeds match, then
 | #12 Cierre de 4 semanas | ✅ 2026-12-23 · activity 7541509199999070209 |
 | #2 Carrusel 5 cosas | ✅ 2026-12-24 · activity 7541788112234913809 (document carousel, 7 pages; replaced single-image twin 7541570832716963840, deleted) |
 | Especial Navidad | ✅ 2026-12-24 · activity 7542024579301396480 |
+| #8 Capas a 0,2 mm | ✅ 2026-12-26 · activity 7542495370820497408 |
 
 **SINCRONIZADO** — todos los posts de IG tienen gemelo en LinkedIn. A partir de
 ahora lo gestiona el autopublisher único (IG + LinkedIn en la misma pasada, con
