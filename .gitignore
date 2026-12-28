@@ -1,5 +1,6 @@
 node_modules/
 dist/
+outputs/
 .astro/
 astro-*.tgz
 astro-package-extract/
